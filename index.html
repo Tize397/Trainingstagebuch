@@ -185,6 +185,8 @@ table.rect td{padding:4px 2px;border-bottom:1px solid var(--line)}
 .set.bw,.sethead.bw{grid-template-columns:38px minmax(0,1fr) 38px 22px}
 .sdel{padding:0;width:22px;height:30px;border:none;background:transparent;color:var(--tx2);font-size:13px}
 .exo{padding:6px 4px;border-bottom:1px solid var(--line);font-size:14px}.exo.on{background:var(--acc2);border-radius:8px}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
+.vgrid div{background:var(--bg,transparent);border-radius:10px}.vgrid span{display:block;font-size:12px;color:var(--tx2)}.vgrid b{font-size:17px}
 
 </style>
 </head>
@@ -201,7 +203,7 @@ table.rect td{padding:4px 2px;border-bottom:1px solid var(--line)}
 <input type="file" id="backupIn" accept=".json,application/json" hidden>
 <script>
 "use strict";
-const VERSION='1.9.1';
+const VERSION='1.10.0';
 /* ---------- Grunddaten ---------- */
 const STR=s=>s==='kraft'||s==='home';
 const BASE_SPORTS={kraft:{n:'Kraft',i:'🏋️'},home:{n:'Homeworkout',i:'🏠'},hyrox:{n:'Hyrox',i:'🔥'},laufen:{n:'Laufen',i:'🏃'},gravel:{n:'Gravelbike',i:'🚴'},spinning:{n:'Spinning',i:'🚲'},schwimmen:{n:'Schwimmen',i:'🏊'},wandern:{n:'Wandern',i:'🥾'},padel:{n:'Padel',i:'🎾'},squash:{n:'Squash',i:'🟡'},handball:{n:'Handball',i:'🤾'},golf:{n:'Golf',i:'⛳'},yoga:{n:'Yoga',i:'🧘'},pilates:{n:'Pilates',i:'🧘‍♀️'},seil:{n:'Seilspringen',i:'🪢'},ski:{n:'Skifahren',i:'⛷️'},langlauf:{n:'Langlauf',i:'🎿'},koordination:{n:'Koordination',i:'🤹'},dehnen:{n:'Dehnen',i:'🤸'},sonst:{n:'Allgemein',i:'✨'}};
@@ -278,7 +280,7 @@ function migrate(d){const hadMigr=!!d.migr;const b=blank();d=Object.assign(b,d);
 const isRace=e=>!!(e&&e.race);
 
 /* Kurzinfo nach Updates */
-const NEWS={'1.9.1':['🗑 Papierkorb: Gelöschte Einträge bleiben 30 Tage unter Einstellungen und lassen sich wiederherstellen','↺ Polar: „Gelöschte Uhrdaten erneut abrufen“ holt versehentlich gelöschte Uhr-Einheiten der letzten 30 Tage zurück und koppelt sie mit nachgetragenen Einträgen'],'1.9.0':['🏆 Tageserfolge wiederholen sich im Monat nicht mehr, dazu viele neue Lebenserfolge und Bestleistungs-Erfolge (neue Bestzeit, neues Gewicht)','🙈 Erfolge erscheinen erst, wenn du sie erreicht hast','🏠 Neue Sportarten: Homeworkout (mit Übungen und Sätzen), Pilates, Seilspringen','💪 Rund 40 neue Übungen; Übungen ohne Gewicht zeigen nur Wiederholungen (mit „+ kg“ für Zusatzgewicht)','✋ Im Training: Übung lange drücken zum Umsortieren, Ersetzen oder Entfernen; Sätze lassen sich löschen'],'1.8.0':['🧘 Yoga-Arten: Yin, Restorative, Hatha, Vinyasa, Power/Ashtanga, Mobility – jede wirkt unterschiedlich auf die Belastung','👤 Geschlecht und Geburtsjahr unter Persönliches (freiwillig) – für Maximalpuls-Schätzung und Belastung','❤️ Genauere Herz-Kreislauf-Belastung: gewichtet harte Pulsbereiche stärker und nutzt deinen Ruhepuls von Polar','🏋️ 1RM-Anzeige ist jetzt optional – Haken in der Statistik bei den Bestleistungen'],
+const NEWS={'1.10.0':['📖 Tagebuch: Antippen zeigt erst eine Übersicht (Zeit, Strecke, Pace, Puls, schnellster km), mit Knopf „Details“ für Kilometerzeiten, Puls- und Tempoverlauf','❤️ Maximalpuls selbst festlegen – Pulszonen alter Trainings werden neu berechnet','🫁 VO2max in der Statistik: eigener Wert, Wert aus dem Polar-Profil und Schätzung aus deinen Läufen'],'1.9.1':['🗑 Papierkorb: Gelöschte Einträge bleiben 30 Tage unter Einstellungen und lassen sich wiederherstellen','↺ Polar: „Gelöschte Uhrdaten erneut abrufen“ holt versehentlich gelöschte Uhr-Einheiten der letzten 30 Tage zurück und koppelt sie mit nachgetragenen Einträgen'],'1.9.0':['🏆 Tageserfolge wiederholen sich im Monat nicht mehr, dazu viele neue Lebenserfolge und Bestleistungs-Erfolge (neue Bestzeit, neues Gewicht)','🙈 Erfolge erscheinen erst, wenn du sie erreicht hast','🏠 Neue Sportarten: Homeworkout (mit Übungen und Sätzen), Pilates, Seilspringen','💪 Rund 40 neue Übungen; Übungen ohne Gewicht zeigen nur Wiederholungen (mit „+ kg“ für Zusatzgewicht)','✋ Im Training: Übung lange drücken zum Umsortieren, Ersetzen oder Entfernen; Sätze lassen sich löschen'],'1.8.0':['🧘 Yoga-Arten: Yin, Restorative, Hatha, Vinyasa, Power/Ashtanga, Mobility – jede wirkt unterschiedlich auf die Belastung','👤 Geschlecht und Geburtsjahr unter Persönliches (freiwillig) – für Maximalpuls-Schätzung und Belastung','❤️ Genauere Herz-Kreislauf-Belastung: gewichtet harte Pulsbereiche stärker und nutzt deinen Ruhepuls von Polar','🏋️ 1RM-Anzeige ist jetzt optional – Haken in der Statistik bei den Bestleistungen'],
  '1.7.1':['⏱ Drei Tachos: Muskeln, Herz-Kreislauf, Erholung','☀️ Neuer Morgen-Check (Schlafqualität, Müdigkeit, Muskelkater)','🌙 Erholungsdaten von Polar: HRV, Ruhepuls, Schlaf','🤾 Handball als Sportart']};
 
 /* Speicher: IndexedDB (groß), Rückfall localStorage */
@@ -310,7 +312,7 @@ function sidx(){if(SIDX&&SIDX.v===VER&&SIDX.n===db.entries.length)return SIDX;co
 function lbound(arr,x){let lo=0,hi=arr.length;while(lo<hi){const m=(lo+hi)>>1;if(arr[m]<x)lo=m+1;else hi=m}return lo}
 function between(a,b){const I=sidx();return I.e.slice(lbound(I.t,a),lbound(I.t,b))}
 let MHR=null;
-function maxHrOf(){if(MHR&&MHR.v===VER)return MHR.x;let m=0;for(const e of db.entries)if(e.hrMax>=140&&e.hrMax<=230&&e.hrMax>m)m=e.hrMax;const st=db.settings,age=st.birth?new Date().getFullYear()-st.birth:null;const est=age>=10&&age<=100?Math.round(st.sex==='w'?206-.88*age:208-.7*age):null;MHR={v:VER,x:m||est||st.maxHr||190,auto:!!m,est:!m&&!!est};return MHR.x}
+function maxHrOf(){if(MHR&&MHR.v===VER)return MHR.x;let m=0;for(const e of db.entries)if(e.hrMax>=140&&e.hrMax<=230&&e.hrMax>m)m=e.hrMax;const st=db.settings,age=st.birth?new Date().getFullYear()-st.birth:null;const est=age>=10&&age<=100?Math.round(st.sex==='w'?206-.88*age:208-.7*age):null;const own=st.maxHrOwn>=120&&st.maxHrOwn<=230?st.maxHrOwn:null;MHR={v:VER,x:own||m||est||st.maxHr||190,own:!!own,watch:m||null,auto:!own&&!!m,est:!own&&!m&&!!est};return MHR.x}
 const WD=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const fmtD=d=>new Date(d).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
 const fmtT=d=>new Date(d).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
@@ -409,6 +411,29 @@ function zonesFromSeries(series){const z=[0,0,0,0,0];const mx=maxHrOf();const s=
 function zonesFromSamples(samples,durMin){if(!samples||samples.length<10)return null;const z=[0,0,0,0,0];const mx=maxHrOf();samples.forEach(h=>z[zoneOf(h,mx)]++);const f=durMin*60/samples.length;return z.map(v=>Math.round(v*f))}
 function zonesBar(z,big){const t=z.reduce((a,b)=>a+b,0)||1;return `<div class="zbar${big?' big':''}">${z.map((v,i)=>v?`<i style="width:${v/t*100}%;background:${ZC[i]}"></i>`:'').join('')}</div>`}
 function zonesHtml(z){const t=z.reduce((a,b)=>a+b,0)||1;return zonesBar(z,1)+`<div style="font-size:12px;margin-top:6px">${z.map((v,i)=>`<div class="row sb" style="padding:1px 0"><span><i class="lg" style="background:${ZC[i]}"></i>${ZN[i]}</span><span>${fmtDur(v/60)} · ${Math.round(v/t*100)} %</span></div>`).join('')}</div>`}
+
+/* ---------- VO2max: eigener Wert, Polar-Profil, Schätzung aus Läufen ---------- */
+/* Schätzung: Sauerstoffbedarf beim Laufen (ACSM, mit halber Steigung) geteilt durch den Anteil der Pulsreserve (Swain) */
+function vo2Of(e){if(e.sport!=='laufen'||!e.hrAvg||!e.distance||e.distance<3||(e.duration||0)<20)return null;
+ const v=e.distance*1000/e.duration;if(v<100||v>420)return null;const g=e.ascent?Math.min(.08,.5*e.ascent/(e.distance*1000)):0;
+ const vo2=3.5+.2*v+.9*v*g;const mx=maxHrOf(),rs=restHr();const f=(e.hrAvg-rs)/(mx-rs);if(!(f>=.45&&f<=.98))return null;
+ const r=3.5+(vo2-3.5)/f;return r>=20&&r<=85?Math.round(r*10)/10:null}
+const med=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[s.length>>1]:null};
+function vo2Est(until=Date.now()){const l=between(until-42*DAY,until+1).map(vo2Of).filter(Boolean);return l.length?{v:Math.round(med(l)*10)/10,n:l.length}:null}
+function vo2Trend(){const out=[];const now=new Date();for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i+1,1).getTime();const e=vo2Est(d-1);out.push({m:new Date(now.getFullYear(),now.getMonth()-i,1),v:e?e.v:null})}return out}
+function vo2Main(){const s=db.settings,p=db.polar&&db.polar.phys;if(s.vo2Own)return{v:s.vo2Own,src:'eigener Wert'};if(p&&p.vo2)return{v:p.vo2,src:'Polar-Profil'};const e=vo2Est();return e?{v:e.v,src:'Schätzung aus Läufen'}:null}
+/* Richtwerte nach Polar (Alter/Geschlecht) */
+const VO2T={m:[[24,32,38,44,51,57,63],[29,31,36,43,49,54,60],[34,29,35,41,46,52,57],[39,28,33,39,44,49,55],[44,26,32,36,42,47,52],[49,25,30,35,40,44,49],[54,24,27,32,36,40,44],[59,22,25,29,33,37,41],[200,21,24,28,31,35,39]],
+ w:[[24,27,32,37,42,47,52],[29,26,31,36,41,45,50],[34,25,30,34,38,43,47],[39,24,28,32,36,41,45],[44,22,26,30,34,38,42],[49,21,24,28,32,36,39],[54,19,23,26,30,33,37],[59,18,21,24,28,31,34],[200,16,19,22,25,28,31]]};
+const VO2L=['sehr niedrig','niedrig','mäßig','mittel','gut','sehr gut','ausgezeichnet'];
+function vo2Class(v){const s=db.settings;if(!s.birth||!s.sex||!v)return null;const age=new Date().getFullYear()-s.birth;const row=VO2T[s.sex].find(r=>age<=r[0]);let i=0;for(let k=1;k<7;k++)if(v>=row[k])i=k;return VO2L[i]}
+function vo2Card(){const M=vo2Main();const p=db.polar&&db.polar.phys;const est=vo2Est();
+ if(!M&&!est)return `<div class="card" id="vo2card"><p class="lbl">🫁 VO2max</p><p class="muted" style="margin:0">Noch kein Wert. Trag unter Einstellungen → Persönliches deinen Wert ein, mach auf der Uhr einen Fitness Test oder lauf mindestens 20 min mit Puls und GPS.</p></div>`;
+ const cl=vo2Class(M.v);const tr=vo2Trend();const vs=tr.map(x=>x.v).filter(Boolean);
+ let spark='';if(vs.length>=2){const mn=Math.min(...vs)-1,mx=Math.max(...vs)+1;const pts=tr.map((x,i)=>x.v?`${(i/11*300).toFixed(1)},${(50-(x.v-mn)/(mx-mn)*44-3).toFixed(1)}`:null).filter(Boolean);spark=`<svg viewBox="0 0 300 50" width="100%" height="50" aria-label="VO2max-Verlauf"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5"/></svg><div class="row sb muted" style="font-size:11px"><span>${tr[0].m.toLocaleDateString('de-DE',{month:'short'})}</span><span>Schätzung aus Läufen, 12 Monate</span><span>${tr[11].m.toLocaleDateString('de-DE',{month:'short'})}</span></div>`}
+ return `<div class="card" id="vo2card"><p class="lbl">🫁 VO2max</p><div class="row" style="align-items:baseline;gap:8px"><b style="font-size:34px">${M.v.toLocaleString('de-DE')}</b><span class="muted">ml/kg/min · ${M.src}</span></div>${cl?`<p style="margin:2px 0 6px">Einordnung für dein Alter: <b>${cl}</b></p>`:''}
+ <div style="font-size:13px">${M.src!=='Polar-Profil'&&p&&p.vo2?`<div class="row sb"><span>Polar-Profil</span><b>${p.vo2}</b></div>`:''}${M.src!=='Schätzung aus Läufen'&&est?`<div class="row sb"><span>Schätzung aus ${est.n} ${est.n===1?'Lauf':'Läufen'} (6 Wochen)</span><b>${est.v.toLocaleString('de-DE')}</b></div>`:''}</div>
+ ${spark}<p class="muted" style="margin:6px 0 0;font-size:12px">${p&&p.vo2?'Der Polar-Wert ist nach einem Fitness Test auf der Uhr genau, sonst schätzt Polar ihn aus Alter, Größe und Gewicht. ':''}Die Lauf-Schätzung braucht einen richtigen Maximalpuls.</p></div>`}
 
 /* ---------- Kraft-Helfer & Bestleistungen ---------- */
 const isWork=s=>s.done!==false&&s.type!=='w';
@@ -614,7 +639,7 @@ function rowHtml(e){const S=sp(e.sport);let sub=[];if(isRace(e)){sub.push('🏅 
  if(e.distance)sub.push(fmtKm(e.distance)+' km');if(e.sport==='laufen'&&e.distance&&e.duration)sub.push(fmtPace(e.duration/e.distance));
  if((e.sport==='padel'||e.sport==='squash')&&e.result)sub.push(esc(e.result)+(e.won==='sieg'?' ✓':''));
  if(e.hyroxTotal)sub.push(fmtSec(e.hyroxTotal));if(e.catches)sub.push(e.catches+' Fänge');
- return `<div class="item" onclick="editEntry('${e.id}')"><div class="ico">${S.i}</div><div style="flex:1;min-width:0"><div class="t">${esc(S.n)}${e.hrAvg?'<span class="badge">Uhr</span>':''}${e.hasTrack?' 🗺️':''}</div><div class="s">${fmtD(e.start)}, ${fmtT(e.start)} · ${fmtDur(e.duration)}${sub.length?' · '+sub.join(' · '):''}</div></div><div style="text-align:right;font-size:13px"><div>${e.rpe?'⚡ '+e.rpe:''}</div><div>${e.mood?MOODS[e.mood-1]:''}</div></div></div>`}
+ return `<div class="item" onclick="viewEntry('${e.id}')"><div class="ico">${S.i}</div><div style="flex:1;min-width:0"><div class="t">${esc(S.n)}${e.hrAvg?'<span class="badge">Uhr</span>':''}${e.hasTrack?' 🗺️':''}</div><div class="s">${fmtD(e.start)}, ${fmtT(e.start)} · ${fmtDur(e.duration)}${sub.length?' · '+sub.join(' · '):''}</div></div><div style="text-align:right;font-size:13px"><div>${e.rpe?'⚡ '+e.rpe:''}</div><div>${e.mood?MOODS[e.mood-1]:''}</div></div></div>`}
 
 /* ---------- Tagesform: drei Tachos (Muskeln, Herz-Kreislauf, Erholung) & Morgen-Check ---------- */
 const todayCheck=()=>db.settings.morning&&db.checks?db.checks[dkey(new Date())]:null;
@@ -862,6 +887,44 @@ function trashRestore(id){const t=(db.trash||[]).find(x=>x.e.id===id);if(!t)retu
 function trashCard(){trashPrune();const T=(db.trash||[]).slice().sort((a,b)=>b.at-a.at);if(!T.length)return '';
  return `<div class="card" id="trashcard"><h3>🗑 Papierkorb</h3><p class="muted" style="margin:0 0 6px;font-size:13px">Gelöschte Einträge bleiben 30 Tage hier.</p>${T.map(t=>`<div class="row sb" style="padding:6px 0;border-bottom:1px solid var(--line);font-size:14px"><span>${sp(t.e.sport).i} ${esc(t.e.title||sp(t.e.sport).n)} · ${fmtD(t.e.start)}${t.e.duration?' · '+fmtDur(t.e.duration):''}${t.e.polarId||t.e.watchId?' ⌚':''}<br><span class="muted" style="font-size:12px">gelöscht ${fmtD(t.at)} · noch ${Math.max(1,30-Math.floor((Date.now()-t.at)/DAY))} Tage</span></span><button class="sm" data-restore="${t.e.id}" onclick="trashRestore('${t.e.id}')">Wiederherstellen</button></div>`).join('')}
  <button class="sm ghost danger" style="margin-top:8px" onclick="if(confirm('Papierkorb endgültig leeren?')){db.trash=[];save();render()}">Papierkorb leeren</button></div>`}
+
+/* ---------- Tagebuch: Übersicht einer Einheit, Details auf Knopfdruck ---------- */
+function viewEntry(id){const e=db.entries.find(x=>x.id===id);if(!e)return;const S=sp(e.sport);const bike=isBike(e.sport);const st=[];const add=(l,v)=>{if(v!=null&&v!=='')st.push([l,v])};
+ add('Gesamtzeit',fmtDur(e.duration));
+ if(e.distance){add('Strecke',fmtKm(e.distance)+' km');add(bike?'Ø Tempo':'Ø Pace',speedTxt(e.sport,e.distance*1000,e.duration*60))}
+ add('Ø Puls',e.hrAvg?e.hrAvg+' bpm':null);add('Max. Puls',e.hrMax?e.hrMax+' bpm':null);
+ if(STR(e.sport)&&e.ex&&e.ex.length){add('Übungen',e.ex.length);add('Sätze',setsDone(e));const t=tonnage(e);if(t)add('Volumen',Math.round(t).toLocaleString('de-DE')+' kg')}
+ if(e.ascent)add('Höhenmeter',e.ascent+' m');if(e.kcal)add('Kalorien',e.kcal+' kcal');if(e.catches)add('Fänge',e.catches);
+ add('Anstrengung',e.rpe?e.rpe+'/10':null);add('Belastung',Math.round(loadOf(e))+(loadEst(e)?' (geschätzt)':''));
+ const v=vo2Of(e);if(v)add('VO2max-Schätzung',v.toLocaleString('de-DE'));
+ const title=e.title||(e.kind?S.n+' · '+e.kind:S.n);
+ openSheet(`<div class="row sb"><h2 style="margin:0">${S.i} ${esc(title)}</h2><button class="ghost" onclick="closeSheet()" aria-label="Schließen">✕</button></div>
+ <p class="muted" style="margin:2px 0 10px">${fmtD(e.start)}, ${fmtT(e.start)}${isRace(e)?' · 🏅 '+esc(e.race.name||'Wettkampf'):''}${e.polarId||e.watchId?' · ⌚ Uhr':''}</p>
+ <div class="vgrid">${st.map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
+ <div id="vfast"></div>${e.zones?`<div style="margin:8px 0 0">${zonesBar(e.zones,1)}</div>`:''}
+ ${e.hasTrack?`<div class="map" id="vmap" style="margin-top:10px"></div>`:''}
+ ${e.note?`<p style="margin:10px 0 0;font-size:14px">📝 ${esc(e.note)}</p>`:''}
+ <div class="grid2" style="margin-top:12px"><button id="vdetbtn" onclick="vDetails('${e.id}')">Details</button><button class="pri" id="veditbtn" onclick="closeSheet();editEntry('${e.id}')">Bearbeiten</button></div><div id="vdet"></div>`);
+ if(e.hasTrack)getTrack(e.id).then(pts=>{if(!pts||pts.length<2)return;const el=$('#vmap');if(el)drawMap(el,pts,{mode:'pace',every:bike?5000:1000});
+  const sp_=splits(pts,bike?5000:1000).filter(x=>!x.part);if(sp_.length>1){let bi=0;sp_.forEach((x,i)=>{if(x.sec<sp_[bi].sec)bi=i});const f=$('#vfast');if(f)f.innerHTML=`<p style="margin:10px 0 0;font-size:14px">⚡ Schnellster ${bike?'Abschnitt':'Kilometer'}: <b>${bike?`km ${bi*5}–${bi*5+5}`:'km '+(bi+1)}</b> in ${fmtSec(sp_[bi].sec)} (${speedTxt(e.sport,sp_[bi].d,sp_[bi].sec)})</p>`}})}
+function lineSvg(vals,lbl,color,inv){const v=vals.filter(x=>x!=null);if(v.length<2)return '';const mn=Math.min(...v),mx=Math.max(...v),rg=mx-mn||1;const n=vals.length-1||1;
+ const pts=vals.map((x,i)=>x==null?null:`${(i/n*300).toFixed(1)},${(6+(inv?(x-mn)/rg:1-(x-mn)/rg)*58).toFixed(1)}`).filter(Boolean);
+ return `<p class="lbl" style="margin-top:12px">${lbl}</p><svg viewBox="0 0 300 70" width="100%" height="70" aria-label="${lbl}"><polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="2"/></svg>`}
+async function vDetails(id){const e=db.entries.find(x=>x.id===id);const box=$('#vdet');if(!e||!box)return;const b=$('#vdetbtn');
+ if(box.innerHTML){box.innerHTML='';if(b)b.textContent='Details';return}if(b)b.textContent='Details ausblenden';let h='';const bike=isBike(e.sport);
+ if(e.hasTrack){const pts=await getTrack(e.id);if(pts&&pts.length>1){h+=`<p class="lbl" style="margin-top:12px">${bike?'Abschnitte à 5 km':'Kilometer'}</p>`+splitsHtml(pts,e.sport);
+  const sp_=splits(pts,bike?5000:1000);
+  const step=Math.max(1,Math.floor(pts.length/120));const hr=pts.filter((p,i)=>i%step===0).map(p=>p[4]||null);
+  if(hr.some(Boolean))h+=lineSvg(hr,'Pulsverlauf ('+Math.min(...hr.filter(Boolean))+'–'+Math.max(...hr.filter(Boolean))+' bpm)','var(--red)');
+  if(sp_.length>2)h+=lineSvg(sp_.map(x=>x.d/x.sec),(bike?'Tempo':'Pace')+' pro '+(bike?'Abschnitt':'km')+' (oben = schneller)','var(--acc)');
+  const alt=pts.filter((p,i)=>i%step===0).map(p=>p[3]);if(alt.filter(x=>x!=null).length>5)h+=lineSvg(alt,'Höhenprofil','var(--tx2)')}}
+ if(e.zones)h+=`<p class="lbl" style="margin-top:12px">Pulszonen</p>${zonesHtml(e.zones)}`;
+ const c=rpeConflict(e);if(c)h+=`<p class="muted" style="font-size:13px">❤️ Puls ≈ ${c.h}/10, deine Angabe ${c.u}/10.</p>`;
+ if(STR(e.sport)&&e.ex&&e.ex.length)h+=`<p class="lbl" style="margin-top:12px">Übungen</p>`+e.ex.map(x=>{const tm=isTimed(x.name);const ss=(x.sets||[]).filter(s=>s.done!==false&&(s.reps||s.weight));return `<div style="padding:5px 0;border-bottom:1px solid var(--line);font-size:14px"><b>${esc(x.name)}</b><div class="muted" style="font-size:13px">${ss.map(s=>(s.type==='w'?'W ':'')+(tm?(s.reps||0)+' s':(s.weight?s.weight.toLocaleString('de-DE')+' kg × ':'')+(s.reps||0))).join(' · ')||'–'}</div></div>`}).join('');
+ if(e.laps&&e.laps.length)h+=`<p class="lbl" style="margin-top:12px">Runden</p>`+e.laps.map((l,i)=>`<div class="row sb" style="font-size:14px;padding:3px 0"><span>${i+1}.</span><span>${fmtSec(l.sec||l.t||0)}</span></div>`).join('');
+ const more=[];if(e.mood)more.push('Stimmung '+MOODS[e.mood-1]);if(e.won)more.push(e.won==='sieg'?'🏆 Sieg':e.won==='remis'?'Unentschieden':'Niederlage');if(e.gearId){const g=db.gear.find(x=>x.id===e.gearId);if(g)more.push('👟 '+esc(g.name))}
+ if(more.length)h+=`<p style="margin:12px 0 0;font-size:14px">${more.join(' · ')}</p>`;
+ box.innerHTML=h||'<p class="muted" style="margin-top:10px">Keine weiteren Details – für Kilometerzeiten braucht es eine aufgezeichnete Strecke.</p>'}
 
 /* ---------- Übungen & Vorlagen ---------- */
 function allExNames(){const s=new Set(db.exercises.map(x=>x.n));db.templates.forEach(t=>(t.ex||[]).forEach(x=>s.add(x[0])));db.entries.forEach(e=>(e.ex||[]).forEach(x=>s.add(x.name)));return[...s].sort((a,b)=>a.localeCompare(b,'de'))}
@@ -1236,6 +1299,7 @@ async function polarSync(manual,again){if(syncing||!db.polar||!db.polar.token||!
    if(!r.track&&x.has_route!==false&&gpsCapable(sport)){try{const gpx=await pget('/v3/exercises/'+encodeURIComponent(id)+'/gpx','text');if(gpx){const p=parseGpx(gpx,'');if(p[0]&&p[0].track&&p[0].track.length>1)r.track=p[0].track}}catch(e){if(e.auth)throw e}}
    c[await mergeRecord(r,{polarId:id,dev:'polar'})]++;seen.add(id)}
   let rc=0;try{rc=await recoveryFetch()}catch(e){if(e.auth)throw e}
+  try{await physFetch()}catch(e){if(e.auth)throw e}
   db.polar.seen=[...seen].slice(-500);db.polar.last=Date.now();db.polar.err=null;save();
   if(rc&&(view==='heute'))render();if(again){toast(c.neu||c.merged?`⌚ Polar: ${c.neu} zurückgeholt${c.merged?', '+c.merged+' mit Einträgen gekoppelt':''}`:'Keine gelöschten Uhrdaten der letzten 30 Tage gefunden'+(trashIds.size?' – schau auch im Papierkorb':''));render()}else if(c.neu||c.merged){toast(`⌚ Polar: ${c.neu} neu${c.merged?', '+c.merged+' ergänzt':''}`);if(view==='heute'||view==='tagebuch'||view==='settings')render()}else if(manual)toast('Polar: nichts Neues');if(view==='settings')render()}
  catch(e){db.polar.err=e.auth?'auth':e.message;save();if(e.auth)toast('Polar-Verbindung abgelaufen – bitte neu verbinden');else if(manual)toast('Abruf fehlgeschlagen: '+e.message);if(view==='settings')render()}
@@ -1266,6 +1330,18 @@ async function recoveryFetch(){if(!db.settings.devRecovery||!db.polar||!db.polar
  db.recoveryLast=Date.now();save();return n}
 async function recoverySync(manual){if(!db.polar||!db.polar.token||!syncUrl())return;try{const n=await recoveryFetch();if(manual)toast(n?'🌙 Erholungsdaten geladen':'Noch keine Erholungsdaten bei Polar');render()}catch(e){if(manual)toast('Erholungsdaten nicht abrufbar: '+(e.auth?'bitte Polar neu verbinden':e.message))}}
 
+/* Körpereinstellungen aus dem Polar-Profil (VO2max, Maximalpuls, Ruhepuls) – höchstens einmal am Tag */
+async function physFetch(force){if(!db.polar||!db.polar.token)return;const p=db.polar.phys;if(!force&&p&&Date.now()-p.at<DAY)return;
+ let x=await pget('/v3/users/physical-info','json');if(Array.isArray(x))x=x[x.length-1];if(!x)return;
+ db.polar.phys={vo2:x.vo2_max||null,maxHr:x.maximum_heart_rate||null,rhr:x.resting_heart_rate||null,at:Date.now(),mod:x.modified||null};save()}
+/* Pulszonen mit aktuellem Maximalpuls neu berechnen (GPS-Verlauf oder – bis 30 Tage – erneut von Polar) */
+async function recalcZones(){MHR=null;let n=0;
+ for(const e of db.entries){let z=null;
+  if(e.hasTrack){const t=await getTrack(e.id);if(t)z=zonesFromSeries(t.filter(p=>p[4]).map(p=>[p[2],p[4]]))}
+  if(!z&&e.polarId&&db.polar&&db.polar.token&&syncUrl()&&navigator.onLine&&Date.now()-ts(e)<30*DAY){try{const tcx=await pget('/v3/exercises/'+encodeURIComponent(e.polarId)+'/tcx','text');if(tcx){const p=parseTcx(tcx,'');if(p[0]&&p[0].zones)z=p[0].zones}}catch(err){}}
+  if(z){e.zones=z;n++}}
+ save();if(view==='statistik'||view==='heute')render();return n}
+
 /* ---------- Statistik ---------- */
 let chartEx=null;
 function vStatistik(){if(!db.entries.length)return `<div class="empty">Sobald du trainierst, erscheinen hier deine Auswertungen.</div>`;
@@ -1286,6 +1362,7 @@ function vStatistik(){if(!db.entries.length)return `<div class="empty">Sobald du
  {const jc=db.entries.filter(e=>e.catches);if(jc.length){const b=jc.reduce((a,c)=>a.catches>c.catches?a:c);pr.push(['🤹 Meiste Fänge am Stück',b.catches+' Fänge',b.start])}}
  if(lrd)pr.push(['🚴 Längste Ausfahrt',fmtKm(lrd.distance)+' km',lrd.start]);if(hrd)pr.push(['🚴 Meiste Höhenmeter',hrd.ascent+' hm',hrd.start]);if(lsw)pr.push(['🏊 Längste Schwimmeinheit',fmtKm(lsw.distance)+' km',lsw.start]);if(hb)pr.push(['🔥 Beste Hyrox-Zeit',fmtSec(hb.hyroxTotal),hb.start]);
  Object.entries(best).sort((a,b)=>b[1].w-a[1].w).forEach(([k,v])=>pr.push(['🏋️ '+k,v.w.toLocaleString('de-DE')+' kg × '+v.r+(db.settings.show1rm?' <span class="muted">(1RM ≈ '+Math.round(v.e1)+')</span>':''),v.d,k]));
+ h+=vo2Card();
  h+=`<div class="card"><div class="row sb"><p class="lbl" style="margin:0">Bestleistungen</p>${Object.keys(best).length?`<label style="font-size:13px;display:flex;align-items:center;gap:6px"><input type="checkbox" id="cb1rm" ${db.settings.show1rm?'checked':''} onchange="db.settings.show1rm=this.checked;save();render()" style="width:auto">1RM anzeigen</label>`:''}</div>`+(pr.length?pr.map(([a,b,d,k])=>`<div class="row sb" style="padding:5px 0;border-bottom:1px solid var(--line);font-size:14px;${k?'cursor:pointer':''}" ${k?`onclick="showExChart(decodeURIComponent('${enc(k)}'))"`:''}><span>${esc(a)}</span><span style="text-align:right">${b}<div class="muted" style="font-size:11px">${fmtD(d)}</div></span></div>`).join(''):'<p class="muted">Noch keine.</p>')+`</div>`;
  {const ws0=weekStart(new Date()).getTime();const wk=[...Array(4)].map((_,i)=>{const a=ws0-(3-i)*7*DAY;const z=[0,0,0,0,0];between(a,a+7*DAY).forEach(e=>{if(e.zones)e.zones.forEach((v,j)=>z[j]+=v)});return{a,z}});const tot=[0,0,0,0,0];wk.forEach(w=>w.z.forEach((v,j)=>tot[j]+=v));const T=tot.reduce((a,b)=>a+b,0);
   if(T>0){const lo=(tot[0]+tot[1])/T,mi=tot[2]/T,hi=(tot[3]+tot[4])/T;
@@ -1338,11 +1415,13 @@ function vSettings(){const s=db.settings;const kt=kraftTpls(),at=ausdTpls();
  <div class="card"><h3>⭐ Eigene Sportarten</h3>${db.customSports.map(c=>`<div class="row sb" style="padding:4px 0"><span>${esc(c.i)} ${esc(c.n)}</span><button class="sm ghost danger" onclick="db.customSports=db.customSports.filter(x=>x.id!=='${c.id}');save();render()">✕</button></div>`).join('')}
  <div class="row" style="margin-top:6px"><input id="cs_i" placeholder="🤸" style="width:60px"><input id="cs_n" placeholder="z. B. Bouldern"></div><button class="sm" style="margin-top:6px" onclick="addSport()">＋ Sportart</button>
  <p class="muted" style="margin:6px 0 0">Was beim Import nicht erkannt wird, landet bei „Allgemein“.</p></div>
- <div class="card"><h3>👤 Persönliches</h3><p style="margin:0 0 8px;font-size:14px">❤️ Maximalpuls: <b>${maxHrOf()} bpm</b> <span class="muted">${MHR&&MHR.auto?'· höchster Wert deiner Uhrdaten':MHR&&MHR.est?'· geschätzt aus Alter und Geschlecht, bis Uhrdaten da sind':'· vorläufig, bis Uhrdaten mit Puls da sind'}</span></p>
+ <div class="card"><h3>👤 Persönliches</h3><p style="margin:0 0 8px;font-size:14px">❤️ Maximalpuls: <b>${maxHrOf()} bpm</b> <span class="muted">${MHR&&MHR.own?'· selbst festgelegt'+(MHR.watch&&MHR.watch>maxHrOf()?` – <span style="color:var(--yel)">die Uhr hat schon ${MHR.watch} bpm gemessen, prüf deinen Wert</span>`:''):MHR&&MHR.auto?'· höchster Wert deiner Uhrdaten':MHR&&MHR.est?'· geschätzt aus Alter und Geschlecht, bis Uhrdaten da sind':'· vorläufig, bis Uhrdaten mit Puls da sind'}</span></p>
  <p style="margin:0 0 8px;font-size:14px">💤 Ruhepuls: <b>${restHr()} bpm</b> <span class="muted">${RH.auto?'· aus deinen Polar-Nächten':'· Standardwert, bis Erholungsdaten da sind'}</span></p>
  <div class="f"><label>Geschlecht (freiwillig)</label><div class="chips">${[['m','männlich'],['w','weiblich'],['','keine Angabe']].map(([k,n])=>`<span class="chip ${(s.sex||'')===k?'on':''}" data-sex="${k}" onclick="db.settings.sex='${k}'||null;MHR=null;save();render()">${n}</span>`).join('')}</div></div>
  <div class="row sb" style="margin:0 0 10px"><span style="font-size:14px">☀️ Morgen-Check<br><span class="muted" style="font-size:12px">Schlafqualität, Müdigkeit und Muskelkater (je 1–5) – fließen als Hinweise in die Tagesform ein</span></span><span class="chip ${s.morning?'on':''}" id="sw_morning" onclick="db.settings.morning=!db.settings.morning;save();render()">${s.morning?'an':'aus'}</span></div>
  ${db.polar&&db.polar.token?`<div class="row sb" style="margin:0 0 10px"><span style="font-size:14px">🌙 Erholungsdaten von der Uhr<br><span class="muted" style="font-size:12px">HRV, Ruhepuls und Schlaf von Polar. Gesundheitsdaten werden nur abgerufen, solange der Schalter an ist.</span></span><span class="chip ${s.devRecovery?'on':''}" id="sw_dev" onclick="db.settings.devRecovery=!db.settings.devRecovery;save();render();if(db.settings.devRecovery)recoverySync(true)">${s.devRecovery?'an':'aus'}</span></div>`:''}
+ <div class="grid2"><div class="f"><label>Maximalpuls selbst festlegen</label><input id="s_mhr" value="${s.maxHrOwn||''}" inputmode="numeric" placeholder="${db.polar&&db.polar.phys&&db.polar.phys.maxHr?'Polar: '+db.polar.phys.maxHr:'z. B. 188'}"></div><div class="f"><label>VO2max eigener Wert</label><input id="s_vo2" value="${s.vo2Own||''}" inputmode="decimal" placeholder="${db.polar&&db.polar.phys&&db.polar.phys.vo2?'Polar: '+db.polar.phys.vo2:'z. B. 48'}"></div></div>
+ <p class="muted" style="margin:-4px 0 10px;font-size:12px">Leer lassen = automatisch (Uhrdaten bzw. Schätzung).${db.polar&&db.polar.phys&&db.polar.phys.maxHr?` In deinem Polar-Profil stehen ${db.polar.phys.maxHr} bpm – oft nur „220 minus Alter“.`:''}</p>
  <div class="grid2"><div class="f"><label>Geburtsjahr (freiwillig)</label><input id="s_birth" value="${s.birth||''}" inputmode="numeric" placeholder="1990"></div><div class="f"><label>Einheiten pro Woche (Plan)</label><input id="s_plan" value="${s.plan}" inputmode="numeric"></div>
  <div class="f"><label>Rad-km zählen für die Reise zu (%)</label><input id="s_bike" value="${Math.round(s.bikeFactor*100)}" inputmode="numeric"></div><div class="f"><label>Ohne Strecke: 1 km je … min</label><input id="s_mpk" value="${s.minPerKm}" inputmode="numeric"></div></div>
  <button style="width:100%" onclick="saveSettings()">Speichern</button></div>
@@ -1363,7 +1442,9 @@ function addSport(){const n=$('#cs_n').value.trim();if(!n)return toast('Namen an
 function savePlan(){const p={runs:[],st:[]};document.querySelectorAll('[data-hp]').forEach(el=>{const[a,i]=el.dataset.hp.split('.');p[a][+i]=parseSec(el.value)});db.hyroxPlan=p;save();toast('Rennplan gespeichert');render()}
 function fillPlan(){const hs=db.entries.filter(e=>e.sport==='hyrox'&&e.hx);if(!hs.length)return toast('Noch keine Hyrox-Zeiten vorhanden');const p={runs:[],st:[]};
  for(const k of['runs','st'])for(let i=0;i<8;i++){const v=hs.map(e=>e.hx[k]&&e.hx[k][i]).filter(x=>x!=null);p[k][i]=v.length?Math.min(...v):(db.hyroxPlan[k][i]||null)}db.hyroxPlan=p;save();toast('Aus Bestzeiten übernommen – jetzt anpassen');render()}
-function saveSettings(){const s=db.settings;s.plan=num($('#s_plan').value)||4;s.bikeFactor=Math.max(0,Math.min(1,(num($('#s_bike').value)??33)/100));s.minPerKm=num($('#s_mpk').value)||10;const by=num($('#s_birth').value);s.birth=by>=1920&&by<=new Date().getFullYear()-10?by:null;MHR=null;save();render();toast('Gespeichert')}
+function saveSettings(){const s=db.settings;s.plan=num($('#s_plan').value)||4;s.bikeFactor=Math.max(0,Math.min(1,(num($('#s_bike').value)??33)/100));s.minPerKm=num($('#s_mpk').value)||10;const by=num($('#s_birth').value);s.birth=by>=1920&&by<=new Date().getFullYear()-10?by:null;
+ const old=maxHrOf();const mh=num($('#s_mhr').value);s.maxHrOwn=mh>=120&&mh<=230?Math.round(mh):null;const vo=num($('#s_vo2').value);s.vo2Own=vo>=15&&vo<=95?Math.round(vo*10)/10:null;
+ MHR=null;save();render();if(maxHrOf()!==old){toast('Gespeichert – Pulszonen werden neu berechnet …');recalcZones().then(n=>toast(`Pulszonen von ${n} Trainings neu berechnet`))}else toast('Gespeichert')}
 function addGoal(){const n=$('#g_n').value.trim(),d=$('#g_d').value;if(!n||!d)return toast('Name und Datum angeben');db.goals.push({id:uid(),name:n,date:d});save();render()}
 function addGear(){const n=$('#m_n').value.trim();if(!n)return toast('Namen angeben');db.gear.push({id:uid(),name:n,type:$('#m_t').value,startKm:num($('#m_s').value)||0,maxKm:num($('#m_x').value)});save();render()}
 function toggleRetire(id){const g=db.gear.find(x=>x.id===id);g.retired=!g.retired;save();render()}
