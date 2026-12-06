@@ -187,6 +187,13 @@ table.rect td{padding:4px 2px;border-bottom:1px solid var(--line)}
 .exo{padding:6px 4px;border-bottom:1px solid var(--line);font-size:14px}.exo.on{background:var(--acc2);border-radius:8px}
 .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
 .vgrid div{background:var(--bg,transparent);border-radius:10px}.vgrid span{display:block;font-size:12px;color:var(--tx2)}.vgrid b{font-size:17px}
+.navi{text-align:center;padding:14px 10px}.navi .narrow{font-size:110px;line-height:1;font-weight:700}.navi .ndist{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+.navi.off{border-color:var(--red)}.navi.off .ndist{font-size:28px;color:var(--red)}
+.nrow{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.nrow b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.nrow span{font-size:12px;color:var(--tx2)}
+.pday{padding:6px 0;border-bottom:1px solid var(--line)}.pday select{width:100%}
+.ghost{text-align:center;font-weight:700;margin-top:6px;font-size:18px}.ghost.ahead{color:var(--grn)}.ghost.behind{color:var(--red)}
+.ccard{border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0;background:var(--card,transparent);line-height:1.6}.ccard h3{margin:4px 0 8px}.cbig{font-size:26px}
+.cmo{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:110px;align-items:end;margin:6px 0 10px}.cmo div{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}.cmo i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0}.cmo span{font-size:11px;color:var(--tx2)}
 
 </style>
 </head>
@@ -203,7 +210,7 @@ table.rect td{padding:4px 2px;border-bottom:1px solid var(--line)}
 <input type="file" id="backupIn" accept=".json,application/json" hidden>
 <script>
 "use strict";
-const VERSION='1.10.0';
+const VERSION='1.12.2';
 /* ---------- Grunddaten ---------- */
 const STR=s=>s==='kraft'||s==='home';
 const BASE_SPORTS={kraft:{n:'Kraft',i:'🏋️'},home:{n:'Homeworkout',i:'🏠'},hyrox:{n:'Hyrox',i:'🔥'},laufen:{n:'Laufen',i:'🏃'},gravel:{n:'Gravelbike',i:'🚴'},spinning:{n:'Spinning',i:'🚲'},schwimmen:{n:'Schwimmen',i:'🏊'},wandern:{n:'Wandern',i:'🥾'},padel:{n:'Padel',i:'🎾'},squash:{n:'Squash',i:'🟡'},handball:{n:'Handball',i:'🤾'},golf:{n:'Golf',i:'⛳'},yoga:{n:'Yoga',i:'🧘'},pilates:{n:'Pilates',i:'🧘‍♀️'},seil:{n:'Seilspringen',i:'🪢'},ski:{n:'Skifahren',i:'⛷️'},langlauf:{n:'Langlauf',i:'🎿'},koordination:{n:'Koordination',i:'🤹'},dehnen:{n:'Dehnen',i:'🤸'},sonst:{n:'Allgemein',i:'✨'}};
@@ -280,7 +287,7 @@ function migrate(d){const hadMigr=!!d.migr;const b=blank();d=Object.assign(b,d);
 const isRace=e=>!!(e&&e.race);
 
 /* Kurzinfo nach Updates */
-const NEWS={'1.10.0':['📖 Tagebuch: Antippen zeigt erst eine Übersicht (Zeit, Strecke, Pace, Puls, schnellster km), mit Knopf „Details“ für Kilometerzeiten, Puls- und Tempoverlauf','❤️ Maximalpuls selbst festlegen – Pulszonen alter Trainings werden neu berechnet','🫁 VO2max in der Statistik: eigener Wert, Wert aus dem Polar-Profil und Schätzung aus deinen Läufen'],'1.9.1':['🗑 Papierkorb: Gelöschte Einträge bleiben 30 Tage unter Einstellungen und lassen sich wiederherstellen','↺ Polar: „Gelöschte Uhrdaten erneut abrufen“ holt versehentlich gelöschte Uhr-Einheiten der letzten 30 Tage zurück und koppelt sie mit nachgetragenen Einträgen'],'1.9.0':['🏆 Tageserfolge wiederholen sich im Monat nicht mehr, dazu viele neue Lebenserfolge und Bestleistungs-Erfolge (neue Bestzeit, neues Gewicht)','🙈 Erfolge erscheinen erst, wenn du sie erreicht hast','🏠 Neue Sportarten: Homeworkout (mit Übungen und Sätzen), Pilates, Seilspringen','💪 Rund 40 neue Übungen; Übungen ohne Gewicht zeigen nur Wiederholungen (mit „+ kg“ für Zusatzgewicht)','✋ Im Training: Übung lange drücken zum Umsortieren, Ersetzen oder Entfernen; Sätze lassen sich löschen'],'1.8.0':['🧘 Yoga-Arten: Yin, Restorative, Hatha, Vinyasa, Power/Ashtanga, Mobility – jede wirkt unterschiedlich auf die Belastung','👤 Geschlecht und Geburtsjahr unter Persönliches (freiwillig) – für Maximalpuls-Schätzung und Belastung','❤️ Genauere Herz-Kreislauf-Belastung: gewichtet harte Pulsbereiche stärker und nutzt deinen Ruhepuls von Polar','🏋️ 1RM-Anzeige ist jetzt optional – Haken in der Statistik bei den Bestleistungen'],
+const NEWS={'1.12.2':['🔮 Prognose jetzt doppelt: „Bestläufe“ (Riegel, Mittel deiner 3 stärksten der letzten 25 Läufe) und „Training“ (alle Läufe, über den Puls auf volle Anstrengung umgerechnet)'],'1.12.1':['🔬 Erholung nach aktuellem Stand: logarithmierte HRV mit 7-Tage-Schnitt und persönlichem Normalbereich statt fester Prozentgrenzen','📊 Herz-Kreislauf: gewichtete gleitende Durchschnitte, die letzte Woche zählt nicht mehr in „gewohnt“','ℹ️ Neu unter Einstellungen: „Wie rechnet die App?“ – was gemessen, was etabliert und was geschätzt ist'],'1.12.0':['💡 Vorschlag des Tages und 📈 Progressions-Assistent – beide unter Einstellungen → Persönliches einschaltbar','🔮 Prognose für 5 km bis Marathon und Hyrox-Idealzeit in der Statistik','⚖️ Körpergewicht und Maße mit Verlauf, dazu Kraft im Verhältnis zum Körpergewicht','👻 Route folgen: Vergleich mit deiner Bestzeit auf derselben Route','🧳 Mehrtägige Touren aus mehreren Einheiten','📜 Jahresrückblick „Die Chronik“ unter Erfolge – auch als Bild','📱 Schnellzugriff: App-Symbol lange drücken'],'1.11.0':['📅 Trainingsplan im eigenen Rhythmus (z. B. 7 oder 9 Tage, wiederholend oder einmalig) – das heutige Training steht auf „Heute“ mit Start-Knopf','🧭 Route folgen: GPX-Route laden, im Training große Pfeile mit Metern bis zur Abbiegung, dazu Puls, km/h und gefahrene km','❤️ Pulssensor wie der Polar H6 wird gemerkt und verbindet sich beim Training automatisch neu'],'1.10.0':['📖 Tagebuch: Antippen zeigt erst eine Übersicht (Zeit, Strecke, Pace, Puls, schnellster km), mit Knopf „Details“ für Kilometerzeiten, Puls- und Tempoverlauf','❤️ Maximalpuls selbst festlegen – Pulszonen alter Trainings werden neu berechnet','🫁 VO2max in der Statistik: eigener Wert, Wert aus dem Polar-Profil und Schätzung aus deinen Läufen'],'1.9.1':['🗑 Papierkorb: Gelöschte Einträge bleiben 30 Tage unter Einstellungen und lassen sich wiederherstellen','↺ Polar: „Gelöschte Uhrdaten erneut abrufen“ holt versehentlich gelöschte Uhr-Einheiten der letzten 30 Tage zurück und koppelt sie mit nachgetragenen Einträgen'],'1.9.0':['🏆 Tageserfolge wiederholen sich im Monat nicht mehr, dazu viele neue Lebenserfolge und Bestleistungs-Erfolge (neue Bestzeit, neues Gewicht)','🙈 Erfolge erscheinen erst, wenn du sie erreicht hast','🏠 Neue Sportarten: Homeworkout (mit Übungen und Sätzen), Pilates, Seilspringen','💪 Rund 40 neue Übungen; Übungen ohne Gewicht zeigen nur Wiederholungen (mit „+ kg“ für Zusatzgewicht)','✋ Im Training: Übung lange drücken zum Umsortieren, Ersetzen oder Entfernen; Sätze lassen sich löschen'],'1.8.0':['🧘 Yoga-Arten: Yin, Restorative, Hatha, Vinyasa, Power/Ashtanga, Mobility – jede wirkt unterschiedlich auf die Belastung','👤 Geschlecht und Geburtsjahr unter Persönliches (freiwillig) – für Maximalpuls-Schätzung und Belastung','❤️ Genauere Herz-Kreislauf-Belastung: gewichtet harte Pulsbereiche stärker und nutzt deinen Ruhepuls von Polar','🏋️ 1RM-Anzeige ist jetzt optional – Haken in der Statistik bei den Bestleistungen'],
  '1.7.1':['⏱ Drei Tachos: Muskeln, Herz-Kreislauf, Erholung','☀️ Neuer Morgen-Check (Schlafqualität, Müdigkeit, Muskelkater)','🌙 Erholungsdaten von Polar: HRV, Ruhepuls, Schlaf','🤾 Handball als Sportart']};
 
 /* Speicher: IndexedDB (groß), Rückfall localStorage */
@@ -361,7 +368,15 @@ const loadEst=e=>trimpOf(e)==null;
 const muscleLoad=e=>(e.duration||0)*rpeOf(e);
 function rpeConflict(e){if(!e.rpe||NOHR.has(e.sport))return null;const h=hrRpe(e);if(h==null||Math.abs(h-e.rpe)<3)return null;return{h,u:e.rpe}}
 function sumLoad(a,b){return between(a,b).reduce((s,e)=>s+loadOf(e),0)}
-function acwr(now=Date.now()){const acute=sumLoad(now-7*DAY,now+1);const chronic=sumLoad(now-28*DAY,now+1)/4;const first=db.entries.length?Math.min(...db.entries.map(ts)):now;const days=(now-first)/DAY;return{acute,chronic,ratio:chronic>0?acute/chronic:(acute>0?1.6:0),building:days<21}}
+/* Belastung im Vergleich zu gewohnt: gleitende, gewichtete Durchschnitte (EWMA, Williams et al. 2017).
+   Akut = 7-Tage-EWMA bis heute, gewohnt = 28-Tage-EWMA bis vor 7 Tagen ("entkoppelt": die letzte Woche zählt nicht in "gewohnt"). */
+let ACW={};
+function acwr(now=Date.now()){const key=VER+'_'+Math.floor(now/36e5);if(ACW[key])return ACW[key];const end=dayStart(new Date(now)).getTime()+DAY;const N=120;const L=[];for(let i=N-1;i>=0;i--){const a=end-(i+1)*DAY;L.push(sumLoad(a,Math.min(a+DAY,now+1)))}
+ const ew=(arr,n)=>{const l=2/(n+1);let v=0;for(const x of arr)v=l*x+(1-l)*v;return v};
+ if(!L[N-1])L.pop(); /* heute noch nichts trainiert: der Tag zählt erst, wenn etwas dazukommt */
+ const acuteD=ew(L,7),chronD=ew(L.slice(0,L.length-7),28);const acute=acuteD*7,chronic=chronD*7;
+ const first=db.entries.length?Math.min(...db.entries.map(ts)):now;const days=(now-first)/DAY;
+ const r={acute,chronic,ratio:chronic>1?acute/chronic:(acute>0?1.6:0),building:days<28};if(Object.keys(ACW).length>40)ACW={};ACW[key]=r;return r}
 function zone(r){if(r<0.8)return{k:'low',n:'Unterfordert',c:'var(--blu)'};if(r<=1.3)return{k:'ok',n:'Optimal',c:'var(--grn)'};if(r<=1.5)return{k:'hi',n:'Erhöht',c:'var(--yel)'};return{k:'over',n:'Überlastung',c:'var(--red)'}}
 function libEx(name){const n=name.trim().toLowerCase();return db.exercises.find(x=>x.n.toLowerCase()===n)}
 function guessMuscles(name){const n=name.toLowerCase();
@@ -625,7 +640,7 @@ function vHeute(){const now=new Date();const f=fatigue();
  h+=raceAsk();
  if(goal){const dd=Math.ceil((dayStart(goal.date)-dayStart(now))/DAY);h+=`<div class="card row sb"><div><b>${esc(goal.name)}</b><div class="muted">${fmtD(goal.date)}</div></div><div style="text-align:right"><span style="font-size:24px;font-weight:600">${dd}</span><div class="muted">Tage</div></div></div>`}
  if(pending.length)h+=`<div class="card"><p class="lbl">Neu von der Uhr</p>`+pending.map(e=>`<div class="item" onclick="editEntry('${e.id}',true)"><div class="ico">${sp(e.sport).i}</div><div style="flex:1"><div class="t">${esc(sp(e.sport).n)} · ${fmtDur(e.duration)}</div><div class="s">${fmtD(e.start)}, ${fmtT(e.start)}${e.hrAvg?' · Ø '+e.hrAvg+' bpm':''}${e.kcal?' · '+e.kcal+' kcal':''}</div></div><span style="color:var(--acc);font-size:14px">Ergänzen</span></div>`).join('')+`</div>`;
- h+=morningCard()+formCard(f);
+ h+=morningCard()+planCard()+suggestCard()+formCard(f);
  h+=`<div class="grid2" style="margin:12px 0"><button class="pri" onclick="startChooser()">▶ Training starten</button><button onclick="newEntry()">＋ Nachtragen</button></div>`;
  if(db.entries.length>=5&&(!db.lastBackup||Date.now()-db.lastBackup>14*DAY))h+=`<div class="card row sb" style="border-color:var(--yel)"><span style="font-size:14px">💾 Letzte Sicherung ${db.lastBackup?'vor '+Math.floor((Date.now()-db.lastBackup)/DAY)+' Tagen':'noch nie'}</span><button class="sm" onclick="openSecs.add('💾 Datensicherung');go('settings');setTimeout(()=>$('#bkcard').scrollIntoView(),50)">Sichern</button></div>`;
  if(today.length)h+=`<div class="card"><p class="lbl">Heute eingetragen</p>${today.map(rowHtml).join('')}</div>`;
@@ -655,14 +670,18 @@ function muscleState(f){const tired=MK.filter(k=>fLevel(f[k])===2),some=MK.filte
 function hkState(){const a=acwr();const z=zone(a.ratio);const m={low:[88,'viel Luft'],ok:[75,'optimal'],hi:[50,'erhöht'],over:[18,'Überlastung']}[z.k];
  return{a,z,k:z.k,v:a.acute||a.chronic?m[0]:null,txt:a.acute||a.chronic?m[1]:'noch keine Daten'}}
 /* Erholung vom Gerät: Abweichung vom persönlichen Normalwert (Mittel der letzten 14 Nächte, ab 5 Nächten) */
-function recBase(key,day){const vals=[];for(let i=1;i<=14;i++){const r=db.recovery[dkey(addDays(day,-i))];if(r&&r[key]!=null)vals.push(r[key])}return vals.length>=5?{m:vals.reduce((a,b)=>a+b,0)/vals.length,n:vals.length}:{m:null,n:vals.length}}
+/* Normalbereich: Mittelwert und Streuung der letzten Nächte (ab 5 Nächten in 14 Tagen, bis 28 Nächte); HRV logarithmiert (lnRMSSD) */
+function recBase(key,day,tf=x=>x){const v14=[],v28=[];for(let i=1;i<=28;i++){const r=db.recovery[dkey(addDays(day,-i))];if(r&&r[key]!=null){v28.push(tf(r[key]));if(i<=14)v14.push(1)}}
+ if(v14.length<5)return{m:null,n:v14.length};const m=v28.reduce((a,b)=>a+b,0)/v28.length;const sd=Math.sqrt(v28.reduce((a,b)=>a+(b-m)**2,0)/Math.max(1,v28.length-1));return{m,sd,n:v14.length}}
+function rec7(key,day,tf=x=>x){const v=[];for(let i=0;i<7;i++){const r=db.recovery[dkey(addDays(day,-i))];if(r&&r[key]!=null)v.push(tf(r[key]))}return v.length>=3?v.reduce((a,b)=>a+b,0)/v.length:null}
 function devRecovery(day=new Date()){if(!db.settings.devRecovery)return null;const r=db.recovery[dkey(day)];
  if(!r||(r.hrv==null&&r.rhr==null&&r.sleep==null))return{none:1};
  const out={r,rows:[],pts:0,base:false,need:5};
- const add=(k,lbl,fmt,score)=>{if(r[k]==null)return;const b=recBase(k,day);let d=null,p=0;if(b.m!=null){out.base=true;d=r[k]-b.m;p=score(d,b.m)}else out.need=Math.min(out.need,5-b.n);out.pts+=p;out.rows.push({lbl,v:fmt(r[k]),b:b.m!=null?fmt(b.m):null,d,p,k})};
- add('hrv','HRV',v=>Math.round(v)+' ms',(d,m)=>d/m<=-.2?-2:d/m<=-.1?-1:d/m>=.1?1:0);
- add('rhr','Ruhepuls (Nacht-Ø)',v=>Math.round(v)+' bpm',d=>d>=6?-2:d>=3?-1:d<=-3?1:0);
- add('sleep','Schlaf',v=>fmtDur(v),d=>d<=-90?-2:d<=-45?-1:0);
+ const add=(k,lbl,fmt,score,tf=x=>x,inv=x=>x,floor=0)=>{if(r[k]==null)return;const b=recBase(k,day,tf);let d=null,p=0,rng=null;if(b.m!=null){out.base=true;const sd=Math.max(b.sd||0,floor);const x=tf(r[k]);d=x-b.m;p=score(d/sd,rec7(k,day,tf),b.m,sd,d);rng=fmt(inv(b.m-sd)).replace(/ (ms|bpm)$/,'')+'–'+fmt(inv(b.m+sd))}else out.need=Math.min(out.need,5-b.n);out.pts+=p;out.rows.push({lbl,v:fmt(r[k]),b:rng,d,p,k})};
+ /* HRV (lnRMSSD): Einzelnacht unter Normalbereich (−1 bzw. −2 Streuungen) und 7-Tage-Schnitt unter der kleinsten bedeutsamen Änderung (−0,5 Streuungen) */
+ add('hrv','HRV',v=>Math.round(v)+' ms',(z,a7,m,sd)=>(z<=-2?-2:z<=-1?-1:z>=1?1:0)+(a7!=null&&a7<m-.5*sd?-1:0),Math.log,Math.exp,0.06);
+ add('rhr','Ruhepuls (Nacht-Ø)',v=>Math.round(v)+' bpm',z=>z>=2?-2:z>=1?-1:z<=-1?1:0,x=>x,x=>x,1.5);
+ add('sleep','Schlaf',v=>fmtDur(v),(z,a,m,sd,d)=>d<=-90?-2:d<=-45?-1:0,x=>x,x=>x,20);
  out.level=out.base?(out.pts>=1?2:out.pts===0?1:out.pts>=-2?0:-1):null;return out}
 function selfRecovery(){const c=todayCheck();if(!c||c.skip)return null;const s=(c.sleep-3)-(c.tired-3);return{c,level:s>=2?2:s>=0?1:s>=-2?0:-1}}
 function recState(){const on=db.settings.morning||db.settings.devRecovery;const d=devRecovery(),s=selfRecovery();
@@ -702,7 +721,7 @@ function recDetails(R){const s=db.settings;
  if(s.devRecovery){const d=R.d;h+=`<p class="lbl" style="margin-top:8px">⌚ Von der Uhr${d&&d.r&&d.r.src?' · '+(d.r.src==='polar'?'Polar':esc(d.r.src)):''}</p>`;
   if(!d||d.none)h+=`<p class="muted" style="margin:0">Keine Erholungsdaten für letzte Nacht – Uhr nachts nicht getragen oder noch nicht synchronisiert. Das zählt nicht als schlechte Erholung.</p>`;
   else{h+=`<table class="rect">${d.rows.map(x=>`<tr><td>${x.lbl}</td><td><b>${x.v}</b></td><td class="muted">${x.b?'normal '+x.b:'–'}</td><td style="color:${x.p<0?(x.p<-1?'var(--red)':'var(--yel)'):x.p>0?'var(--grn)':'var(--tx2)'}">${x.d==null?'':x.p<0?'▼':x.p>0?'▲':'●'}</td></tr>`).join('')}</table>`;
-   if(!d.base)h+=`<p class="muted" style="margin:4px 0 0;font-size:12px">Dein Normalwert wird ab 5 Nächten in 14 Tagen angezeigt – noch ${d.need} ${d.need===1?'Nacht':'Nächte'}.</p>`;
+   if(!d.base)h+=`<p class="muted" style="margin:4px 0 0;font-size:12px">Dein Normalbereich wird ab 5 Nächten in 14 Tagen angezeigt – noch ${d.need} ${d.need===1?'Nacht':'Nächte'}.</p>`;
    if(d.r.nr)h+=`<p style="margin:6px 0 0;font-size:13px">Polar Nightly Recharge: <b>${NR[d.r.nr-1]||d.r.nr}</b>${d.r.ans!=null?` · ANS-Charge ${d.r.ans.toLocaleString('de-DE')}`:''} <span class="muted">(Wert von Polar, nicht eingerechnet)</span></p>`}}
  if(s.morning){const c=R.s&&R.s.c;h+=`<p class="lbl" style="margin-top:10px">☀️ Dein Gefühl</p>`;
   h+=c?`<p style="margin:0;font-size:14px">${Object.entries(MC).map(([k,[l,w]])=>`${l}: <b>${w[c[k]-1]}</b>`).join(' · ')} <a href="#" onclick="event.preventDefault();mcEdit()" style="color:var(--acc)">ändern</a></p>`:`<p class="muted" style="margin:0">Heute noch kein Morgen-Check. <a href="#" onclick="event.preventDefault();mcDraft._open=1;delete (db.checks||{})[dkey(new Date())];render()" style="color:var(--acc)">Jetzt ausfüllen</a></p>`}
@@ -714,9 +733,9 @@ function formCard(f){const M=muscleState(f),H=hkState(),R=recState();const open=
  if(open==='m')det=`<p class="lbl" style="margin-top:4px">Erholung nach Muskelgruppen</p>${groupTiles(f)}<p class="lbl" style="margin-top:12px">Einzelne Muskeln</p>${bodyHtml(f)}`;
  if(open==='h'){const ws=weekStart(new Date()).getTime();const loads=[...Array(7)].map((_,i)=>sumLoad(ws+i*DAY,ws+(i+1)*DAY));const mx=Math.max(400,...loads);
   const l28=between(Date.now()-28*DAY,Date.now()+1);const est=l28.filter(loadEst).length;
-  det=`${gaugeSvg(a.ratio)}<p style="text-align:center;margin:0;font-size:13px" class="muted">7 Tage: ${Math.round(a.acute)} · Ø gewohnt: ${Math.round(a.chronic)} · Verhältnis ${r1(a.ratio).toLocaleString('de-DE')}</p>
+  det=`${gaugeSvg(a.ratio)}<p style="text-align:center;margin:0;font-size:13px" class="muted">Letzte 7 Tage: ${Math.round(a.acute)} · gewohnt: ${Math.round(a.chronic)} pro Woche · Verhältnis ${r1(a.ratio).toLocaleString('de-DE')}</p>
   ${a.building?'<p class="muted" style="text-align:center;margin:4px 0 0">Aufbauphase: Nach 3–4 Wochen mit Einträgen wird die Anzeige genau.</p>':''}
-  <p class="muted" style="margin:8px 0 0;font-size:12px">Berechnet aus deinem Puls (Zeit in den Pulszonen).${est?` ${est} von ${l28.length} Einheiten der letzten 4 Wochen ohne Puls – dort aus deiner Anstrengung geschätzt.`:''}</p>
+  <p class="muted" style="margin:8px 0 0;font-size:12px">Zeigt, wie deine Belastung im Vergleich zu dem liegt, was du gewohnt bist – kein Verletzungsrisiko. Gewichtete Durchschnitte, die letzte Woche zählt nicht in „gewohnt“. Belastung aus deinem Puls (Banister-TRIMP, Zeit in den Pulszonen).${est?` ${est} von ${l28.length} Einheiten der letzten 4 Wochen ohne Puls – dort aus deiner Anstrengung geschätzt.`:''}</p>
   <p class="lbl" style="margin-top:12px">Diese Woche</p><div class="wk">${loads.map((v,i)=>`<div><i class="${v?'':'zero'}" style="height:${v?Math.max(6,v/mx*100):4}%"></i><span>${WD[i]}</span></div>`).join('')}</div>`}
  if(open==='r')det=recDetails(R);
  return `<div class="card"><p class="lbl" style="margin:0 0 4px">Tagesform</p><div class="tachos${R.on?'':' two'}">${t('m',M.v,'Muskeln',M.lv&&M.names?M.txt+': '+M.names:M.txt)}${t('h',H.v,'Herz-Kreislauf',H.txt)}${R.on?t('r',R.v,'Erholung',R.txt):''}</div>
@@ -761,9 +780,9 @@ function maybeNews(){if(db.seenVer===VERSION)return false;const show=!!NEWS[VERS
 
 /* ---------- Tagebuch ---------- */
 let tbFilter='alle',tbSearch='';
-function vTagebuch(){const sw=`<div class="seg"><span class="${tbMode==='liste'?'on':''}" onclick="tbMode='liste';render()">📖 Liste</span><span class="${tbMode==='kal'?'on':''}" onclick="tbMode='kal';render()">📅 Kalender</span></div>`;if(tbMode==='kal')return sw+vKalender();let l=sorted();const used=[...new Set(l.map(e=>e.sport))];if(tbFilter!=='alle')l=l.filter(e=>e.sport===tbFilter);
+function vTagebuch(){const sw=`<div class="seg"><span class="${tbMode==='liste'?'on':''}" onclick="tbMode='liste';render()">📖 Liste</span><span class="${tbMode==='kal'?'on':''}" onclick="tbMode='kal';render()">📅 Kalender</span></div>`;if(tbMode==='kal')return sw+vKalender();let l=sorted();const tch=toursChips();const used=[...new Set(l.map(e=>e.sport))];if(tbFilter!=='alle')l=l.filter(e=>e.sport===tbFilter);
  if(tbSearch){const q=tbSearch.toLowerCase();l=l.filter(e=>[e.notes,e.title,e.kind,e.opponent,e.partner,e.result,sp(e.sport).n,...(e.ex||[]).map(x=>x.name)].join(' ').toLowerCase().includes(q))}
- let h=sw+`<input placeholder="Suchen: Übung, Gegner, Notiz …" value="${esc(tbSearch)}" oninput="tbSearch=this.value;clearTimeout(window._st);window._st=setTimeout(()=>{render();const i=document.querySelector('main input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)">
+ let h=sw+tch+`<input placeholder="Suchen: Übung, Gegner, Notiz …" value="${esc(tbSearch)}" oninput="tbSearch=this.value;clearTimeout(window._st);window._st=setTimeout(()=>{render();const i=document.querySelector('main input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)">
  <div class="scroll-x" style="margin:10px 0"><span class="chip ${tbFilter==='alle'?'on':''}" onclick="tbFilter='alle';render()">Alle</span>${used.map(k=>`<span class="chip ${tbFilter===k?'on':''}" onclick="tbFilter='${k}';render()">${sp(k).i} ${esc(sp(k).n)}</span>`).join('')}</div>`;
  if(!l.length)return h+`<div class="empty">Noch keine Einträge. Starte ein Training oder trage eins nach.</div><button class="pri" style="width:100%" onclick="newEntry()">＋ Eintrag anlegen</button>`;
  const groups={};for(const e of l)(groups[wkey(e.start)]=groups[wkey(e.start)]||[]).push(e);
@@ -904,6 +923,8 @@ function viewEntry(id){const e=db.entries.find(x=>x.id===id);if(!e)return;const 
  <div id="vfast"></div>${e.zones?`<div style="margin:8px 0 0">${zonesBar(e.zones,1)}</div>`:''}
  ${e.hasTrack?`<div class="map" id="vmap" style="margin-top:10px"></div>`:''}
  ${e.note?`<p style="margin:10px 0 0;font-size:14px">📝 ${esc(e.note)}</p>`:''}
+ ${(()=>{const t=tourOf(e.id);return t?`<p style="margin:10px 0 0;font-size:14px">🧳 Etappe von <a href="#" onclick="event.preventDefault();tourView('${t.id}')" style="color:var(--acc)">${esc(t.name)}</a></p>`:e.distance||e.hasTrack?`<button class="sm ghost" id="tourbtn" style="margin-top:8px" onclick="tourAddSheet('${e.id}')">🧳 Zu einer Tour hinzufügen</button>`:''})()}
+ ${e.routeId?(()=>{const r=(db.routes||[]).find(x=>x.id===e.routeId);return r?`<p class="muted" style="margin:6px 0 0;font-size:13px">🧭 Route „${esc(r.name)}“${r.best?` · Bestzeit ${fmtSec(r.best.sec)}`:''}</p>`:''})():''}
  <div class="grid2" style="margin-top:12px"><button id="vdetbtn" onclick="vDetails('${e.id}')">Details</button><button class="pri" id="veditbtn" onclick="closeSheet();editEntry('${e.id}')">Bearbeiten</button></div><div id="vdet"></div>`);
  if(e.hasTrack)getTrack(e.id).then(pts=>{if(!pts||pts.length<2)return;const el=$('#vmap');if(el)drawMap(el,pts,{mode:'pace',every:bike?5000:1000});
   const sp_=splits(pts,bike?5000:1000).filter(x=>!x.part);if(sp_.length>1){let bi=0;sp_.forEach((x,i)=>{if(x.sec<sp_[bi].sec)bi=i});const f=$('#vfast');if(f)f.innerHTML=`<p style="margin:10px 0 0;font-size:14px">⚡ Schnellster ${bike?'Abschnitt':'Kilometer'}: <b>${bike?`km ${bi*5}–${bi*5+5}`:'km '+(bi+1)}</b> in ${fmtSec(sp_[bi].sec)} (${speedTxt(e.sport,sp_[bi].d,sp_[bi].sec)})</p>`}})}
@@ -965,6 +986,88 @@ function saveTpl(){tSync();const t=tdraft;if(!t.name.trim())return toast('Namen 
  else if(!t.work||!t.work.v)return toast('Intervall / Hauptteil angeben');
  delete t._new;const i=db.templates.findIndex(x=>x.id===t.id);if(i>=0)db.templates[i]=t;else db.templates.push(t);save();closeSheet();render();toast('Vorlage gespeichert')}
 
+/* ---------- Trainingsplan im eigenen Rhythmus (Zyklus) ---------- */
+const dParse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const dDiff=(a,b)=>Math.round((dayStart(b)-dayStart(a))/DAY);
+function planSlotAt(k){const P=db.plan;if(!P||!P.start||!P.days||!P.days.length)return null;const i=dDiff(dParse(P.start),dParse(k))-(P.shift||0);if(i<0)return null;if(!P.repeat&&i>=P.len)return null;return{...P.days[i%P.len],n:i%P.len+1,i}}
+function planItems(k){const L=db.planLog||{};const out=[];const s=planSlotAt(k);if(s&&!(L[k]&&L[k].moved))out.push({...s,from:k});
+ for(const f in L)if(L[f]&&L[f].moved===k){const m=planSlotAt(f);if(m)out.push({...m,from:f})}return out.filter(x=>x.v&&x.v!=='r'||x.from===k)}
+function slotInfo(s){if(!s||!s.v||s.v==='r')return{name:'Ruhetag',i:'😴',rest:true};if(s.v.startsWith('t:')){const t=db.templates.find(x=>x.id===s.v.slice(2));return t?{name:t.name,i:sp(t.sport).i,sport:t.sport,tid:t.id}:{name:'Vorlage fehlt',i:'❓'}}
+ const k=s.v.slice(2);return{name:(s.txt||sp(k).n),i:sp(k).i,sport:k}}
+function planDone(it,k){const inf=slotInfo(it);if(inf.rest)return false;const L=(db.planLog||{})[it.from];if(L&&L.done)return true;const d=dParse(k).getTime();return between(d,d+DAY).some(e=>e.sport===inf.sport||(STR(inf.sport)&&STR(e.sport)))}
+function planCard(){if(!db.plan)return '';const k=dkey(new Date());const items=planItems(k);const L=db.planLog||{};
+ const nx=[1,2,3].map(o=>{const kk=dkey(addDays(new Date(),o));const it=planItems(kk);return `<span>${WD[(addDays(new Date(),o).getDay()+6)%7]} ${it.length?it.map(x=>slotInfo(x).i).join(''):'😴'}</span>`}).join('');
+ let h='';const R=typeof recState==='function'?recState():null;const H=typeof hkState==='function'?hkState():null;
+ for(const it of items){const inf=slotInfo(it);if(inf.rest){h+=`<p style="margin:4px 0">😴 <b>Ruhetag</b> laut Plan</p>`;continue}
+  const skip=L[it.from]&&L[it.from].skip;const done=!skip&&planDone(it,k);
+  h+=`<div class="row sb" style="align-items:center;margin:4px 0"><div><b>${inf.i} ${esc(inf.name)}</b>${it.txt&&it.v.startsWith('t:')?`<div class="muted" style="font-size:13px">${esc(it.txt)}</div>`:''}${it.from!==k?'<div class="muted" style="font-size:12px">verschoben</div>':''}</div>${done?'<span class="badge" style="background:var(--grn);color:#fff">✓ erledigt</span>':skip?'<span class="muted">ausgelassen</span>':`<button class="pri sm" data-plan="start" onclick="planStart('${it.from}')">Starten</button>`}</div>`;
+  if(!done&&!skip){h+=`<div class="row" style="gap:6px;flex-wrap:wrap"><button class="sm ghost" onclick="planMove('${it.from}')">→ Auf morgen</button><button class="sm ghost" onclick="planShift()">⇥ Plan +1 Tag</button><button class="sm ghost" onclick="planSkip('${it.from}')">Auslassen</button></div>`;
+   if((R&&R.level!=null&&R.level<=0)||(H&&H.k==='over'))h+=`<p class="muted" style="margin:6px 0 0;font-size:13px">💡 Deine Tagesform ist heute angeschlagen – lieber locker: ruhige Einheit, Dehnen oder verschieben.</p>`}}
+ if(!items.length)h+=`<p style="margin:4px 0" class="muted">Heute nichts geplant.</p>`;
+ return `<div class="card" id="plancard"><p class="lbl" style="margin:0 0 4px">📅 Trainingsplan</p>${h}<div class="row muted" style="gap:12px;font-size:13px;margin-top:8px">Nächste Tage: ${nx}</div></div>`}
+function planStart(f){const inf=slotInfo(planSlotAt(f)||{});if(!inf.sport)return;startLive(inf.sport,inf.tid)}
+function planLogSet(f,o){db.planLog=db.planLog||{};db.planLog[f]={...(db.planLog[f]||{}),...o};save();render()}
+function planMove(f){planLogSet(f,{moved:dkey(addDays(dParse(f),1>dDiff(dParse(f),new Date())?dDiff(dParse(f),new Date())+1:1))});toast('Auf morgen verschoben')}
+function planSkip(f){planLogSet(f,{skip:1})}
+function planShift(){db.plan.shift=(db.plan.shift||0)+1;save();render();toast('Restlicher Plan um einen Tag verschoben')}
+/* Editor */
+function planOpts(cur){const tp=db.templates;const g=(l,a)=>a.length?`<optgroup label="${l}">${a.join('')}</optgroup>`:'';const o=(v,n)=>`<option value="${v}" ${cur===v?'selected':''}>${esc(n)}</option>`;
+ return o('r','😴 Ruhetag')+g('Vorlagen',tp.map(t=>o('t:'+t.id,sp(t.sport).i+' '+t.name)))+g('Sportart (frei)',Object.entries(allSports()).map(([k,s])=>o('s:'+k,s.i+' '+s.n)))}
+let planDraft=null;
+function editPlan(){const P=db.plan||{start:dkey(weekStart(new Date())),len:7,repeat:true,days:[]};planDraft=JSON.parse(JSON.stringify(P));planDraft.days=[...Array(planDraft.len)].map((_,i)=>planDraft.days[i]||{v:'r',txt:''});renderPlanEd()}
+function renderPlanEd(){const P=planDraft;const st=dParse(P.start);
+ openSheet(`<div class="row sb"><h2>📅 Trainingsplan</h2><button class="ghost" onclick="closeSheet()">✕</button></div>
+ <div class="grid2"><div class="f"><label>Start (Tag 1)</label><input type="date" id="pl_start" value="${P.start}" onchange="planDraft.start=this.value;setTimeout(renderPlanEd)"></div><div class="f"><label>Zykluslänge (Tage)</label><input id="pl_len" inputmode="numeric" value="${P.len}" onchange="planLen(this.value)"></div></div>
+ <div class="row sb" style="margin:0 0 8px"><span style="font-size:14px">🔁 Wiederholen<br><span class="muted" style="font-size:12px">${P.repeat?`Nach Tag ${P.len} geht es wieder mit Tag 1 los`:`Plan endet am ${fmtD(addDays(st,P.len-1))}`}</span></span><span class="chip ${P.repeat?'on':''}" id="pl_rep" onclick="planDraft.repeat=!planDraft.repeat;renderPlanEd()">${P.repeat?'an':'aus'}</span></div>
+ ${P.days.map((d,i)=>`<div class="pday"><div class="muted" style="font-size:12px">Tag ${i+1} · ${fmtD(addDays(st,i))}</div><div class="grid2"><select data-pd="${i}" onchange="planDraft.days[${i}].v=this.value">${planOpts(d.v)}</select><input placeholder="Notiz (optional)" value="${esc(d.txt||'')}" onchange="planDraft.days[${i}].txt=this.value"></div></div>`).join('')}
+ <div class="grid2" style="margin-top:12px">${db.plan?`<button class="danger" onclick="if(confirm('Trainingsplan löschen?')){db.plan=null;db.planLog={};save();closeSheet();render()}">Plan löschen</button>`:'<span></span>'}<button class="pri" id="pl_save" onclick="saveTPlan()">Speichern</button></div>`)}
+function planLen(v){const n=Math.max(1,Math.min(90,Math.round(num(v)||7)));planDraft.len=n;while(planDraft.days.length<n)planDraft.days.push({v:'r',txt:''});planDraft.days.length=n;setTimeout(renderPlanEd)}
+function saveTPlan(){const P=planDraft;if(!P.start)return toast('Startdatum wählen');const changed=!db.plan||db.plan.start!==P.start||db.plan.len!==P.len;if(changed)P.shift=0;db.plan=P;if(changed)db.planLog={};save();closeSheet();render();toast('Trainingsplan gespeichert')}
+function planSettingsCard(){const P=db.plan;return `<div class="card" id="planset"><h3>📅 Trainingsplan</h3>${P?`<p style="margin:0 0 8px;font-size:14px">${P.len}-Tage-Rhythmus ab ${fmtD(dParse(P.start))}${P.repeat?' · wiederholt sich':' · einmalig'}${P.shift?` · ${P.shift} Tag${P.shift>1?'e':''} verschoben`:''}</p><div class="row" style="gap:4px;flex-wrap:wrap;margin-bottom:8px">${P.days.map((d,i)=>`<span class="chip" style="cursor:default">${i+1} ${slotInfo(d).i}</span>`).join('')}</div>`:'<p class="muted" style="margin:0 0 8px">Leg einen Plan an – als Wochenplan (7 Tage), in deinem eigenen Rhythmus (z. B. 9 Tage) oder einmalig bis zu einem Wettkampf.</p>'}<button class="sm" id="planedit" onclick="editPlan()">${P?'Plan bearbeiten':'＋ Plan anlegen'}</button></div>`}
+
+/* ---------- Routen (GPX) & abgespecktes Navi ---------- */
+function bearing(a,b){const r=v=>v*Math.PI/180;const y=Math.sin(r(b[1]-a[1]))*Math.cos(r(b[0]));const x=Math.cos(r(a[0]))*Math.sin(r(b[0]))-Math.sin(r(a[0]))*Math.cos(r(b[0]))*Math.cos(r(b[1]-a[1]));return(Math.atan2(y,x)*180/Math.PI+360)%360}
+const angDiff=(a,b)=>((b-a+540)%360)-180;
+function resample(pts,step=10){const out=[pts[0]];let carry=0;for(let i=1;i<pts.length;i++){let a=pts[i-1];const b=pts[i];let seg=hav(a,b);if(!seg)continue;let pos=step-carry;while(pos<=seg){const f=pos/seg;out.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);pos+=step}carry=seg-(pos-step)}
+ const l=pts[pts.length-1];if(hav(out[out.length-1],l)>2)out.push(l);return out.map(p=>[r5(p[0]),r5(p[1])])}
+function routeTurns(R){const n=R.length;const t=[];const W=3;for(let i=W;i<n-W;i++){const d=angDiff(bearing(R[i-W],R[i]),bearing(R[i],R[i+W]));if(Math.abs(d)>=35)t.push({i,a:d})}
+ const out=[];for(const x of t){const l=out[out.length-1];if(l&&x.i-l.i<=4){if(Math.abs(x.a)>Math.abs(l.a))out[out.length-1]=x}else out.push(x)}
+ return out.map(x=>({i:x.i,d:x.i*10,a:Math.round(x.a)}))}
+const arrowOf=a=>{const b=Math.abs(a);if(b<35)return '↑';if(b>=140)return '↩';if(b<65)return a>0?'↗':'↖';return a>0?'→':'←'};
+const turnTxt=a=>{const b=Math.abs(a);if(b<35)return 'geradeaus';if(b>=140)return 'wenden';const s=a>0?'rechts':'links';return b<65?'leicht '+s:s};
+async function importRoute(files){let n=0;for(const f of files){try{const x=new DOMParser().parseFromString(await f.text(),'application/xml');let pts=[...x.getElementsByTagNameNS('*','trkpt')];if(!pts.length)pts=[...x.getElementsByTagNameNS('*','rtept')];
+  const raw=pts.map(p=>[+p.getAttribute('lat'),+p.getAttribute('lon')]).filter(p=>isFinite(p[0])&&isFinite(p[1]));if(raw.length<2)continue;
+  const nm=(x.getElementsByTagNameNS('*','name')[0]||{}).textContent||f.name.replace(/\.gpx$/i,'');const R=resample(raw);const id='rt'+uid();
+  await putTrack(id,R);db.routes=db.routes||[];db.routes.push({id,name:nm.trim().slice(0,60),km:Math.round(R.length*10/100)/10,turns:routeTurns(R)});n++}catch(e){}}
+ save();render();toast(n?`${n} Route${n>1?'n':''} importiert`:'Keine Route in der Datei gefunden')}
+function routesCard(){const R=db.routes||[];return `<div class="card" id="routescard"><h3>🧭 Routen</h3><p class="muted" style="margin:0 0 8px;font-size:13px">GPX-Route laden (z. B. aus Komoot oder brouter.de). Beim Start fürs Rad, Laufen oder Wandern kannst du ihr mit Pfeilen folgen.</p>
+ ${R.map(r=>`<div class="row sb" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(r.name)}<br><span class="muted" style="font-size:12px">${fmtKm(r.km)} km · ${r.turns.length} Abbiegungen</span></span><button class="sm ghost danger" onclick="if(confirm('Route löschen?')){db.routes=db.routes.filter(x=>x.id!=='${r.id}');save();render()}">✕</button></div>`).join('')}
+ <label class="btn sm" style="display:inline-block;margin-top:8px">＋ GPX-Route laden<input type="file" id="rtfile" accept=".gpx,application/gpx+xml,application/xml" multiple style="display:none" onchange="importRoute(this.files)"></label></div>`}
+let NAV=null;
+async function navStart(rid,sport){const r=(db.routes||[]).find(x=>x.id===rid);if(!r)return;startLive(sport||'gravel');const L=db.live;L.nav={rid,idx:0,warned:{}};L.title='🧭 '+r.name;save();NAV={r,pts:await getTrack(rid)};gpsStart(true);render()}
+async function navEnsure(){const L=db.live;if(!L||!L.nav)return null;if(NAV&&NAV.r.id===L.nav.rid&&NAV.pts)return NAV;const r=(db.routes||[]).find(x=>x.id===L.nav.rid);if(!r)return null;NAV={r,pts:await getTrack(r.id)};return NAV}
+function navState(){const L=db.live;if(!L||!L.nav||!NAV||!NAV.pts)return null;const g=L.gps;const P=NAV.pts;const me=g&&g.pts.length?g.pts[g.pts.length-1]:null;if(!me)return{wait:1};
+ let best=-1,bd=1e9;const lo=Math.max(0,L.nav.idx-30),hi=Math.min(P.length,L.nav.idx+400);for(let i=lo;i<hi;i++){const d=hav(me,P[i]);if(d<bd){bd=d;best=i}}
+ if(bd>60)for(let i=0;i<P.length;i++){const d=hav(me,P[i]);if(d<bd){bd=d;best=i}}
+ if(bd<=60)L.nav.idx=best;const cur=L.nav.idx*10;navProf(L,cur,bd<=60);const rest=Math.max(0,(P.length-1)*10-cur);
+ const t=NAV.r.turns.find(x=>x.d>cur+5);const toT=t?t.d-cur:rest;
+ let heading=null;if(g.pts.length>=2){const a=g.pts[Math.max(0,g.pts.length-4)];if(hav(a,me)>8)heading=bearing(a,me)}
+ const off=bd>50;let back=null;if(off){const tb=bearing(me,P[best]);back=heading==null?'↑':arrowOf(angDiff(heading,tb))}
+ return{off,bd:Math.round(bd),back,turn:t,toT,rest,cur,finish:!t||rest<=toT}}
+function navCue(st){const L=db.live;if(!st||st.off||!st.turn)return;const w=L.nav.warned;const k=st.turn.i;
+ if(st.toT<=100&&!w[k+'a']){w[k+'a']=1;beep(1);try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}}
+ if(st.toT<=20&&!w[k+'b']){w[k+'b']=1;beep(2);try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}}}
+function navHtml(){const L=db.live;const st=navState();const g=L.gps||{dist:0,pts:[]};const cs=curSpeed(g);
+ const sp_=cs?(cs.d/cs.dt*3.6):null;let big,lbl,sub;
+ if(!st||st.wait){big='📍';lbl='Warte auf GPS …';sub=''}
+ else if(st.off){big=st.back;lbl=`⚠ Route verlassen`;sub=`${st.bd} m zur Route`}
+ else if(st.finish){big='🏁';lbl=st.rest<1000?Math.round(st.rest)+' m':fmtKm(st.rest/1000)+' km';sub='bis zum Ziel'}
+ else{big=arrowOf(st.turn.a);lbl=st.toT<1000?Math.round(st.toT/10)*10+' m':fmtKm(st.toT/1000)+' km';sub=turnTxt(st.turn.a)+` · noch ${fmtKm(st.rest/1000)} km`}
+ navCue(st);
+ return `<div class="card navi ${st&&st.off?'off':''}" id="navi"><div class="narrow">${big}</div><div class="ndist" id="ndist">${lbl}</div><div class="muted" id="nsub" style="text-align:center">${sub}</div>${st&&!st.wait?ghostTxt(L,st.cur):''}
+ <div class="nrow"><div><b id="nhr">${lastHr||'–'}</b><span>❤️ bpm</span></div><div><b id="nspd">${sp_!=null?r1(sp_).toLocaleString('de-DE'):'–'}</b><span>km/h</span></div><div><b id="nkm">${fmtKm(g.dist/1000)}</b><span>km gefahren</span></div></div></div>`}
+function updNav(){const L=db.live;if(!L||!L.nav||view!=='live')return;const el=$('#navi');if(!el)return;navEnsure().then(()=>{const n=$('#navi');if(n)n.outerHTML=navHtml()})}
+
 /* ---------- Training starten / Live ---------- */
 function startChooser(){if(db.live)return go('live');
  const at=ausdTpls();
@@ -972,6 +1075,7 @@ function startChooser(){if(db.live)return go('live');
  <p class="lbl">🏋️ Krafttraining</p><div class="grid2">${kraftTpls().filter(t=>t.sport==='kraft').map(t=>`<button onclick="startLive('kraft','${t.id}')">${esc(t.name)}</button>`).join('')}<button onclick="startLive('kraft')">Freies Training</button></div>
  <p class="lbl" style="margin-top:14px">🏠 Homeworkout</p><div class="grid2">${kraftTpls().filter(t=>t.sport==='home').map(t=>`<button onclick="startLive('home','${t.id}')">${esc(t.name)}</button>`).join('')}<button onclick="startLive('home')">Freies Homeworkout</button></div>
  ${at.length?`<p class="lbl" style="margin-top:14px">⏱ Geführte Vorlagen</p>${at.map(t=>`<button style="width:100%;text-align:left;margin:3px 0" onclick="startLive('${t.sport}','${t.id}')">${sp(t.sport).i} ${esc(t.name)}<div class="muted">${esc(tplSummary(t))}</div></button>`).join('')}`:''}
+${(db.routes||[]).length?`<p class="lbl" style="margin-top:14px">🧭 Route folgen</p>${db.routes.map(r=>`<div class="row" style="gap:6px;margin:3px 0"><span style="flex:1">${esc(r.name)} <span class="muted">· ${fmtKm(r.km)} km</span></span><button class="sm" data-nav="${r.id}" onclick="navStart('${r.id}','gravel')">🚴</button><button class="sm" onclick="navStart('${r.id}','laufen')">🏃</button><button class="sm" onclick="navStart('${r.id}','wandern')">🥾</button></div>`).join('')}`:''}
  <p class="lbl" style="margin-top:14px">Freies Training (Stoppuhr${'bluetooth' in navigator?' + Live-Puls':''})</p><div class="sgrid">${Object.entries(allSports()).filter(([k])=>!STR(k)).map(([k,s])=>`<button class="sg" onclick="startLive('${k}')"><span>${s.i}</span>${esc(s.n)}</button>`).join('')}</div>`)}
 function expandSteps(t){if(t.steps){const a=[];for(const s of t.steps){if(s.both){a.push({lbl:s.lbl+' – links',k:'work',m:'t',v:s.v});a.push({lbl:s.lbl+' – rechts',k:'work',m:'t',v:s.v})}else a.push({lbl:s.lbl,k:s.p?'rest':'work',m:'t',v:s.v})}return a}const a=[];if(t.warm&&t.warm.v)a.push({lbl:'Aufwärmen',k:'warm',m:t.warm.m,v:t.warm.v});const n=t.n||1;
  for(let i=0;i<n;i++){a.push({lbl:n>1?`Intervall ${i+1}/${n}`:'Hauptteil',k:'work',m:t.work.m,v:t.work.v});if(t.rest&&t.rest.v&&i<n-1)a.push({lbl:'Pause',k:'rest',m:t.rest.m,v:t.rest.v})}
@@ -981,7 +1085,7 @@ function startLive(sport,tid){closeSheet();const t=db.templates.find(x=>x.id===t
  if(t&&STR(sport)){L.ex=t.ex.map(([n,s,r])=>({name:n,target:r,sets:prefillSets(n,s,r,false)}));t.ex.forEach((x,i)=>{if(x[3]&&i>0){const id=L.ex[i-1].ss||(L.ex[i-1].ss='g'+uid());L.ex[i].ss=id}})}
  if(t&&!STR(sport)){L.steps=expandSteps(t);L.si=0;L.sst=0;L.slog=[];L.tplKind=(t.steps?null:t.n>1?'Intervall':null)}
  if(gpsCapable(sport))L.gps={on:false,pts:[],dist:0};
- db.live=L;save();go('live');wake()}
+ db.live=L;save();go('live');wake();setTimeout(autoHr,400)}
 function elapsedS(L){return (Date.now()-L.start-L.pausedMs-(L.paused?Date.now()-L.paused:0))/1000}
 function togglePause(){const L=db.live;if(L.paused){const d=Date.now()-L.paused;L.pausedMs+=d;if(L.restEnd)L.restEnd+=d;L.paused=null;toast('Weiter geht’s')}else{L.paused=Date.now();toast('Pausiert')}save();render()}
 let wl=null;async function wake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}}catch(e){}}
@@ -990,10 +1094,11 @@ function ssLetters(ex){const m={};let c=0;const out=[];const cnt={};ex.forEach(x
  ex.forEach((x,i)=>{if(x.ss&&cnt[x.ss]>1){if(!(x.ss in m))m[x.ss]=String.fromCharCode(65+c++);ix[x.ss]=(ix[x.ss]||0)+1;out[i]=m[x.ss]+ix[x.ss]}else out[i]=''});return out}
 function vLive(){const L=db.live;if(!L){setTimeout(()=>go('heute'));return ''}const S=sp(L.sport);
  let h=`<div class="card"><div class="row sb"><div><b>${S.i} ${esc(L.title||S.n)}</b><div class="muted">seit ${fmtT(L.start)}</div></div><div style="text-align:right"><div id="el" style="font-size:22px;font-weight:600;font-variant-numeric:tabular-nums">0:00</div><div class="hr" id="hrv">${hrDev?'♥ –':''}</div></div></div>
- <div class="tbar">${'bluetooth' in navigator?`<button class="tb ${hrDev?'on':''}" data-act="hr" onclick="connectHr()"><span class="i">⌚</span>${hrDev?'Puls an':'Puls'}</button>`:''}
+ <div class="tbar">${'bluetooth' in navigator?`<button class="tb ${hrDev?'on':''}" data-act="hr" onclick="connectHr()"><span class="i">❤️</span>${hrDev?esc(shortSensor(hrDev.name)):db.settings.hrSensor?esc(shortSensor(db.settings.hrSensor.name)):'Puls'}</button>`:''}
  ${L.gps&&'geolocation' in navigator?`<button class="tb ${L.gps.on?'on':''}" data-act="gps" onclick="${L.gps.on?'gpsStop()':'gpsStart()'}"><span class="i">📍</span>${L.gps.on?'GPS an':'GPS'}</button>`:''}
  <button class="tb ${L.paused?'on':''}" data-act="pause" onclick="togglePause()"><span class="i">${L.paused?'▶️':'⏸️'}</span>${L.paused?'Weiter':'Pause'}</button>
  <button class="tb" data-act="lock" onclick="lockOn()"><span class="i">🔒</span>Sperren</button></div></div>`;
+ if(L.nav){h+=navHtml();if(!NAV||NAV.r.id!==L.nav.rid)navEnsure().then(()=>{if(view==='live')updNav()})}
  if(L.paused)h+=`<div class="rest" style="background:var(--yel2);color:var(--yel)">⏸ Training pausiert – Zeit steht</div>`;
  h+=`<div id="restbox"></div>`;
  if(STR(L.sport)){const x=L.ex[L.cur];const gl=ssLetters(L.ex);
@@ -1001,7 +1106,7 @@ function vLive(){const L=db.live;if(!L){setTimeout(()=>go('heute'));return ''}co
   if(x){const last=lastExercise(x.name,L.start);const lw=last?last.filter(t=>t.type!=='w'):[];const b=bestBefore(x.name,L.start);const curIdx=x.sets.findIndex(s=>!s.done);const nx=L.ex[L.cur+1];const linked=x.ss&&nx&&nx.ss===x.ss;const pr=progHint(x,lw);const tm=isTimed(x.name);const bw=!tm&&isBW(x.name)&&!x.addKg&&!x.sets.some(s=>s.weight>0);
    h+=`<div class="card ${x.ss?'ss':''}"><div class="row sb"><h3 style="margin:0" onpointerdown="lpStart(${L.cur})" onpointerup="lpEnd()" onpointerleave="lpEnd()" onpointercancel="lpEnd()" oncontextmenu="event.preventDefault()">${gl[L.cur]?'<span style="color:var(--gold)">'+gl[L.cur]+'</span> ':''}${esc(x.name)}</h3><div class="row" style="gap:0"><button class="sm ghost" onclick="showExChart(decodeURIComponent('${enc(x.name)}'))" aria-label="Verlauf">📈</button><button class="sm ghost" id="exmenu" onclick="exMenu(${L.cur})" aria-label="Übung verschieben, ersetzen oder entfernen">⋯</button></div></div>
    <p class="muted" style="margin:2px 0 6px">${lw.length?'Letztes Mal: '+(tm?lw.map(s=>(s.reps??0)+' s').join(', '):bw?lw.map(s=>(s.reps??0)+' Wdh.').join(', '):lw.map(s=>(s.reps??'–')+'×'+(s.weight??0).toLocaleString('de-DE')).join(', ')+' kg'):'Neue Übung'}${b&&!tm?' · Bestwert '+b.toLocaleString('de-DE')+' kg':''}</p>
-   ${pr?`<div class="hint"><span>💡 ${pr.t}</span>${pr.btn?`<button class="sm" onclick="applyProg()">${pr.btn}</button>`:''}</div>`:''}
+   ${pr?`<div class="hint"><span>💡 ${pr.t}</span>${pr.btn?`<button class="sm" onclick="applyProg()">${pr.btn}</button>`:''}</div>`:''}${(()=>{const p=plateau(x.name);return p?`<div class="hint" id="plat"><span>📈 ${esc(p.txt)}</span></div>`:''})()}
    <div class="sethead ${bw?'bw':''}"><span></span><span>${tm?'Ziel (Sek.)':'Wdh.'}</span>${bw?'':`<span>${tm?'Timer':'kg'}</span>`}<span></span><span></span></div>
    ${x.sets.map((s,j)=>{const run=L.tmr&&L.tmr.ex===L.cur&&L.tmr.set===j;return `<div class="set ${bw?'bw':''} ${s.done?'done':''} ${j===curIdx?'cur':''} ${s.type==='w'?'warm':''}"><span class="stype" onclick="lType(${j})">${setLabel(x.sets,j)}</span>
    <div class="step"><button onclick="lv(${j},'reps',${tm?-5:-1})">−</button><input id="in_${j}_reps" value="${s.reps??0}" inputmode="numeric" onfocus="this.select()" onchange="lset(${j},'reps',this.value)" aria-label="${tm?'Sekunden':'Wiederholungen'}"><button onclick="lv(${j},'reps',${tm?5:1})">+</button></div>
@@ -1012,8 +1117,8 @@ function vLive(){const L=db.live;if(!L){setTimeout(()=>go('heute'));return ''}co
   else h+=`<div class="empty">Füge deine erste Übung hinzu.</div><button style="width:100%" onclick="liveAddEx()">＋ Übung</button>`;
   h+=`<div class="card"><div class="row sb"><span>⏱ Pausentimer</span><span class="chip ${L.timer?'on':''}" onclick="db.live.timer=!db.live.timer;db.live.restEnd=null;save();render()">${L.timer?'an':'aus'}</span></div>
   ${L.timer?`<div class="chips" style="margin-top:8px">${[60,90,120,180].map(s=>`<span class="chip ${L.rest===s?'on':''}" onclick="db.live.rest=${s};save();render()">${fmtSec(s)}</span>`).join('')}</div><p class="muted" style="margin:6px 0 0">Bei Supersätzen startet die Pause erst nach der letzten Übung der Runde.</p>`:''}</div>`}
- else if(L.steps)h+=gpsCard(L)+stepsView(L);
- else{h+=gpsCard(L)+`<div class="card"><div class="big" id="bigel">0:00</div>`;
+ else if(L.steps)h+=(L.nav?'':gpsCard(L))+stepsView(L);
+ else{h+=(L.nav?'':gpsCard(L))+`<div class="card"><div class="big" id="bigel">0:00</div>`;
   if(L.sport==='hyrox'){const seq=hyroxSeq();const k=L.laps.length;const nx=seq[k];const pt=planSeg(k);const d=planDelta(L.laps);
    h+=`${d!=null?`<p style="text-align:center;margin:2px 0 6px;font-weight:600" class="${d<=0?'ahead':'behind'}">${d<=0?fmtSec(-d)+' vor Plan':fmtSec(d)+' hinter Plan'}</p>`:''}
    <p class="muted" style="text-align:center;margin:4px 0">${nx?'Aktuell: <b>'+nx+'</b>':'Alle Stationen erledigt'}</p>
@@ -1084,6 +1189,7 @@ function liveFinish(){const L=db.live;if(L.paused){L.pausedMs+=Date.now()-L.paus
  if(gpsWatch!=null)navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;
  const dur=Math.max(1,Math.round(elapsedS(L)/60));
  const e={id:L.id,start:new Date(L.start).toISOString(),sport:L.sport,duration:dur,source:'live',confirmed:true,pains:{},title:L.title||''};
+ if(L.nav)navFinish(L,e);
  if(STR(L.sport))e.ex=L.ex.map(x=>({name:x.name,...(x.ss?{ss:x.ss}:{}),sets:x.sets.filter(s=>s.done).map(s=>({reps:s.reps,weight:s.weight,done:true,...(s.type?{type:s.type}:{})}))})).filter(x=>x.sets.length);
  if(L.hr.length){e.hrAvg=Math.round(L.hr.reduce((a,b)=>a+b,0)/L.hr.length);e.hrMax=Math.max(...L.hr);const zz=zonesFromSamples(L.hr,dur);if(zz)e.zones=zz}
  if(L.catches)e.catches=L.catches;
@@ -1112,7 +1218,7 @@ async function setupHr(dev){const srv=await(await dev.gatt.connect()).getPrimary
  ch.addEventListener('characteristicvaluechanged',ev=>{const v=ev.target.value;const fl=v.getUint8(0);lastHr=fl&1?v.getUint16(1,true):v.getUint8(1);if(db.live&&!db.live.paused&&lastHr>30){db.live.hr.push(lastHr);if(db.live.hr.length%10===0)save()}});
  await ch.startNotifications();hrDev=dev;reconTries=0}
 async function connectHr(){if(hrDev){disconnectHr();render();return}
- try{const dev=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]});hrDevice=dev;dev.addEventListener('gattserverdisconnected',onHrLost);await setupHr(dev);toast('Puls verbunden');render()}
+ try{const sv=db.settings.hrSensor;const dev=await navigator.bluetooth.requestDevice(sv&&sv.name&&!connectHr.any?{filters:[{name:sv.name}],optionalServices:['heart_rate']}:{filters:[{services:['heart_rate']}]});connectHr.any=false;hrDevice=dev;dev.addEventListener('gattserverdisconnected',onHrLost);await setupHr(dev);db.settings.hrSensor={id:dev.id,name:dev.name||'Pulssensor'};save();toast('Puls verbunden: '+(dev.name||'Sensor'));render()}
  catch(e){toast(e.name==='NotFoundError'?'Kein Gerät gewählt':'Verbindung fehlgeschlagen: '+e.message)}}
 async function onHrLost(){hrDev=null;if(!hrDevice||!db.live){return}if(reconTries===0)toast('Puls getrennt – verbinde neu …');
  while(hrDevice&&db.live&&reconTries<6){reconTries++;await new Promise(r=>setTimeout(r,2000*reconTries));try{await setupHr(hrDevice);toast('Puls wieder verbunden');if(view==='live')render();return}catch(e){}}
@@ -1153,6 +1259,12 @@ function exMove(k,d,sel){const L=db.live;const j=k+d;if(j<0||j>=L.ex.length)retu
 function exRemove(i){const L=db.live;L.ex.splice(i,1);L.tmr=null;L.cur=Math.max(0,Math.min(L.cur>i?L.cur-1:L.cur,L.ex.length-1));save();closeSheet();render()}
 let REPL=null;
 function exReplace(i){closeSheet();liveAddEx();REPL=i;const h=$('#ovl h2');if(h)h.textContent='Übung ersetzen';const b=$('#ovl button.pri');if(b)b.textContent='Ersetzen'}
+
+/* Pulssensor (z. B. Polar H6): merken, automatisch wieder verbinden */
+const shortSensor=n=>(n||'Sensor').replace(/^Polar\s+/,'').replace(/\s+[0-9A-F]{6,8}$/i,'').slice(0,12);
+async function autoHr(){const sv=db.settings.hrSensor;if(hrDev||!sv||!navigator.bluetooth||!navigator.bluetooth.getDevices)return false;
+ try{const ds=await navigator.bluetooth.getDevices();const dev=ds.find(d=>d.id===sv.id)||ds.find(d=>d.name===sv.name);if(!dev)return false;hrDevice=dev;dev.addEventListener('gattserverdisconnected',onHrLost);await setupHr(dev);toast('Puls verbunden: '+shortSensor(dev.name));if(view==='live')render();return true}catch(e){hrDevice=null;return false}}
+function hrOther(){connectHr.any=true;if(hrDev){disconnectHr()}connectHr()}
 
 /* ---------- Strecken, Karte, GPS, Sperre ---------- */
 const GPS_SPORTS=['laufen','gravel','wandern','langlauf','ski','golf','sonst'];
@@ -1220,7 +1332,7 @@ function curSpeed(g){const p=g.pts;if(p.length<2)return null;const lt=p[p.length
 function updGps(){const L=db.live;if(!L||!L.gps||view!=='live')return;const g=L.gps;const e=$('#gdist');if(!e){if(g.on&&g.pts.length===1)render();return}e.textContent=fmtKm(g.dist/1000);
  const cs=curSpeed(g);const gp=$('#gpace');if(gp)gp.textContent=cs?speedTxt(L.sport,cs.d,cs.dt).replace(' /km','').replace(' km/h',''):'–';
  const av=$('#gavg');if(av&&g.dist>50)av.textContent='Ø '+speedTxt(L.sport,g.dist,elapsedS(L));
- updLock()}
+ updLock();updNav()}
 /* Sperre */
 let locked=false;
 function lockOn(){if(locked)return;locked=true;const o=document.createElement('div');o.id='lock';
@@ -1333,7 +1445,7 @@ async function recoverySync(manual){if(!db.polar||!db.polar.token||!syncUrl())re
 /* Körpereinstellungen aus dem Polar-Profil (VO2max, Maximalpuls, Ruhepuls) – höchstens einmal am Tag */
 async function physFetch(force){if(!db.polar||!db.polar.token)return;const p=db.polar.phys;if(!force&&p&&Date.now()-p.at<DAY)return;
  let x=await pget('/v3/users/physical-info','json');if(Array.isArray(x))x=x[x.length-1];if(!x)return;
- db.polar.phys={vo2:x.vo2_max||null,maxHr:x.maximum_heart_rate||null,rhr:x.resting_heart_rate||null,at:Date.now(),mod:x.modified||null};save()}
+ db.polar.phys={w:x.weight||null,vo2:x.vo2_max||null,maxHr:x.maximum_heart_rate||null,rhr:x.resting_heart_rate||null,at:Date.now(),mod:x.modified||null};save()}
 /* Pulszonen mit aktuellem Maximalpuls neu berechnen (GPS-Verlauf oder – bis 30 Tage – erneut von Polar) */
 async function recalcZones(){MHR=null;let n=0;
  for(const e of db.entries){let z=null;
@@ -1361,8 +1473,8 @@ function vStatistik(){if(!db.entries.length)return `<div class="empty">Sobald du
  const pr=[];if(r5)pr.push(['🏃 Schnellste Pace ab 5 km',fmtPace(r5.duration/r5.distance),r5.start]);if(r10)pr.push(['🏃 Schnellste Pace ab 10 km',fmtPace(r10.duration/r10.distance),r10.start]);if(lr)pr.push(['🏃 Längster Lauf',fmtKm(lr.distance)+' km',lr.start]);
  {const jc=db.entries.filter(e=>e.catches);if(jc.length){const b=jc.reduce((a,c)=>a.catches>c.catches?a:c);pr.push(['🤹 Meiste Fänge am Stück',b.catches+' Fänge',b.start])}}
  if(lrd)pr.push(['🚴 Längste Ausfahrt',fmtKm(lrd.distance)+' km',lrd.start]);if(hrd)pr.push(['🚴 Meiste Höhenmeter',hrd.ascent+' hm',hrd.start]);if(lsw)pr.push(['🏊 Längste Schwimmeinheit',fmtKm(lsw.distance)+' km',lsw.start]);if(hb)pr.push(['🔥 Beste Hyrox-Zeit',fmtSec(hb.hyroxTotal),hb.start]);
- Object.entries(best).sort((a,b)=>b[1].w-a[1].w).forEach(([k,v])=>pr.push(['🏋️ '+k,v.w.toLocaleString('de-DE')+' kg × '+v.r+(db.settings.show1rm?' <span class="muted">(1RM ≈ '+Math.round(v.e1)+')</span>':''),v.d,k]));
- h+=vo2Card();
+ Object.entries(best).sort((a,b)=>b[1].w-a[1].w).forEach(([k,v])=>pr.push(['🏋️ '+k,v.w.toLocaleString('de-DE')+' kg × '+v.r+relStr(k,v.w)+(db.settings.show1rm?' <span class="muted">(1RM ≈ '+Math.round(v.e1)+')</span>':''),v.d,k]));
+ h+=forecastCard()+vo2Card()+bodyCard()+plateauCard();
  h+=`<div class="card"><div class="row sb"><p class="lbl" style="margin:0">Bestleistungen</p>${Object.keys(best).length?`<label style="font-size:13px;display:flex;align-items:center;gap:6px"><input type="checkbox" id="cb1rm" ${db.settings.show1rm?'checked':''} onchange="db.settings.show1rm=this.checked;save();render()" style="width:auto">1RM anzeigen</label>`:''}</div>`+(pr.length?pr.map(([a,b,d,k])=>`<div class="row sb" style="padding:5px 0;border-bottom:1px solid var(--line);font-size:14px;${k?'cursor:pointer':''}" ${k?`onclick="showExChart(decodeURIComponent('${enc(k)}'))"`:''}><span>${esc(a)}</span><span style="text-align:right">${b}<div class="muted" style="font-size:11px">${fmtD(d)}</div></span></div>`).join(''):'<p class="muted">Noch keine.</p>')+`</div>`;
  {const ws0=weekStart(new Date()).getTime();const wk=[...Array(4)].map((_,i)=>{const a=ws0-(3-i)*7*DAY;const z=[0,0,0,0,0];between(a,a+7*DAY).forEach(e=>{if(e.zones)e.zones.forEach((v,j)=>z[j]+=v)});return{a,z}});const tot=[0,0,0,0,0];wk.forEach(w=>w.z.forEach((v,j)=>tot[j]+=v));const T=tot.reduce((a,b)=>a+b,0);
   if(T>0){const lo=(tot[0]+tot[1])/T,mi=tot[2]/T,hi=(tot[3]+tot[4])/T;
@@ -1380,10 +1492,140 @@ function vStatistik(){if(!db.entries.length)return `<div class="empty">Sobald du
   h+=`<div class="card"><p class="lbl">Wehwehchen (letzte 60 Tage)</p>${Object.entries(pc).sort((a,b)=>b[1].n-a[1].n).map(([p,v])=>{const top=Object.entries(v.sp).sort((a,b)=>b[1]-a[1])[0];return `<div class="row sb" style="font-size:14px;padding:4px 0"><span class="chip w${v.max}" style="padding:2px 8px;font-size:12px">${p}</span><span class="muted">${v.n}× · meist bei ${esc(sp(top[0]).n)}</span></div>`}).join('')}${Object.values(pc).some(v=>v.n>=3)?'<p class="muted" style="margin:6px 0 0">Wenn etwas öfter auftaucht, lohnt sich ein Blick von Physio oder Arzt.</p>':''}</div>`}
  return h}
 
+/* ---------- Schnellzugriff vom App-Symbol ---------- */
+function shortcut(a){if(a==='live')startChooser();else if(a==='add')newEntry();else if(a==='check'){if(!db.settings.morning){db.settings.morning=true;save()}mcDraft={_open:1};delete (db.checks||{})[dkey(new Date())];go('heute')}else if(a==='body')bodyEdit()}
+
+/* ---------- Vorschlag des Tages (optional) ---------- */
+function exMainFat(name,f){const g=exMuscles(name);let s=0,w=0;for(const k in g){s+=(f[k]||0)*g[k];w+=g[k]}return w?s/w:0}
+function suggestToday(){if(!db.settings.suggest)return null;const now=Date.now();const f=fatigue();const R=recState(),H=hkState();
+ const recent=between(now-60*DAY,now+1).filter(e=>e.confirmed!==false);
+ const rout=db.templates.find(t=>t.sport==='dehnen')||db.templates.find(t=>t.steps);
+ if((R.level!=null&&R.level<0)||H.k==='over')return{t:'Erholung statt Training',why:H.k==='over'?'Deine Woche war deutlich härter als gewohnt.':'Dein Körper ist heute angeschlagen.',sub:'20–30 min Mobility, Dehnen oder ein Spaziergang',sport:rout?rout.sport:'dehnen',tid:rout&&rout.id};
+ if(recent.length<3)return{t:'Einfach anfangen',why:'Für einen genauen Vorschlag fehlen noch ein paar Einträge.',sub:'Jede lockere Einheit zählt',sport:null};
+ const by={};recent.forEach(e=>{const k=STR(e.sport)?'kraft':e.sport;(by[k]=by[k]||[]).push(ts(e))});let best=null;
+ for(const k in by){const l=by[k].sort((a,b)=>a-b);if(l.length<2)continue;const gap=(l[l.length-1]-l[0])/(l.length-1)/DAY;const since=(now-l[l.length-1])/DAY;if(since<0.5)continue;const sc=since/Math.max(1.5,gap);if(!best||sc>best.sc)best={k,since,gap,sc}}
+ if(!best)return{t:'Heute schon trainiert',why:'Alle deine Sportarten waren gerade dran.',sub:'Gönn dir Erholung oder etwas Lockeres',sport:null};
+ const easy=R.level===0||H.k==='hi';const hard=!easy&&H.k==='low'&&(R.level==null||R.level>=1);
+ const why=`${best.k==='kraft'?'Kraft':sp(best.k).n} zuletzt vor ${Math.round(best.since)} ${Math.round(best.since)===1?'Tag':'Tagen'}${best.gap<14?` (sonst etwa alle ${Math.max(1,Math.round(best.gap))} Tage)`:''}`;
+ if(best.k==='kraft'){const tp=db.templates.filter(t=>STR(t.sport)&&t.ex&&t.ex.length);if(!tp.length)return{t:'Krafttraining',why,sub:'Freies Training',sport:'kraft'};
+  const sc=tp.map(t=>({t,v:t.ex.reduce((s,x)=>s+exMainFat(x[0],f),0)/t.ex.length})).sort((a,b)=>a.v-b.v)[0];
+  const fresh=MK.filter(k=>(f[k]||0)<=30&&sc.t.ex.some(x=>(exMuscles(x[0])[k]||0)>=0.5)).slice(0,3).map(k=>MN[k]);
+  return{t:sc.t.name,why:why+(fresh.length?` · ${fresh.join(', ')} ${fresh.length>1?'sind':'ist'} erholt`:''),sub:easy?'Heute eher mit etwas weniger Gewicht':hard?'Gute Voraussetzungen – gern schwer':'Normal trainieren',sport:sc.t.sport,tid:sc.t.id}}
+ const at=db.templates.filter(t=>t.sport===best.k&&!t.steps);const iv=at.find(t=>t.n>1),ls=at.find(t=>!(t.n>1));
+ const tp=hard?iv:ls;return{t:sp(best.k).n+(hard?': gern zügig oder Intervalle':easy?': locker':': locker bis mittel'),why,sub:tp?'Vorlage: '+tp.name:(hard?'Ein paar schnelle Abschnitte einbauen':'In ruhigem Tempo'),sport:best.k,tid:tp&&tp.id}}
+function suggestCard(){const s=suggestToday();if(!s)return '';const k=dkey(new Date());if(db.plan&&planItems(k).some(it=>!slotInfo(it).rest&&!planDone(it,k)))return '';
+ return `<div class="card" id="suggcard"><p class="lbl" style="margin:0 0 4px">💡 Vorschlag für heute</p><div class="row sb" style="align-items:center"><div style="flex:1"><b>${s.sport?sp(s.sport).i+' ':''}${esc(s.t)}</b><div class="muted" style="font-size:13px">${esc(s.sub)}</div></div>${s.sport?`<button class="pri sm" id="suggstart" onclick="startLive('${s.sport}'${s.tid?`,'${s.tid}'`:''})">Starten</button>`:''}</div><p class="muted" style="margin:6px 0 0;font-size:12px">${esc(s.why)}</p></div>`}
+
+/* ---------- Progressions-Assistent (optional): Plateaus erkennen ---------- */
+function exHist(name,n=4){const out=[];const nm=name.toLowerCase();for(const e of sorted()){if(!STR(e.sport)||!e.ex)continue;const x=e.ex.find(y=>y.name.toLowerCase()===nm);if(!x)continue;const w=(x.sets||[]).filter(isWork);if(!w.length)continue;
+ const mw=Math.max(0,...w.map(s=>s.weight||0));out.push({d:e.start,w:mw,r:Math.max(...w.filter(s=>(s.weight||0)===mw).map(s=>s.reps||0)),e1:Math.max(...w.map(s=>(s.weight||0)*(1+(s.reps||1)/30)))});if(out.length>=n)break}return out}
+function plateau(name){if(!db.settings.progress)return null;const h=exHist(name,4);if(h.length<3)return null;const l=h.slice(0,3);const tm=isTimed(name);
+ const same=l.every(x=>x.w===l[0].w);const noGain=Math.max(...l.map(x=>x.e1||x.r))<=(h[3]?(h[3].e1||h[3].r):l[2].e1||l[2].r)*1.01||l[0].r<=l[2].r&&same;
+ if(!same||!noGain)return null;const L=libEx(name);const alt=L&&L.m&&L.m[0]?db.exercises.find(x=>x.n!==name&&x.m&&x.m[0]===L.m[0]&&!!x.bw===!!L.bw&&!!x.t===!!L.t):null;
+ const w=l[0].w;return{name,w,txt:w>0?`Seit 3 Einheiten bei ${w.toLocaleString('de-DE')} kg ohne Fortschritt. Vorschlag: eine Woche mit ${(Math.round(w*0.9/2.5)*2.5).toLocaleString('de-DE')} kg (−10 %) entlasten und dann neu angreifen${alt?` – oder für 3–4 Wochen „${alt.n}“ statt dessen`:''}.`:
+  `Seit 3 Einheiten keine ${tm?'längere Zeit':'Wiederholung mehr'}. Vorschlag: Tempo variieren (3 s runter) oder ${alt?`„${alt.n}“ als Abwechslung`:'eine schwerere Variante'}.`}}
+function plateauCard(){if(!db.settings.progress)return '';const names=[...new Set(sorted().filter(e=>STR(e.sport)&&Date.now()-ts(e)<42*DAY).flatMap(e=>(e.ex||[]).map(x=>x.name)))];const p=names.map(plateau).filter(Boolean);
+ return `<div class="card" id="progcard"><p class="lbl">📈 Progressions-Assistent</p>${p.length?p.map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line);font-size:14px"><b>${esc(x.name)}</b><div class="muted" style="font-size:13px">${esc(x.txt)}</div></div>`).join(''):'<p class="muted" style="margin:0">Kein Plateau – bei allen Übungen der letzten 6 Wochen geht es voran. 💪</p>'}</div>`}
+
+/* ---------- Prognose (Statistik) ---------- */
+function fmtH(sec){sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`}
+/* Prognose A: Riegel (T2 = T1 × (D2/D1)^1,06) aus den letzten 25 Läufen – Mittel der 3 besten Hochrechnungen.
+   Prognose B: aus dem Training – je Lauf über Puls in eine VO2max umgerechnet (Median), dann pro Distanz die Zeit, bei der der
+   Sauerstoffbedarf (ACSM) dem durchhaltbaren Anteil der VO2max entspricht (Ausdauerkurve nach Daniels/Gilbert). */
+const FC_D=[[5,'5 km'],[10,'10 km'],[21.0975,'Halbmarathon'],[42.195,'Marathon']];
+function pctMax(t){return .8+.1894393*Math.exp(-.012778*t)+.2989558*Math.exp(-.1932605*t)}
+function timeFromVo2(vo2,D){let lo=1,hi=900;for(let k=0;k<60;k++){const t=(lo+hi)/2;const v=D*1000/t;if(3.5+.2*v>pctMax(t)*vo2)lo=t;else hi=t}return(lo+hi)/2*60}
+function runForecast(){const runs=sorted().filter(e=>e.sport==='laufen'&&e.distance>=3&&e.duration&&Date.now()-ts(e)<365*DAY).slice(0,25);if(!runs.length)return null;const longest=Math.max(...runs.map(e=>e.distance));
+ const vos=runs.map(vo2Of).filter(Boolean);const vB=vos.length>=3?med(vos):null;
+ return FC_D.map(([D,n])=>{const p=runs.map(e=>e.duration*60*Math.pow(D/e.distance,1.06)).sort((a,b)=>a-b).slice(0,3);const tA=p.reduce((a,b)=>a+b,0)/p.length;
+  const tB=vB?timeFromVo2(vB,D):null;return{n,D,t:tA,tA,nA:p.length,tB,nB:vos.length,unsure:longest<D*0.45,dev:tB?Math.abs(tA-tB)/tA:null}})}
+function hyroxForecast(){const hx=db.entries.filter(e=>e.sport==='hyrox'&&e.hx);if(!hx.length)return null;const bestOf=a=>{const v=a.filter(x=>x>0);return v.length?Math.min(...v):null};
+ const runs=[...Array(8)].map((_,i)=>bestOf(hx.map(e=>(e.hx.runs||[])[i]))),st=[...Array(8)].map((_,i)=>bestOf(hx.map(e=>(e.hx.st||[])[i])));const rox=bestOf(hx.map(e=>e.hx.rox));
+ const miss=runs.filter(x=>x==null).length+st.filter(x=>x==null).length;if(miss>4)return null;const avgR=bestOf(runs)||0,avgS=st.filter(Boolean).reduce((a,b)=>a+b,0)/(st.filter(Boolean).length||1);
+ const ideal=runs.reduce((a,b)=>a+(b??avgR),0)+st.reduce((a,b)=>a+(b??avgS),0)+(rox||0);const tot=hx.map(e=>e.hyroxTotal).filter(Boolean);return{ideal,best:tot.length?Math.min(...tot):null,miss}}
+function forecastCard(){const r=runForecast(),hy=hyroxForecast();if(!r&&!hy)return '';
+ return `<div class="card" id="fccard"><p class="lbl">🔮 Prognose</p>${r?`<div class="row sb muted" style="font-size:12px;padding:0 0 4px"><span></span><span style="display:flex;gap:14px"><span style="width:64px;text-align:right">Bestläufe</span><span style="width:64px;text-align:right">Training</span></span></div>${r.map(x=>`<div class="row sb" style="font-size:14px;padding:3px 0"><span>${x.n}${x.unsure?' <span class="muted">(unsicher)</span>':''}${x.dev!=null&&x.dev>0.05?' ⚠':''}</span><span style="display:flex;gap:14px"><b style="width:64px;text-align:right">${fmtH(x.tA)}</b><b style="width:64px;text-align:right">${x.tB?fmtH(x.tB):'–'}</b></span></div>`).join('')}
+ <p class="muted" style="margin:6px 0 0;font-size:12px"><b>Bestläufe:</b> Riegel-Formel, Mittel der 3 stärksten deiner letzten ${r[0].nA<3?r[0].nA:25} Läufe. <b>Training:</b> alle Läufe mit Puls (${r[0].nB}), über die Pulsreserve auf volle Anstrengung umgerechnet.${r.some(x=>x.dev!=null&&x.dev>0.05)?' ⚠ = beide weichen über 5 % voneinander ab – eine der beiden Grundlagen wackelt (oft: Maximalpuls oder Ruhepuls nicht genau).':r[0].tB?' Liegen beide nah beieinander, ist die Prognose recht verlässlich.':' Für „Training“ braucht es mindestens 3 Läufe ab 20 min mit Puls.'} „Unsicher“: dein längster Lauf ist noch deutlich kürzer.</p>`:''}
+ ${hy?`<div class="row sb" style="font-size:14px;padding:6px 0 3px;${r?'border-top:1px solid var(--line);margin-top:8px':''}"><span>🔥 Hyrox-Idealzeit</span><b>${fmtH(hy.ideal)}</b></div>${hy.best?`<div class="row sb muted" style="font-size:13px"><span>Deine Bestzeit</span><span>${fmtH(hy.best)}</span></div>`:''}<p class="muted" style="margin:4px 0 0;font-size:12px">Summe deiner besten Läufe, Stationen und Roxzone${hy.miss?` (${hy.miss} fehlende Abschnitte geschätzt)`:''}.</p>`:''}</div>`}
+
+/* ---------- Körpergewicht & Maße ---------- */
+const BODYF=[['w','Gewicht','kg'],['bf','Körperfett','%'],['waist','Bauch','cm'],['chest','Brust','cm'],['arm','Oberarm','cm'],['thigh','Oberschenkel','cm']];
+function bodyLast(k='w'){const b=(db.body||[]).filter(x=>x[k]!=null).sort((a,c)=>a.d<c.d?-1:1);return b.length?b[b.length-1]:null}
+function bodyWeight(){const b=bodyLast('w');if(b)return b.w;const p=db.polar&&db.polar.phys;return p&&p.w||null}
+function bodyEdit(){const l={};BODYF.forEach(([k])=>{const x=bodyLast(k);if(x)l[k]=x[k]});
+ openSheet(`<div class="row sb"><h2>⚖️ Körper eintragen</h2><button class="ghost" onclick="closeSheet()">✕</button></div><div class="f"><label>Datum</label><input type="date" id="b_d" value="${dkey(new Date())}"></div>
+ <div class="grid2">${BODYF.map(([k,n,u])=>`<div class="f"><label>${n} (${u})</label><input id="b_${k}" inputmode="decimal" placeholder="${l[k]!=null?String(l[k]).replace('.',','):''}"></div>`).join('')}</div><p class="muted" style="font-size:12px;margin:0 0 8px">Nur ausfüllen, was du gemessen hast.</p><button class="pri" id="b_save" style="width:100%" onclick="bodySave()">Speichern</button>`)}
+function bodySave(){const r={d:$('#b_d').value||dkey(new Date())};let any=false;BODYF.forEach(([k])=>{const v=num($('#b_'+k).value);if(v!=null&&v>0){r[k]=Math.round(v*10)/10;any=true}});if(!any)return toast('Mindestens einen Wert eintragen');
+ db.body=(db.body||[]).filter(x=>x.d!==r.d).concat({...((db.body||[]).find(x=>x.d===r.d)||{}),...r});save();closeSheet();render();toast('Gespeichert')}
+function bodyCard(){const B=(db.body||[]).slice().sort((a,c)=>a.d<c.d?-1:1);const w=B.filter(x=>x.w!=null);
+ let spark='';if(w.length>=2){const v=w.slice(-20);const mn=Math.min(...v.map(x=>x.w))-.5,mx=Math.max(...v.map(x=>x.w))+.5;spark=`<svg viewBox="0 0 300 50" width="100%" height="50" aria-label="Gewichtsverlauf"><polyline points="${v.map((x,i)=>`${(i/(v.length-1)*300).toFixed(1)},${(47-(x.w-mn)/(mx-mn)*44).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5"/></svg>`}
+ const d=w.length>=2?Math.round((w[w.length-1].w-w[0].w)*10)/10:null;const others=BODYF.slice(1).map(([k,n,u])=>{const x=bodyLast(k);return x?`<span>${n} <b>${String(x[k]).replace('.',',')} ${u}</b></span>`:''}).filter(Boolean);
+ return `<div class="card" id="bodycard"><div class="row sb"><p class="lbl" style="margin:0">⚖️ Körper</p><button class="sm" id="bodyadd" onclick="bodyEdit()">＋ Eintragen</button></div>
+ ${w.length?`<div class="row" style="align-items:baseline;gap:8px"><b style="font-size:28px">${String(w[w.length-1].w).replace('.',',')} kg</b>${d!=null?`<span class="muted">${d>0?'+':''}${String(d).replace('.',',')} kg seit ${fmtD(dParse(w[0].d))}</span>`:''}</div>${spark}`:'<p class="muted" style="margin:6px 0 0">Noch kein Gewicht eingetragen.</p>'}
+ ${others.length?`<div class="row muted" style="gap:12px;flex-wrap:wrap;font-size:13px;margin-top:6px">${others.join('')}</div>`:''}</div>`}
+const RELX=/^(bankdrücken|kniebeugen|kreuzheben|schulterdrücken|langhantel-rudern|klimmzüge)/i;
+function relStr(name,w){const bw=bodyWeight();if(!bw||!w||!RELX.test(name))return '';return ' · '+(Math.round(w/bw*100)/100).toLocaleString('de-DE')+' × KG'}
+
+/* ---------- Gegen dein altes Ich (Route) ---------- */
+function navProf(L,cur,ok){if(!ok)return;L.nav.prof=L.nav.prof||[];const k=Math.floor(cur/100);const t=Math.round(elapsedS(L));for(let i=L.nav.prof.length;i<=k;i++)L.nav.prof[i]=t}
+function ghostTxt(L,cur){const r=(db.routes||[]).find(x=>x.id===L.nav.rid);if(!r||!r.best||!r.best.prof)return '';const k=Math.floor(cur/100);const b=r.best.prof[Math.min(k,r.best.prof.length-1)];if(b==null||k<1)return '';
+ const d=Math.round(elapsedS(L))-b;return `<div class="ghost ${d<=0?'ahead':'behind'}" id="nghost">👻 ${d<=0?'−':'+'}${fmtSec(Math.abs(d))} zur Bestzeit</div>`}
+function navFinish(L,e){const r=(db.routes||[]).find(x=>x.id===L.nav.rid);if(!r)return;e.routeId=r.id;const p=L.nav.prof||[];const need=Math.floor(((NAV&&NAV.pts?NAV.pts.length:r.km*100)-1)*10/100);
+ if(p.length>=need*0.95&&p.length>1){const sec=p[p.length-1];if(!r.best||sec<r.best.sec){const first=!r.best;r.best={sec,prof:p,date:e.start};setTimeout(()=>toast(first?'🧭 Erste Zeit auf dieser Route gespeichert':'👻 Neue Bestzeit auf „'+r.name+'“!'),600)}}}
+
+/* ---------- Mehrtägige Touren ---------- */
+function tourAddSheet(eid){const T=db.tours||[];openSheet(`<div class="row sb"><h2>🧳 Zur Tour hinzufügen</h2><button class="ghost" onclick="closeSheet()">✕</button></div>
+ ${T.map(t=>`<button style="width:100%;text-align:left;margin:3px 0" onclick="tourAdd('${t.id}','${eid}')">${esc(t.name)} <span class="muted">· ${t.ids.length} Etappen</span></button>`).join('')}
+ <div class="f" style="margin-top:10px"><label>Neue Tour</label><input id="tr_name" placeholder="z. B. Radpacking Schweden"></div><button class="pri" id="tr_new" style="width:100%" onclick="tourNew('${eid}')">Neue Tour anlegen</button>`)}
+function tourNew(eid){const n=($('#tr_name').value||'').trim();if(!n)return toast('Namen eingeben');db.tours=(db.tours||[]).concat({id:'tr'+uid(),name:n,ids:[eid]});save();closeSheet();toast('Tour angelegt')}
+function tourAdd(tid,eid){const t=db.tours.find(x=>x.id===tid);if(t&&!t.ids.includes(eid))t.ids.push(eid);save();closeSheet();toast('Zur Tour hinzugefügt')}
+function tourOf(eid){return(db.tours||[]).find(t=>t.ids.includes(eid))}
+function tourStats(t){const E=t.ids.map(id=>db.entries.find(e=>e.id===id)).filter(Boolean).sort((a,b)=>ts(a)-ts(b));return{E,km:E.reduce((s,e)=>s+(e.distance||0),0),hm:E.reduce((s,e)=>s+(e.ascent||0),0),min:E.reduce((s,e)=>s+(e.duration||0),0),days:new Set(E.map(e=>dkey(new Date(e.start)))).size}}
+function toursChips(){const T=db.tours||[];if(!T.length)return '';return `<div class="chips" style="margin:0 0 10px" id="tourchips">${T.map(t=>`<span class="chip" onclick="tourView('${t.id}')">🧳 ${esc(t.name)}</span>`).join('')}</div>`}
+async function tourView(tid){const t=(db.tours||[]).find(x=>x.id===tid);if(!t)return;const S=tourStats(t);
+ openSheet(`<div class="row sb"><h2>🧳 ${esc(t.name)}</h2><button class="ghost" onclick="closeSheet()">✕</button></div>
+ <div class="vgrid"><div><span>Etappen</span><b>${S.E.length}</b></div><div><span>Tage</span><b>${S.days}</b></div><div><span>Strecke</span><b>${fmtKm(S.km)} km</b></div><div><span>Höhenmeter</span><b>${Math.round(S.hm)} m</b></div><div><span>Fahrzeit</span><b>${fmtDur(S.min)}</b></div><div><span>Ø pro Tag</span><b>${fmtKm(S.km/Math.max(1,S.days))} km</b></div></div>
+ <div class="map" id="tmap" style="margin-top:10px"></div>
+ <p class="lbl" style="margin-top:10px">Etappen</p>${S.E.map((e,i)=>`<div class="row sb" style="padding:6px 0;border-bottom:1px solid var(--line);font-size:14px"><span onclick="closeSheet();viewEntry('${e.id}')" style="flex:1">${i+1}. ${fmtD(e.start)} ${sp(e.sport).i}<br><span class="muted" style="font-size:12px">${e.distance?fmtKm(e.distance)+' km · ':''}${e.ascent?e.ascent+' hm · ':''}${fmtDur(e.duration)}</span></span><button class="sm ghost" onclick="tourRemove('${t.id}','${e.id}')" aria-label="Aus Tour entfernen">✕</button></div>`).join('')}
+ <button class="sm ghost danger" style="margin-top:10px" onclick="if(confirm('Tour auflösen? Die Einträge bleiben erhalten.')){db.tours=db.tours.filter(x=>x.id!=='${t.id}');save();closeSheet();render()}">Tour auflösen</button>`);
+ const all=[];for(const e of S.E){if(!e.hasTrack)continue;const p=await getTrack(e.id);if(p&&p.length){p.forEach((q,i)=>all.push(i===0&&all.length?[...q.slice(0,5),1]:q))}}const el=$('#tmap');if(el){if(all.length>1)drawMap(el,all,{mode:'pace',every:10000});else el.outerHTML='<p class="muted">Keine Strecken aufgezeichnet.</p>'}}
+function tourRemove(tid,eid){const t=db.tours.find(x=>x.id===tid);if(!t)return;t.ids=t.ids.filter(x=>x!==eid);if(!t.ids.length)db.tours=db.tours.filter(x=>x!==t);save();closeSheet();if(t.ids.length)tourView(tid);else render()}
+
+/* ---------- Jahresrückblick: Die Chronik ---------- */
+function chronikData(y){const E=db.entries.filter(e=>new Date(e.start).getFullYear()===y&&e.confirmed!==false);if(!E.length)return null;
+ const by={};E.forEach(e=>{by[e.sport]=(by[e.sport]||0)+(e.duration||0)});const top=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+ const wk={};E.forEach(e=>{const k=dkey(weekStart(new Date(e.start)));wk[k]=(wk[k]||0)+(e.duration||0)});const bw=Object.entries(wk).sort((a,b)=>b[1]-a[1])[0];
+ const mo=Array(12).fill(0);E.forEach(e=>mo[new Date(e.start).getMonth()]+=e.duration||0);
+ const longest=E.reduce((a,b)=>(b.duration||0)>(a.duration||0)?b:a);const early=E.reduce((a,b)=>{const h=d=>{const x=new Date(d.start);return x.getHours()*60+x.getMinutes()};return h(b)<h(a)?b:a});
+ let pr=0;const I=idx();E.forEach(e=>pr+=(I.prs.get(e.id)||[]).length);const ton=E.reduce((s,e)=>s+tonnage(e),0);
+ const days=new Set(E.map(e=>dkey(new Date(e.start)))).size;const L=lifeStats();const st=STATIONS.filter(s=>L.km>=s[0]);
+ return{y,n:E.length,h:E.reduce((s,e)=>s+(e.duration||0),0)/60,km:E.reduce((s,e)=>s+(e.distance||0),0),hm:E.reduce((s,e)=>s+(e.ascent||0),0),days,top,bw,mo,longest,early,pr,ton,station:st.length?st[st.length-1][1]:null}}
+function chronikCards(c){const S=k=>sp(k);const mm=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];const mx=Math.max(...c.mo,1);
+ return[
+ ['📜','Die Chronik von '+c.y,`<b class="cbig">${c.n}</b> Einheiten an <b>${c.days}</b> Tagen<br><b class="cbig">${Math.round(c.h)}</b> Stunden in Bewegung${c.km?`<br><b class="cbig">${fmtKm(c.km)}</b> Kilometer`:''}${c.hm?` · ${Math.round(c.hm).toLocaleString('de-DE')} Höhenmeter`:''}`],
+ ['⚔️','Deine Waffen der Wahl',c.top.slice(0,3).map(([k,m],i)=>`<div class="row sb" style="font-size:17px;margin:6px 0"><span>${['🥇','🥈','🥉'][i]} ${S(k).i} ${esc(S(k).n)}</span><b>${Math.round(m/60)} h</b></div>`).join('')],
+ ['📈','Dein Jahr im Verlauf',`<div class="cmo">${c.mo.map((v,i)=>`<div><i style="height:${Math.max(3,v/mx*100)}%"></i><span>${mm[i][0]}</span></div>`).join('')}</div>Stärkste Woche: ab ${fmtD(dParse(c.bw[0]))} mit <b>${fmtDur(c.bw[1])}</b>`],
+ ['🏔️','Heldentaten',`Längste Einheit: <b>${fmtDur(c.longest.duration)}</b> ${S(c.longest.sport).i} am ${fmtD(c.longest.start)}<br>Früheste Einheit: <b>${fmtT(c.early.start)} Uhr</b> ${S(c.early.sport).i}<br>Neue Bestleistungen: <b>${c.pr}</b>${c.ton?`<br>Bewegtes Gewicht: <b>${Math.round(c.ton/1000).toLocaleString('de-DE')} t</b> – so viel wie ${Math.max(1,Math.round(c.ton/6000))} ${Math.round(c.ton/6000)===1?'Olifant':'Olifanten'}`:''}`],
+ ['💍','Die Reise nach Mordor',c.station?`Du bist bis <b>${esc(c.station)}</b> gekommen.<br><br>„Alles, was wir entscheiden müssen, ist, was wir mit der Zeit anfangen, die uns gegeben ist.“`:'Die Reise hat gerade erst begonnen.']]}
+function showChronik(y=new Date().getFullYear()-(new Date().getMonth()<1?1:0)){const c=chronikData(y);if(!c)return toast('Für '+y+' gibt es noch keine Einträge');
+ openSheet(`<div class="row sb"><h2>📜 Chronik ${y}</h2><button class="ghost" onclick="closeSheet()">✕</button></div>${chronikCards(c).map(([i,t,b])=>`<div class="ccard"><div style="font-size:34px">${i}</div><h3>${t}</h3><div>${b}</div></div>`).join('')}
+ <button class="pri" id="chrsave" style="width:100%;margin-top:8px" onclick="chronikImage(${y})">🖼 Als Bild speichern</button>`)}
+function chronikImage(y){const c=chronikData(y);if(!c)return;const W=1080,H=1920;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ g.fillStyle='#1d2a22';g.fillRect(0,0,W,H);g.fillStyle='#c9a227';g.fillRect(60,60,W-120,6);g.fillRect(60,H-66,W-120,6);
+ const T=(t,x,yy,sz,col='#f3efe3',al='center',wt='700')=>{g.fillStyle=col;g.font=`${wt} ${sz}px system-ui,sans-serif`;g.textAlign=al;g.fillText(t,x,yy)};
+ T('Die Chronik von '+y,W/2,200,76,'#c9a227');T('Trainingstagebuch',W/2,260,36,'#b9c4bb','center','400');
+ const big=[[c.n,'Einheiten'],[Math.round(c.h),'Stunden'],[fmtKm(c.km),'Kilometer'],[c.pr,'Bestleistungen']];big.forEach(([v,l],i)=>{const x=W/4*(i%2?3:1),yy=420+Math.floor(i/2)*260;T(String(v),x,yy,120);T(l,x,yy+60,38,'#b9c4bb','center','400')});
+ T('Waffen der Wahl',W/2,1020,52,'#c9a227');c.top.slice(0,3).forEach(([k,m],i)=>{T(`${i+1}. ${sp(k).n}`,140,1110+i*80,48,'#f3efe3','left','600');T(Math.round(m/60)+' h',W-140,1110+i*80,48,'#f3efe3','right','600')});
+ const mx=Math.max(...c.mo,1);c.mo.forEach((v,i)=>{const h=v/mx*300;g.fillStyle='#4e8b62';g.fillRect(120+i*72,1680-h,48,h);T('JFMAMJJASOND'[i],144+i*72,1730,32,'#b9c4bb','center','400')});
+ T(c.station?'Reise nach Mordor: '+c.station:'',W/2,1820,40,'#f3efe3','center','500');
+ cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Chronik-${y}.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Bild gespeichert')},'image/png')}
+function chronikCard(){const now=new Date();const y=now.getMonth()===11?now.getFullYear():now.getMonth()===0?now.getFullYear()-1:null;const ys=[...new Set(db.entries.map(e=>new Date(e.start).getFullYear()))].filter(x=>x<now.getFullYear()||x===y).sort((a,b)=>b-a);if(!ys.length)return '';
+ return `<div class="card" id="chrcard">${y&&ys.includes(y)?`<p style="margin:0 0 6px"><b>📜 Deine Chronik ${y} ist da!</b></p><button class="pri" style="width:100%" onclick="showChronik(${y})">Jahresrückblick ansehen</button>`:`<p class="lbl">📜 Chroniken</p>`}${ys.filter(x=>x!==y).length?`<div class="chips" style="margin-top:8px">${ys.filter(x=>x!==y).map(x=>`<span class="chip" onclick="showChronik(${x})">${x}</span>`).join('')}</div>`:''}</div>`}
+
 /* ---------- Erfolge ---------- */
 function vErfolge(){const now=new Date();const L=lifeStats();const I=idx();
  const ni=STATIONS.findIndex(s=>s[0]>L.km);const next=ni<0?null:STATIONS[ni];const ci=ni<0?STATIONS.length-1:ni-1;const cur=STATIONS[ci];
- let h=`<div class="card"><h3>Deine Reise nach Mordor</h3>${next?`<p style="margin:0 0 4px">Nächster Wegpunkt: <b>${next[1]}</b></p><p class="muted" style="margin:0 0 6px">${fmtKm(L.km-cur[0])} von ${fmtKm(next[0]-cur[0])} km · ab ${cur[1]}</p>
+ let h=chronikCard()+`<div class="card"><h3>Deine Reise nach Mordor</h3>${next?`<p style="margin:0 0 4px">Nächster Wegpunkt: <b>${next[1]}</b></p><p class="muted" style="margin:0 0 6px">${fmtKm(L.km-cur[0])} von ${fmtKm(next[0]-cur[0])} km · ab ${cur[1]}</p>
  <div class="bar gold"><i style="width:${Math.min(100,(L.km-cur[0])/(next[0]-cur[0])*100)}%"></i></div>`:`<p style="margin:0 0 6px">🎉 Alle Wegpunkte erreicht – du bist bei den <b>Grauen Anfurten</b>!</p>`}
  <details style="margin-top:10px"><summary>Erreichte Stationen</summary>${STATIONS.filter(s=>L.km>=s[0]).map((s,i)=>`<div class="st ok ${i===ci?'now':''}"><span class="dot"></span><span style="flex:1">${s[1]}</span></div>`).join('')}
  <p class="muted">Laufen und Wandern zählen voll, Rad und Spinning zu ${Math.round(db.settings.bikeFactor*100)} %, Schwimmen dreifach, Langlauf zu 70 %, Sport ohne Strecke mit 1 km pro ${db.settings.minPerKm} min. Ungefähre Wegstrecken, Rückweg inklusive.</p></details></div>`;
@@ -1405,10 +1647,10 @@ function vErfolge(){const now=new Date();const L=lifeStats();const I=idx();
 /* ---------- Einstellungen ---------- */
 function vSettings(){const s=db.settings;const kt=kraftTpls(),at=ausdTpls();
  const exByG={};db.exercises.forEach(x=>(exByG[x.g]=exByG[x.g]||[]).push(x));
- return polarCard()+` <div class="card"><h3>📋 Vorlagen</h3><p class="lbl">🏋️ Krafttraining</p>${kt.map(t=>`<div class="item" onclick="editTpl('${t.id}')"><div style="flex:1"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.ex.map(x=>x[0]).join(', '))}</div></div><span class="muted">›</span></div>`).join('')}
+ return polarCard()+planSettingsCard()+` <div class="card"><h3>📋 Vorlagen</h3><p class="lbl">🏋️ Krafttraining</p>${kt.map(t=>`<div class="item" onclick="editTpl('${t.id}')"><div style="flex:1"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.ex.map(x=>x[0]).join(', '))}</div></div><span class="muted">›</span></div>`).join('')}
  <button class="sm" onclick="editTpl(null,'kraft')">＋ Kraft-Vorlage</button> <button class="sm" onclick="editTpl(null,'home')">＋ Homeworkout-Vorlage</button>
  <p class="lbl" style="margin-top:14px">⏱ Ausdauer & Routinen</p>${at.map(t=>`<div class="item" onclick="editTpl('${t.id}')"><div class="ico">${sp(t.sport).i}</div><div style="flex:1"><div class="t">${esc(t.name)}</div><div class="s">${esc(tplSummary(t))}</div></div><span class="muted">›</span></div>`).join('')}
- <button class="sm" onclick="editTpl(null,'ausdauer')">＋ Ausdauer-Vorlage</button> <button class="sm" onclick="editTpl(null,'routine')">＋ Routine (Dehnen, Koordination …)</button></div>
+ <button class="sm" onclick="editTpl(null,'ausdauer')">＋ Ausdauer-Vorlage</button> <button class="sm" onclick="editTpl(null,'routine')">＋ Routine (Dehnen, Koordination …)</button></div>${routesCard()}
  <div class="card"><h3>💪 Übungen & Muskeln</h3><p class="muted" style="margin:0 0 6px">Haupt- und Nebenmuskeln bestimmen die Erholungsanzeige. Antippen zum Ändern.</p>
  <table class="spl"><tr><th>Übung</th><th>Haupt</th><th>Neben</th></tr>${db.exercises.slice().sort((a,b)=>a.n.localeCompare(b.n,'de')).map(x=>`<tr onclick="editExercise(decodeURIComponent('${enc(x.n)}'))" style="cursor:pointer"><td>${esc(x.n)}</td><td>${(x.m||[]).map(k=>MS[k]).join(', ')}</td><td class="muted">${(x.s||[]).map(k=>MS[k]).join(', ')||'–'}</td></tr>`).join('')}</table>
  <div class="row" style="margin-top:8px"><input id="ex_n" placeholder="Neue Übung"><button class="sm" onclick="addExercise()">＋</button></div></div>
@@ -1416,9 +1658,12 @@ function vSettings(){const s=db.settings;const kt=kraftTpls(),at=ausdTpls();
  <div class="row" style="margin-top:6px"><input id="cs_i" placeholder="🤸" style="width:60px"><input id="cs_n" placeholder="z. B. Bouldern"></div><button class="sm" style="margin-top:6px" onclick="addSport()">＋ Sportart</button>
  <p class="muted" style="margin:6px 0 0">Was beim Import nicht erkannt wird, landet bei „Allgemein“.</p></div>
  <div class="card"><h3>👤 Persönliches</h3><p style="margin:0 0 8px;font-size:14px">❤️ Maximalpuls: <b>${maxHrOf()} bpm</b> <span class="muted">${MHR&&MHR.own?'· selbst festgelegt'+(MHR.watch&&MHR.watch>maxHrOf()?` – <span style="color:var(--yel)">die Uhr hat schon ${MHR.watch} bpm gemessen, prüf deinen Wert</span>`:''):MHR&&MHR.auto?'· höchster Wert deiner Uhrdaten':MHR&&MHR.est?'· geschätzt aus Alter und Geschlecht, bis Uhrdaten da sind':'· vorläufig, bis Uhrdaten mit Puls da sind'}</span></p>
+ ${'bluetooth' in navigator?`<p style="margin:0 0 8px;font-size:14px">📡 Pulssensor: <b>${s.hrSensor?esc(s.hrSensor.name):'keiner gespeichert'}</b> <span class="muted">${s.hrSensor?'· verbindet sich beim Training automatisch':'· im Training über ❤️ verbinden'}</span>${s.hrSensor?` <a href="#" id="hrforget" onclick="event.preventDefault();db.settings.hrSensor=null;save();render()" style="color:var(--acc)">vergessen</a>`:''}</p>`:''}
  <p style="margin:0 0 8px;font-size:14px">💤 Ruhepuls: <b>${restHr()} bpm</b> <span class="muted">${RH.auto?'· aus deinen Polar-Nächten':'· Standardwert, bis Erholungsdaten da sind'}</span></p>
  <div class="f"><label>Geschlecht (freiwillig)</label><div class="chips">${[['m','männlich'],['w','weiblich'],['','keine Angabe']].map(([k,n])=>`<span class="chip ${(s.sex||'')===k?'on':''}" data-sex="${k}" onclick="db.settings.sex='${k}'||null;MHR=null;save();render()">${n}</span>`).join('')}</div></div>
  <div class="row sb" style="margin:0 0 10px"><span style="font-size:14px">☀️ Morgen-Check<br><span class="muted" style="font-size:12px">Schlafqualität, Müdigkeit und Muskelkater (je 1–5) – fließen als Hinweise in die Tagesform ein</span></span><span class="chip ${s.morning?'on':''}" id="sw_morning" onclick="db.settings.morning=!db.settings.morning;save();render()">${s.morning?'an':'aus'}</span></div>
+ <div class="row sb" style="margin:0 0 10px"><span style="font-size:14px">💡 Vorschlag des Tages<br><span class="muted" style="font-size:12px">Schlägt auf „Heute“ eine passende Einheit vor – aus Tagesform, erholten Muskeln und länger nicht gemachten Sportarten</span></span><span class="chip ${s.suggest?'on':''}" id="sw_sugg" onclick="db.settings.suggest=!db.settings.suggest;save();render()">${s.suggest?'an':'aus'}</span></div>
+ <div class="row sb" style="margin:0 0 10px"><span style="font-size:14px">📈 Progressions-Assistent<br><span class="muted" style="font-size:12px">Erkennt Plateaus bei Kraftübungen und schlägt Entlastung oder eine Variante vor</span></span><span class="chip ${s.progress?'on':''}" id="sw_prog" onclick="db.settings.progress=!db.settings.progress;save();render()">${s.progress?'an':'aus'}</span></div>
  ${db.polar&&db.polar.token?`<div class="row sb" style="margin:0 0 10px"><span style="font-size:14px">🌙 Erholungsdaten von der Uhr<br><span class="muted" style="font-size:12px">HRV, Ruhepuls und Schlaf von Polar. Gesundheitsdaten werden nur abgerufen, solange der Schalter an ist.</span></span><span class="chip ${s.devRecovery?'on':''}" id="sw_dev" onclick="db.settings.devRecovery=!db.settings.devRecovery;save();render();if(db.settings.devRecovery)recoverySync(true)">${s.devRecovery?'an':'aus'}</span></div>`:''}
  <div class="grid2"><div class="f"><label>Maximalpuls selbst festlegen</label><input id="s_mhr" value="${s.maxHrOwn||''}" inputmode="numeric" placeholder="${db.polar&&db.polar.phys&&db.polar.phys.maxHr?'Polar: '+db.polar.phys.maxHr:'z. B. 188'}"></div><div class="f"><label>VO2max eigener Wert</label><input id="s_vo2" value="${s.vo2Own||''}" inputmode="decimal" placeholder="${db.polar&&db.polar.phys&&db.polar.phys.vo2?'Polar: '+db.polar.phys.vo2:'z. B. 48'}"></div></div>
  <p class="muted" style="margin:-4px 0 10px;font-size:12px">Leer lassen = automatisch (Uhrdaten bzw. Schätzung).${db.polar&&db.polar.phys&&db.polar.phys.maxHr?` In deinem Polar-Profil stehen ${db.polar.phys.maxHr} bpm – oft nur „220 minus Alter“.`:''}</p>
@@ -1433,7 +1678,11 @@ function vSettings(){const s=db.settings;const kt=kraftTpls(),at=ausdTpls();
  <div class="grid2" style="margin-top:6px"><input id="g_n" placeholder="z. B. Hyrox Stuttgart"><input id="g_d" type="date"></div><button class="sm" style="margin-top:6px" onclick="addGoal()">＋ Ziel</button></div>
  <div class="card"><h3>👟 Material</h3>${db.gear.map(g=>`<div class="row sb" style="padding:4px 0"><span>${g.type==='schuh'?'👟':'🚲'} ${esc(g.name)}${g.retired?' <span class="muted">(ausgemustert)</span>':''}</span><button class="sm ghost" onclick="toggleRetire('${g.id}')">${g.retired?'reaktivieren':'ausmustern'}</button></div>`).join('')}
  <div class="grid2" style="margin-top:6px"><input id="m_n" placeholder="Name"><select id="m_t"><option value="schuh">Schuhe</option><option value="rad">Rad</option></select><input id="m_s" placeholder="Start-km" inputmode="numeric"><input id="m_x" placeholder="Max-km (optional)" inputmode="numeric"></div><button class="sm" style="margin-top:6px" onclick="addGear()">＋ Material</button></div>
- ${trashCard()}<div class="card" id="bkcard"><h3>💾 Datensicherung</h3><p class="muted" style="margin:0 0 8px">Alle Daten liegen nur auf diesem Gerät. Sichere sie regelmäßig – z. B. in deine Cloud oder auf den PC. Letzte Sicherung: ${db.lastBackup?fmtD(db.lastBackup):'noch nie'}.</p><p class="muted" id="stor" style="margin:0 0 8px"></p><div class="grid2"><button onclick="exportBackup()">Sicherung speichern</button><button onclick="$('#backupIn').click()">Sicherung laden</button></div><div id="bk"></div></div>
+ ${trashCard()}<div class="card" id="howcard"><h3>ℹ️ Wie rechnet die App?</h3><div style="font-size:13px;line-height:1.5">
+ <p style="margin:0 0 6px"><b>Gemessen bzw. von der Uhr:</b> Puls, Pulszonen, Strecke, Zeit, HRV, Ruhepuls, Schlaf.</p>
+ <p style="margin:0 0 6px"><b>Etablierte Verfahren:</b> Herz-Kreislauf-Belastung (Banister-TRIMP aus der Zeit in den Pulszonen), Erholung als Abweichung vom persönlichen Normalbereich (logarithmierte HRV, 7-Tage-Schnitt, Ruhepuls und Schlaf).</p>
+ <p style="margin:0 0 6px"><b>Orientierung, keine Vorhersage:</b> „Belastung im Vergleich zu gewohnt“ (gleitende Durchschnitte 7 zu 28 Tage) sagt nichts Sicheres über ein Verletzungsrisiko aus.</p>
+ <p style="margin:0"><b>Schätzungen und Richtwerte:</b> Muskelerholung, Maximalpuls aus dem Alter (± ca. 10 Schläge), VO2max aus Läufen, Laufprognose (Riegel; Marathon meist zu optimistisch), Vorschlag des Tages, Progressions-Assistent und Hinweise aus dem Morgen-Check.</p></div></div><div class="card" id="bkcard"><h3>💾 Datensicherung</h3><p class="muted" style="margin:0 0 8px">Alle Daten liegen nur auf diesem Gerät. Sichere sie regelmäßig – z. B. in deine Cloud oder auf den PC. Letzte Sicherung: ${db.lastBackup?fmtD(db.lastBackup):'noch nie'}.</p><p class="muted" id="stor" style="margin:0 0 8px"></p><div class="grid2"><button onclick="exportBackup()">Sicherung speichern</button><button onclick="$('#backupIn').click()">Sicherung laden</button></div><div id="bk"></div></div>
  <div class="card"><h3>❓ Hilfe</h3><p class="muted" style="margin:0 0 8px">Die kurze Einführung noch einmal ansehen.</p><button style="width:100%" onclick="showTutorial()">Tutorial anzeigen</button></div>
  <p class="muted" style="text-align:center">Trainingstagebuch · Version ${VERSION} · ${db.entries.length} Einträge</p>
  <p style="text-align:center;margin:0"><a href="#" id="newslink" onclick="event.preventDefault();showNews()" style="color:var(--acc);font-size:13px">✨ Was ist neu in ${VERSION}?</a></p>`}
@@ -1482,9 +1731,9 @@ async function init(){await loadConfig();let d=null,src='neu';
   else{const ls=ls0;if(ls){d=JSON.parse(ls);await IDB.put('kv','db',ls);const chk=await IDB.get('kv','db');if(chk===ls){localStorage.removeItem(KEY);src='umgezogen'}}}}
  catch(e){IDB.db=null;try{const ls=localStorage.getItem(KEY);if(ls){d=JSON.parse(ls);src='ls'}}catch(x){}}
  db=d?migrate(d):blank();if(src==='neu')save();VER++;
- if(IDB.db){try{const ids=new Set(db.entries.map(e=>e.id));for(const k of await IDB.keys('tracks'))if(!ids.has(k))await IDB.del('tracks',k)}catch(e){}}
+ if(IDB.db){try{const ids=new Set([...db.entries.map(e=>e.id),...(db.trash||[]).map(t=>t.e.id),...(db.routes||[]).map(r=>r.id)]);for(const k of await IDB.keys('tracks'))if(!ids.has(k))await IDB.del('tracks',k)}catch(e){}}
  if(db.live){if(db.live.pausedMs==null)db.live.pausedMs=0;view='live';wake();if(db.live.gps&&db.live.gps.on)gpsStart(true)}
- handleHash();go(view);if(!db.tut&&view!=='live')showTutorial();else if(view!=='live')setTimeout(()=>{if(!maybeNews())maybeRecap()},600);
+ handleHash();const qa=new URLSearchParams(location.search).get('a');if(qa&&!db.live){history.replaceState(null,'',location.pathname);view='heute'}go(view);if(qa&&!db.live)setTimeout(()=>shortcut(qa),300);if(!db.tut&&view!=='live')showTutorial();else if(view!=='live')setTimeout(()=>{if(!maybeNews())maybeRecap()},600);
  setTimeout(backfillZones,1500);if(src==='umgezogen')toast('Daten in den neuen, größeren Speicher übernommen ✓');if(db.polar&&(!db.polar.last||Date.now()-db.polar.last>10*6e4))setTimeout(()=>polarSync(),800)}
 async function backfillZones(){if(db.zonesDone)return;let n=0;for(const e of db.entries){if(e.zones||!e.hasTrack)continue;const t=await getTrack(e.id);if(!t)continue;const z=zonesFromSeries(t.filter(p=>p[4]).map(p=>[p[2],p[4]]));if(z){e.zones=z;n++}}db.zonesDone=1;save();if(n&&view==='statistik')render()}
 init();
