@@ -194,6 +194,9 @@ table.rect td{padding:4px 2px;border-bottom:1px solid var(--line)}
 .ghost{text-align:center;font-weight:700;margin-top:6px;font-size:18px}.ghost.ahead{color:var(--grn)}.ghost.behind{color:var(--red)}
 .ccard{border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0;background:var(--card,transparent);line-height:1.6}.ccard h3{margin:4px 0 8px}.cbig{font-size:26px}
 .cmo{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:110px;align-items:end;margin:6px 0 10px}.cmo div{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}.cmo i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0}.cmo span{font-size:11px;color:var(--tx2)}
+.card.fold{padding:2px 14px;margin:8px 0}.fhd{display:flex;align-items:center;gap:10px;padding:11px 0;cursor:pointer;font-size:15px}
+.fhd .ft{flex:1;font-weight:600}.fhd .fv{color:var(--tx2);font-size:14px;text-align:right;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fhd .fc{color:var(--tx2);transition:transform .15s}
+.card.fold:not(.shut) .fc{transform:rotate(90deg)}.card.fold.shut .fbody{display:none}.card.fold:not(.shut) .fbody{padding-bottom:12px}
 
 </style>
 </head>
@@ -210,7 +213,7 @@ table.rect td{padding:4px 2px;border-bottom:1px solid var(--line)}
 <input type="file" id="backupIn" accept=".json,application/json" hidden>
 <script>
 "use strict";
-const VERSION='1.12.4';
+const VERSION='1.13.0';
 /* ---------- Grunddaten ---------- */
 const STR=s=>s==='kraft'||s==='home';
 const BASE_SPORTS={kraft:{n:'Kraft',i:'🏋️'},home:{n:'Homeworkout',i:'🏠'},hyrox:{n:'Hyrox',i:'🔥'},laufen:{n:'Laufen',i:'🏃'},gravel:{n:'Gravelbike',i:'🚴'},spinning:{n:'Spinning',i:'🚲'},schwimmen:{n:'Schwimmen',i:'🏊'},wandern:{n:'Wandern',i:'🥾'},padel:{n:'Padel',i:'🎾'},squash:{n:'Squash',i:'🟡'},handball:{n:'Handball',i:'🤾'},golf:{n:'Golf',i:'⛳'},yoga:{n:'Yoga',i:'🧘'},pilates:{n:'Pilates',i:'🧘‍♀️'},seil:{n:'Seilspringen',i:'🪢'},ski:{n:'Skifahren',i:'⛷️'},langlauf:{n:'Langlauf',i:'🎿'},koordination:{n:'Koordination',i:'🤹'},dehnen:{n:'Dehnen',i:'🤸'},sonst:{n:'Allgemein',i:'✨'}};
@@ -287,7 +290,7 @@ function migrate(d){const hadMigr=!!d.migr;const b=blank();d=Object.assign(b,d);
 const isRace=e=>!!(e&&e.race);
 
 /* Kurzinfo nach Updates */
-const NEWS={'1.12.4':['🔧 Die Vermittler-Adresse wird jetzt dauerhaft in der App gespeichert – fehlt sie, gibt es eine klare Meldung statt Stille'],'1.12.3':['🔧 Polar-Abruf repariert: Hängt eine Anfrage, bricht sie nach 20 s ab, statt alle weiteren Abrufe zu blockieren','ℹ️ „Jetzt abrufen“ zeigt jetzt immer eine Rückmeldung, die Polar-Karte den letzten Versuch und Hinweise','🛡 Zusatzdaten (VO2max, Schlaf) können den Trainingsabruf nicht mehr stoppen'],'1.12.2':['🔮 Prognose jetzt doppelt: „Bestläufe“ (Riegel, Mittel deiner 3 stärksten der letzten 25 Läufe) und „Training“ (alle Läufe, über den Puls auf volle Anstrengung umgerechnet)'],'1.12.1':['🔬 Erholung nach aktuellem Stand: logarithmierte HRV mit 7-Tage-Schnitt und persönlichem Normalbereich statt fester Prozentgrenzen','📊 Herz-Kreislauf: gewichtete gleitende Durchschnitte, die letzte Woche zählt nicht mehr in „gewohnt“','ℹ️ Neu unter Einstellungen: „Wie rechnet die App?“ – was gemessen, was etabliert und was geschätzt ist'],'1.12.0':['💡 Vorschlag des Tages und 📈 Progressions-Assistent – beide unter Einstellungen → Persönliches einschaltbar','🔮 Prognose für 5 km bis Marathon und Hyrox-Idealzeit in der Statistik','⚖️ Körpergewicht und Maße mit Verlauf, dazu Kraft im Verhältnis zum Körpergewicht','👻 Route folgen: Vergleich mit deiner Bestzeit auf derselben Route','🧳 Mehrtägige Touren aus mehreren Einheiten','📜 Jahresrückblick „Die Chronik“ unter Erfolge – auch als Bild','📱 Schnellzugriff: App-Symbol lange drücken'],'1.11.0':['📅 Trainingsplan im eigenen Rhythmus (z. B. 7 oder 9 Tage, wiederholend oder einmalig) – das heutige Training steht auf „Heute“ mit Start-Knopf','🧭 Route folgen: GPX-Route laden, im Training große Pfeile mit Metern bis zur Abbiegung, dazu Puls, km/h und gefahrene km','❤️ Pulssensor wie der Polar H6 wird gemerkt und verbindet sich beim Training automatisch neu'],'1.10.0':['📖 Tagebuch: Antippen zeigt erst eine Übersicht (Zeit, Strecke, Pace, Puls, schnellster km), mit Knopf „Details“ für Kilometerzeiten, Puls- und Tempoverlauf','❤️ Maximalpuls selbst festlegen – Pulszonen alter Trainings werden neu berechnet','🫁 VO2max in der Statistik: eigener Wert, Wert aus dem Polar-Profil und Schätzung aus deinen Läufen'],'1.9.1':['🗑 Papierkorb: Gelöschte Einträge bleiben 30 Tage unter Einstellungen und lassen sich wiederherstellen','↺ Polar: „Gelöschte Uhrdaten erneut abrufen“ holt versehentlich gelöschte Uhr-Einheiten der letzten 30 Tage zurück und koppelt sie mit nachgetragenen Einträgen'],'1.9.0':['🏆 Tageserfolge wiederholen sich im Monat nicht mehr, dazu viele neue Lebenserfolge und Bestleistungs-Erfolge (neue Bestzeit, neues Gewicht)','🙈 Erfolge erscheinen erst, wenn du sie erreicht hast','🏠 Neue Sportarten: Homeworkout (mit Übungen und Sätzen), Pilates, Seilspringen','💪 Rund 40 neue Übungen; Übungen ohne Gewicht zeigen nur Wiederholungen (mit „+ kg“ für Zusatzgewicht)','✋ Im Training: Übung lange drücken zum Umsortieren, Ersetzen oder Entfernen; Sätze lassen sich löschen'],'1.8.0':['🧘 Yoga-Arten: Yin, Restorative, Hatha, Vinyasa, Power/Ashtanga, Mobility – jede wirkt unterschiedlich auf die Belastung','👤 Geschlecht und Geburtsjahr unter Persönliches (freiwillig) – für Maximalpuls-Schätzung und Belastung','❤️ Genauere Herz-Kreislauf-Belastung: gewichtet harte Pulsbereiche stärker und nutzt deinen Ruhepuls von Polar','🏋️ 1RM-Anzeige ist jetzt optional – Haken in der Statistik bei den Bestleistungen'],
+const NEWS={'1.13.0':['🧹 Schlanke Reiter: Statistik, Erfolge und ältere Wochen im Tagebuch sind jetzt Zeilen mit dem wichtigsten Wert – antippen klappt auf, beim Reiterwechsel klappt alles wieder zu','💪 Progressions-Assistent überarbeitet: mehr Wiederholungen zählen als Fortschritt, Plateau erst nach 4 Wochen und 5 Einheiten, Entlastung nur bei sinkender Leistung'],'1.12.4':['🔧 Die Vermittler-Adresse wird jetzt dauerhaft in der App gespeichert – fehlt sie, gibt es eine klare Meldung statt Stille'],'1.12.3':['🔧 Polar-Abruf repariert: Hängt eine Anfrage, bricht sie nach 20 s ab, statt alle weiteren Abrufe zu blockieren','ℹ️ „Jetzt abrufen“ zeigt jetzt immer eine Rückmeldung, die Polar-Karte den letzten Versuch und Hinweise','🛡 Zusatzdaten (VO2max, Schlaf) können den Trainingsabruf nicht mehr stoppen'],'1.12.2':['🔮 Prognose jetzt doppelt: „Bestläufe“ (Riegel, Mittel deiner 3 stärksten der letzten 25 Läufe) und „Training“ (alle Läufe, über den Puls auf volle Anstrengung umgerechnet)'],'1.12.1':['🔬 Erholung nach aktuellem Stand: logarithmierte HRV mit 7-Tage-Schnitt und persönlichem Normalbereich statt fester Prozentgrenzen','📊 Herz-Kreislauf: gewichtete gleitende Durchschnitte, die letzte Woche zählt nicht mehr in „gewohnt“','ℹ️ Neu unter Einstellungen: „Wie rechnet die App?“ – was gemessen, was etabliert und was geschätzt ist'],'1.12.0':['💡 Vorschlag des Tages und 📈 Progressions-Assistent – beide unter Einstellungen → Persönliches einschaltbar','🔮 Prognose für 5 km bis Marathon und Hyrox-Idealzeit in der Statistik','⚖️ Körpergewicht und Maße mit Verlauf, dazu Kraft im Verhältnis zum Körpergewicht','👻 Route folgen: Vergleich mit deiner Bestzeit auf derselben Route','🧳 Mehrtägige Touren aus mehreren Einheiten','📜 Jahresrückblick „Die Chronik“ unter Erfolge – auch als Bild','📱 Schnellzugriff: App-Symbol lange drücken'],'1.11.0':['📅 Trainingsplan im eigenen Rhythmus (z. B. 7 oder 9 Tage, wiederholend oder einmalig) – das heutige Training steht auf „Heute“ mit Start-Knopf','🧭 Route folgen: GPX-Route laden, im Training große Pfeile mit Metern bis zur Abbiegung, dazu Puls, km/h und gefahrene km','❤️ Pulssensor wie der Polar H6 wird gemerkt und verbindet sich beim Training automatisch neu'],'1.10.0':['📖 Tagebuch: Antippen zeigt erst eine Übersicht (Zeit, Strecke, Pace, Puls, schnellster km), mit Knopf „Details“ für Kilometerzeiten, Puls- und Tempoverlauf','❤️ Maximalpuls selbst festlegen – Pulszonen alter Trainings werden neu berechnet','🫁 VO2max in der Statistik: eigener Wert, Wert aus dem Polar-Profil und Schätzung aus deinen Läufen'],'1.9.1':['🗑 Papierkorb: Gelöschte Einträge bleiben 30 Tage unter Einstellungen und lassen sich wiederherstellen','↺ Polar: „Gelöschte Uhrdaten erneut abrufen“ holt versehentlich gelöschte Uhr-Einheiten der letzten 30 Tage zurück und koppelt sie mit nachgetragenen Einträgen'],'1.9.0':['🏆 Tageserfolge wiederholen sich im Monat nicht mehr, dazu viele neue Lebenserfolge und Bestleistungs-Erfolge (neue Bestzeit, neues Gewicht)','🙈 Erfolge erscheinen erst, wenn du sie erreicht hast','🏠 Neue Sportarten: Homeworkout (mit Übungen und Sätzen), Pilates, Seilspringen','💪 Rund 40 neue Übungen; Übungen ohne Gewicht zeigen nur Wiederholungen (mit „+ kg“ für Zusatzgewicht)','✋ Im Training: Übung lange drücken zum Umsortieren, Ersetzen oder Entfernen; Sätze lassen sich löschen'],'1.8.0':['🧘 Yoga-Arten: Yin, Restorative, Hatha, Vinyasa, Power/Ashtanga, Mobility – jede wirkt unterschiedlich auf die Belastung','👤 Geschlecht und Geburtsjahr unter Persönliches (freiwillig) – für Maximalpuls-Schätzung und Belastung','❤️ Genauere Herz-Kreislauf-Belastung: gewichtet harte Pulsbereiche stärker und nutzt deinen Ruhepuls von Polar','🏋️ 1RM-Anzeige ist jetzt optional – Haken in der Statistik bei den Bestleistungen'],
  '1.7.1':['⏱ Drei Tachos: Muskeln, Herz-Kreislauf, Erholung','☀️ Neuer Morgen-Check (Schlafqualität, Müdigkeit, Muskelkater)','🌙 Erholungsdaten von Polar: HRV, Ruhepuls, Schlaf','🤾 Handball als Sportart']};
 
 /* Speicher: IndexedDB (groß), Rückfall localStorage */
@@ -582,12 +585,12 @@ function withAch(fn){const before=earnedSet();fn();const after=earnedSet();for(c
 /* ---------- Navigation ---------- */
 let view='heute';
 const TITLES={heute:'Heute',tagebuch:'Tagebuch',statistik:'Statistik',erfolge:'Erfolge',settings:'Einstellungen',live:'Training'};
-function go(v){view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render();window.scrollTo(0,0)}
+function go(v){if(v!==view)OPEN.clear();view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render();window.scrollTo(0,0)}
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
 $('#setbtn').onclick=()=>go('settings');
 function render(){$('#ttl').textContent=TITLES[view];$('#nav').style.display=view==='live'?'none':'flex';$('#setbtn').style.visibility=view==='live'?'hidden':'visible';
  const m=$('#main');m.innerHTML=({heute:vHeute,tagebuch:vTagebuch,statistik:vStatistik,erfolge:vErfolge,settings:vSettings,live:vLive})[view]();
- if(view==='live')liveTick();if(view==='settings'){accordion();showStorage()}}
+ if(view==='live')liveTick();if(view==='settings'){accordion();showStorage()}if(view==='statistik'||view==='erfolge'||view==='tagebuch')applyFolds()}
 const openSecs=new Set();
 function accordion(){document.querySelectorAll('#main > .card').forEach(c=>{const h=c.querySelector(':scope > h3');if(!h)return;const d=document.createElement('details');d.className='card sec';if(c.id)d.id=c.id;const t=h.textContent.trim();const sm=document.createElement('summary');sm.innerHTML=h.innerHTML;h.remove();while(c.firstChild)d.appendChild(c.firstChild);d.prepend(sm);if(openSecs.has(t))d.open=true;d.addEventListener('toggle',()=>{d.open?openSecs.add(t):openSecs.delete(t)});c.replaceWith(d)})}
 
@@ -596,6 +599,35 @@ const TABS=['heute','tagebuch','statistik','erfolge'];let sw0=null;
 document.addEventListener('touchstart',e=>{sw0=null;if(e.touches.length!==1||!TABS.includes(view)||$('#ovl')||$('#lock')||$('#tut'))return;if(e.target.closest('.scroll-x,.map,input,textarea,select,.mgrid,.sgrid,.chips'))return;const t=e.touches[0];sw0=[t.clientX,t.clientY,Date.now()]},{passive:true});
 document.addEventListener('touchend',e=>{if(!sw0)return;const t=e.changedTouches[0];const dx=t.clientX-sw0[0],dy=t.clientY-sw0[1],dt=Date.now()-sw0[2];sw0=null;
  if(Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*.6&&dt<800){const i=TABS.indexOf(view)+(dx<0?1:-1);if(i>=0&&i<TABS.length){const m=$('#main');m.classList.remove('sl','sr');go(TABS[i]);void m.offsetWidth;m.classList.add(dx<0?'sl':'sr')}}},{passive:true});
+
+/* ---------- Schlanke Reiter: Bereiche als aufklappbare Zeilen (mehrere gleichzeitig, beim Reiterwechsel wieder zu) ---------- */
+const OPEN=new Set();
+function foldVal(t,card){const T=t.replace(/^\W+\s*/,'');const now=new Date();
+ try{if(/^Dieser Monat nach Sportart/.test(T)){const a=new Date(now.getFullYear(),now.getMonth(),1).getTime();const m=between(a,Date.now()+1).reduce((s,e)=>s+(e.duration||0),0);return m?fmtDur(m):''}
+ if(/^Übungsverlauf/.test(T)){const se=card.querySelector('select');return se&&se.selectedIndex>=0?se.options[se.selectedIndex].text:(typeof chartEx==='string'?chartEx:'')}
+ if(/^Prognose/.test(T)){const f=runForecast();return f?'10 km '+fmtH(f[1].tA):hyroxForecast()?'Hyrox '+fmtH(hyroxForecast().ideal):''}
+ if(/^VO2max/.test(T)){const v=vo2Main();return v?String(v.v).replace('.',','):''}
+ if(/^Körper/.test(T)){const w=bodyWeight();return w?String(w).replace('.',',')+' kg':''}
+ if(/^Progressions/.test(T)){const n=progList().issues.length;return n?n+' Hinweis'+(n>1?'e':''):'alles im Plan'}
+ if(/^Bestleistungen/.test(T))return String(Math.max(0,card.querySelectorAll('.fbody .row.sb, .row.sb').length-1));
+ if(/^Pulszonen/.test(T)){const z=[0,0,0,0,0];between(Date.now()-28*DAY,Date.now()+1).forEach(e=>(e.zones||[]).forEach((v,i)=>z[i]+=v));const t=z.reduce((a,b)=>a+b,0);return t?Math.round((z[0]+z[1])/t*100)+' % locker':''}
+ if(/^Wettkämpfe/.test(T))return String(db.entries.filter(isRace).length);
+ if(/^Hyrox/.test(T)){const b=db.entries.filter(e=>e.hyroxTotal).map(e=>e.hyroxTotal);return b.length?fmtH(Math.min(...b)):''}
+ if(/^Material/.test(T))return String(db.gear.length);
+ if(/^Match-Bilanz/.test(T)){const m=card.textContent.match(/Gesamt:\s*([\d]+\s*–\s*[\d]+)/);return m?m[1]:''}
+ if(/^(Diese Woche|Dieser Monat|Zuletzt errungene|Jahreserfolge|Lebenserfolge)/.test(T)){const n=card.querySelectorAll('.ach.done').length;return n?String(n):''}
+ if(/^Neue Bestleistungen/.test(T))return String(card.querySelectorAll('.row.sb').length)}catch(e){}return ''}
+function applyFolds(){const cards=[...document.querySelectorAll('#main > .card')];let weeks=0;
+ cards.forEach((c,idx)=>{const te=c.querySelector('.lbl,h3');if(!te)return;let title=te.textContent.trim();let val='',hideEl=te;
+  if(view==='statistik'&&idx===0)return;
+  if(view==='erfolge'&&(c.id==='chrcard'||/Reise nach Mordor/.test(title)))return;
+  if(view==='tagebuch'){if(!/^Woche ab/.test(title))return;weeks++;if(weeks<=2)return;const row=te.closest('.row');const mu=row&&row.querySelector('.muted');val=mu?mu.textContent.replace(/\s*·\s*Last.*$/,''):'';hideEl=row||te}
+  else val=foldVal(title,c);
+  const key=view+':'+title;const body=document.createElement('div');body.className='fbody';while(c.firstChild)body.appendChild(c.firstChild);hideEl.style.display='none';
+  const hd=document.createElement('div');hd.className='fhd';hd.setAttribute('role','button');hd.innerHTML=`<span class="ft">${esc(title)}</span><span class="fv">${esc(val)}</span><span class="fc">›</span>`;
+  c.append(hd,body);c.classList.add('fold');if(!OPEN.has(key))c.classList.add('shut');
+  hd.onclick=()=>{const shut=c.classList.toggle('shut');if(shut)OPEN.delete(key);else OPEN.add(key)}})}
+function unfoldAll(){document.querySelectorAll('.card.fold.shut .fhd').forEach(h=>h.click())}
 
 /* ---------- Körperfigur ---------- */
 const GMAP={push:['brust','schultern','trizeps'],pull:['ruecken','bizeps','unterarme'],beine:['quads','hamstrings','gesaess','waden'],rumpf:['bauch','unterruecken']};
@@ -1524,16 +1556,29 @@ function suggestToday(){if(!db.settings.suggest)return null;const now=Date.now()
 function suggestCard(){const s=suggestToday();if(!s)return '';const k=dkey(new Date());if(db.plan&&planItems(k).some(it=>!slotInfo(it).rest&&!planDone(it,k)))return '';
  return `<div class="card" id="suggcard"><p class="lbl" style="margin:0 0 4px">💡 Vorschlag für heute</p><div class="row sb" style="align-items:center"><div style="flex:1"><b>${s.sport?sp(s.sport).i+' ':''}${esc(s.t)}</b><div class="muted" style="font-size:13px">${esc(s.sub)}</div></div>${s.sport?`<button class="pri sm" id="suggstart" onclick="startLive('${s.sport}'${s.tid?`,'${s.tid}'`:''})">Starten</button>`:''}</div><p class="muted" style="margin:6px 0 0;font-size:12px">${esc(s.why)}</p></div>`}
 
-/* ---------- Progressions-Assistent (optional): Plateaus erkennen ---------- */
-function exHist(name,n=4){const out=[];const nm=name.toLowerCase();for(const e of sorted()){if(!STR(e.sport)||!e.ex)continue;const x=e.ex.find(y=>y.name.toLowerCase()===nm);if(!x)continue;const w=(x.sets||[]).filter(isWork);if(!w.length)continue;
- const mw=Math.max(0,...w.map(s=>s.weight||0));out.push({d:e.start,w:mw,r:Math.max(...w.filter(s=>(s.weight||0)===mw).map(s=>s.reps||0)),e1:Math.max(...w.map(s=>(s.weight||0)*(1+(s.reps||1)/30)))});if(out.length>=n)break}return out}
-function plateau(name){if(!db.settings.progress)return null;const h=exHist(name,4);if(h.length<3)return null;const l=h.slice(0,3);const tm=isTimed(name);
- const same=l.every(x=>x.w===l[0].w);const noGain=Math.max(...l.map(x=>x.e1||x.r))<=(h[3]?(h[3].e1||h[3].r):l[2].e1||l[2].r)*1.01||l[0].r<=l[2].r&&same;
- if(!same||!noGain)return null;const L=libEx(name);const alt=L&&L.m&&L.m[0]?db.exercises.find(x=>x.n!==name&&x.m&&x.m[0]===L.m[0]&&!!x.bw===!!L.bw&&!!x.t===!!L.t):null;
- const w=l[0].w;return{name,w,txt:w>0?`Seit 3 Einheiten bei ${w.toLocaleString('de-DE')} kg ohne Fortschritt. Vorschlag: eine Woche mit ${(Math.round(w*0.9/2.5)*2.5).toLocaleString('de-DE')} kg (−10 %) entlasten und dann neu angreifen${alt?` – oder für 3–4 Wochen „${alt.n}“ statt dessen`:''}.`:
-  `Seit 3 Einheiten keine ${tm?'längere Zeit':'Wiederholung mehr'}. Vorschlag: Tempo variieren (3 s runter) oder ${alt?`„${alt.n}“ als Abwechslung`:'eine schwerere Variante'}.`}}
-function plateauCard(){if(!db.settings.progress)return '';const names=[...new Set(sorted().filter(e=>STR(e.sport)&&Date.now()-ts(e)<42*DAY).flatMap(e=>(e.ex||[]).map(x=>x.name)))];const p=names.map(plateau).filter(Boolean);
- return `<div class="card" id="progcard"><p class="lbl">📈 Progressions-Assistent</p>${p.length?p.map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line);font-size:14px"><b>${esc(x.name)}</b><div class="muted" style="font-size:13px">${esc(x.txt)}</div></div>`).join(''):'<p class="muted" style="margin:0">Kein Plateau – bei allen Übungen der letzten 6 Wochen geht es voran. 💪</p>'}</div>`}
+/* ---------- Progressions-Assistent (optional) ----------
+   Fortschritt = mehr Gewicht ODER mehr Wiederholungen beim gleichen Gewicht ODER mehr Gesamtwiederholungen ODER +1 % geschätztes Maximum.
+   Plateau erst nach ≥4 Wochen und ≥5 Einheiten ohne jede Verbesserung; Entlastung nur bei sinkender Leistung (Ermüdung). */
+function exSessions(name){const out=[];const nm=name.toLowerCase();for(const e of sorted()){if(!STR(e.sport)||!e.ex)continue;const x=e.ex.find(y=>y.name.toLowerCase()===nm);if(!x)continue;const w=(x.sets||[]).filter(isWork);if(!w.length)continue;
+ const mw=Math.max(0,...w.map(s=>s.weight||0));out.push({t:ts(e),d:e.start,w:mw,r:Math.max(0,...w.filter(s=>(s.weight||0)===mw).map(s=>s.reps||0)),tr:w.reduce((a,s)=>a+(s.reps||0),0),e1:Math.max(...w.map(s=>s.weight?(s.weight*(1+(s.reps||1)/30)):(s.reps||0)))})}
+ return out.reverse()}
+function exProgress(name){const S=exSessions(name).filter(x=>Date.now()-x.t<120*DAY);if(S.length<2)return null;let mW=-1,mE=0,mT=0;const rAt={};let lastImp=0;
+ S.forEach((s,i)=>{const imp=i===0||s.w>mW||s.e1>mE*1.01||s.r>(rAt[s.w]||0)||(s.w>=mW&&s.tr>mT);if(imp)lastImp=i;mW=Math.max(mW,s.w);mE=Math.max(mE,s.e1);mT=Math.max(mT,s.tr);rAt[s.w]=Math.max(rAt[s.w]||0,s.r)});
+ const L=S[lastImp],since=S.length-1-lastImp,weeks=(Date.now()-L.t)/(7*DAY);
+ const last3=S.slice(-4);const drop=last3.length===4&&last3[1].e1>last3[2].e1&&last3[2].e1>last3[3].e1?1-last3[3].e1/Math.max(...S.slice(-8).map(x=>x.e1)):0;
+ return{S,L,since,weeks,drop}}
+function plateau(name){if(!db.settings.progress)return null;const P=exProgress(name);if(!P)return null;const tm=isTimed(name);const Lb=libEx(name);
+ const alt=Lb&&Lb.m&&Lb.m[0]?db.exercises.find(x=>x.n!==name&&x.m&&x.m[0]===Lb.m[0]&&!!x.bw===!!Lb.bw&&!!x.t===!!Lb.t):null;const wk=Math.floor(P.weeks);
+ if(P.drop>=0.05)return{name,lv:3,txt:`Die Leistung sinkt seit 3 Einheiten (−${Math.round(P.drop*100)} % zum Bestwert der letzten Wochen). Das spricht eher für Ermüdung als für zu wenig Reiz: eine lockere Woche mit etwa halb so vielen Sätzen und leicht reduziertem Gewicht – und auf Schlaf und Erholung achten.`};
+ if(P.since<5||P.weeks<4)return null;
+ const w=P.L.w;if(P.weeks>=6)return{name,lv:2,txt:`Seit ${wk} Wochen (${P.since} Einheiten) keine Verbesserung bei Gewicht, Wiederholungen oder Gesamtwiederholungen. Vorschlag: für 4–6 Wochen ${alt?`„${alt.n}“ als Variante`:'eine Variante (anderer Griff, andere Hantel, anderes Tempo)'} – danach neu angreifen.`};
+ return{name,lv:1,txt:tm?`Seit ${wk} Wochen (${P.since} Einheiten) keine längere Zeit. Vorschlag: einen Satz mehr oder eine etwas schwerere Variante.`:w>0?`Seit ${wk} Wochen (${P.since} Einheiten) keine Verbesserung. Vorschlag: bei ${w.toLocaleString('de-DE')} kg bleiben und zuerst die Wiederholungen steigern (z. B. 3×8 → 3×10), dann 2,5 kg mehr – oder einen Satz ergänzen.`:`Seit ${wk} Wochen (${P.since} Einheiten) keine Wiederholung mehr. Vorschlag: einen Satz ergänzen oder das Tempo verlangsamen (3 s runter).`}}
+function progList(){const names=[...new Set(sorted().filter(e=>STR(e.sport)&&Date.now()-ts(e)<42*DAY).flatMap(e=>(e.ex||[]).map(x=>x.name)))];
+ const issues=names.map(plateau).filter(Boolean).sort((a,b)=>b.lv-a.lv);const good=names.map(n=>{const P=exProgress(n);return P&&P.weeks<2&&P.since===0?{n,L:P.L}:null}).filter(Boolean).slice(0,4);return{issues,good}}
+function plateauCard(){if(!db.settings.progress)return '';const{issues,good}=progList();
+ return `<div class="card" id="progcard"><p class="lbl">💪 Progressions-Assistent</p>${issues.length?issues.map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line);font-size:14px"><b>${x.lv===3?'⚠️ ':x.lv===2?'🔁 ':'➕ '}${esc(x.name)}</b><div class="muted" style="font-size:13px">${esc(x.txt)}</div></div>`).join(''):'<p style="margin:0">✅ Alles im Plan – bei keiner Übung ein echtes Plateau (mind. 4 Wochen und 5 Einheiten ohne Verbesserung).</p>'}
+ ${good.length?`<p class="lbl" style="margin-top:10px">Zuletzt verbessert</p>${good.map(g=>`<div class="row sb" style="font-size:14px;padding:2px 0"><span>📈 ${esc(g.n)}</span><span class="muted">${g.L.w?g.L.w.toLocaleString('de-DE')+' kg × '+g.L.r:g.L.r+(isTimed(g.n)?' s':' Wdh.')} · ${fmtD(g.L.d)}</span></div>`).join('')}`:''}
+ <p class="muted" style="margin:8px 0 0;font-size:12px">Fortschritt zählt auch, wenn bei gleichem Gewicht die Wiederholungen steigen. Entlastung schlägt die App nur bei sinkender Leistung vor.</p></div>`}
 
 /* ---------- Prognose (Statistik) ---------- */
 function fmtH(sec){sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`}
