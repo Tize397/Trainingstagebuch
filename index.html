@@ -213,7 +213,7 @@ table.rect td{padding:4px 2px;border-bottom:1px solid var(--line)}
 <input type="file" id="backupIn" accept=".json,application/json" hidden>
 <script>
 "use strict";
-const VERSION='1.13.0';
+const VERSION='1.14.0';
 /* ---------- Grunddaten ---------- */
 const STR=s=>s==='kraft'||s==='home';
 const BASE_SPORTS={kraft:{n:'Kraft',i:'🏋️'},home:{n:'Homeworkout',i:'🏠'},hyrox:{n:'Hyrox',i:'🔥'},laufen:{n:'Laufen',i:'🏃'},gravel:{n:'Gravelbike',i:'🚴'},spinning:{n:'Spinning',i:'🚲'},schwimmen:{n:'Schwimmen',i:'🏊'},wandern:{n:'Wandern',i:'🥾'},padel:{n:'Padel',i:'🎾'},squash:{n:'Squash',i:'🟡'},handball:{n:'Handball',i:'🤾'},golf:{n:'Golf',i:'⛳'},yoga:{n:'Yoga',i:'🧘'},pilates:{n:'Pilates',i:'🧘‍♀️'},seil:{n:'Seilspringen',i:'🪢'},ski:{n:'Skifahren',i:'⛷️'},langlauf:{n:'Langlauf',i:'🎿'},koordination:{n:'Koordination',i:'🤹'},dehnen:{n:'Dehnen',i:'🤸'},sonst:{n:'Allgemein',i:'✨'}};
@@ -290,7 +290,7 @@ function migrate(d){const hadMigr=!!d.migr;const b=blank();d=Object.assign(b,d);
 const isRace=e=>!!(e&&e.race);
 
 /* Kurzinfo nach Updates */
-const NEWS={'1.13.0':['🧹 Schlanke Reiter: Statistik, Erfolge und ältere Wochen im Tagebuch sind jetzt Zeilen mit dem wichtigsten Wert – antippen klappt auf, beim Reiterwechsel klappt alles wieder zu','💪 Progressions-Assistent überarbeitet: mehr Wiederholungen zählen als Fortschritt, Plateau erst nach 4 Wochen und 5 Einheiten, Entlastung nur bei sinkender Leistung'],'1.12.4':['🔧 Die Vermittler-Adresse wird jetzt dauerhaft in der App gespeichert – fehlt sie, gibt es eine klare Meldung statt Stille'],'1.12.3':['🔧 Polar-Abruf repariert: Hängt eine Anfrage, bricht sie nach 20 s ab, statt alle weiteren Abrufe zu blockieren','ℹ️ „Jetzt abrufen“ zeigt jetzt immer eine Rückmeldung, die Polar-Karte den letzten Versuch und Hinweise','🛡 Zusatzdaten (VO2max, Schlaf) können den Trainingsabruf nicht mehr stoppen'],'1.12.2':['🔮 Prognose jetzt doppelt: „Bestläufe“ (Riegel, Mittel deiner 3 stärksten der letzten 25 Läufe) und „Training“ (alle Läufe, über den Puls auf volle Anstrengung umgerechnet)'],'1.12.1':['🔬 Erholung nach aktuellem Stand: logarithmierte HRV mit 7-Tage-Schnitt und persönlichem Normalbereich statt fester Prozentgrenzen','📊 Herz-Kreislauf: gewichtete gleitende Durchschnitte, die letzte Woche zählt nicht mehr in „gewohnt“','ℹ️ Neu unter Einstellungen: „Wie rechnet die App?“ – was gemessen, was etabliert und was geschätzt ist'],'1.12.0':['💡 Vorschlag des Tages und 📈 Progressions-Assistent – beide unter Einstellungen → Persönliches einschaltbar','🔮 Prognose für 5 km bis Marathon und Hyrox-Idealzeit in der Statistik','⚖️ Körpergewicht und Maße mit Verlauf, dazu Kraft im Verhältnis zum Körpergewicht','👻 Route folgen: Vergleich mit deiner Bestzeit auf derselben Route','🧳 Mehrtägige Touren aus mehreren Einheiten','📜 Jahresrückblick „Die Chronik“ unter Erfolge – auch als Bild','📱 Schnellzugriff: App-Symbol lange drücken'],'1.11.0':['📅 Trainingsplan im eigenen Rhythmus (z. B. 7 oder 9 Tage, wiederholend oder einmalig) – das heutige Training steht auf „Heute“ mit Start-Knopf','🧭 Route folgen: GPX-Route laden, im Training große Pfeile mit Metern bis zur Abbiegung, dazu Puls, km/h und gefahrene km','❤️ Pulssensor wie der Polar H6 wird gemerkt und verbindet sich beim Training automatisch neu'],'1.10.0':['📖 Tagebuch: Antippen zeigt erst eine Übersicht (Zeit, Strecke, Pace, Puls, schnellster km), mit Knopf „Details“ für Kilometerzeiten, Puls- und Tempoverlauf','❤️ Maximalpuls selbst festlegen – Pulszonen alter Trainings werden neu berechnet','🫁 VO2max in der Statistik: eigener Wert, Wert aus dem Polar-Profil und Schätzung aus deinen Läufen'],'1.9.1':['🗑 Papierkorb: Gelöschte Einträge bleiben 30 Tage unter Einstellungen und lassen sich wiederherstellen','↺ Polar: „Gelöschte Uhrdaten erneut abrufen“ holt versehentlich gelöschte Uhr-Einheiten der letzten 30 Tage zurück und koppelt sie mit nachgetragenen Einträgen'],'1.9.0':['🏆 Tageserfolge wiederholen sich im Monat nicht mehr, dazu viele neue Lebenserfolge und Bestleistungs-Erfolge (neue Bestzeit, neues Gewicht)','🙈 Erfolge erscheinen erst, wenn du sie erreicht hast','🏠 Neue Sportarten: Homeworkout (mit Übungen und Sätzen), Pilates, Seilspringen','💪 Rund 40 neue Übungen; Übungen ohne Gewicht zeigen nur Wiederholungen (mit „+ kg“ für Zusatzgewicht)','✋ Im Training: Übung lange drücken zum Umsortieren, Ersetzen oder Entfernen; Sätze lassen sich löschen'],'1.8.0':['🧘 Yoga-Arten: Yin, Restorative, Hatha, Vinyasa, Power/Ashtanga, Mobility – jede wirkt unterschiedlich auf die Belastung','👤 Geschlecht und Geburtsjahr unter Persönliches (freiwillig) – für Maximalpuls-Schätzung und Belastung','❤️ Genauere Herz-Kreislauf-Belastung: gewichtet harte Pulsbereiche stärker und nutzt deinen Ruhepuls von Polar','🏋️ 1RM-Anzeige ist jetzt optional – Haken in der Statistik bei den Bestleistungen'],
+const NEWS={'1.14.0':['🫀 Herz-Kreislauf-Tacho ruhiger: „Überlastung“ erst, wenn die Woche wirklich deutlich über dem Gewohnten liegt – und nie mehr allein ein Grund für „Pause“','🏃 Neuer Lauf-Hinweis, wenn ein Lauf deutlich länger war als alles in den 30 Tagen davor','🔮 VO2max und Prognose rechnen jetzt mit einer gemeinsamen Formel – Bestläufe zählen nur noch harte Läufe','❤️ Maximalpuls: Kraft- und Yogaeinheiten zählen nicht mehr, ein zu niedriger Messwert ersetzt die Altersschätzung nicht','💡 Vorschläge passen zur Sportart, Homeworkout und Kraft werden getrennt','🔄 Wiedereinstieg nach einer Pause: Schonzeit statt Entlastungs-Hinweis','⚡ Neue Bestleistungen: längste Wanderung, meiste Höhenmeter, längstes Seilspringen, längste Siegesserie'],'1.13.1':['🏆 Wochen- und Monatserfolge sind wieder sichtbar: unter Erfolge findest du jetzt alle bisher errungenen, die neuesten zuerst'],'1.13.0':['🧹 Schlanke Reiter: Statistik, Erfolge und ältere Wochen im Tagebuch sind jetzt Zeilen mit dem wichtigsten Wert – antippen klappt auf, beim Reiterwechsel klappt alles wieder zu','💪 Progressions-Assistent überarbeitet: mehr Wiederholungen zählen als Fortschritt, Plateau erst nach 4 Wochen und 5 Einheiten, Entlastung nur bei sinkender Leistung'],'1.12.4':['🔧 Die Vermittler-Adresse wird jetzt dauerhaft in der App gespeichert – fehlt sie, gibt es eine klare Meldung statt Stille'],'1.12.3':['🔧 Polar-Abruf repariert: Hängt eine Anfrage, bricht sie nach 20 s ab, statt alle weiteren Abrufe zu blockieren','ℹ️ „Jetzt abrufen“ zeigt jetzt immer eine Rückmeldung, die Polar-Karte den letzten Versuch und Hinweise','🛡 Zusatzdaten (VO2max, Schlaf) können den Trainingsabruf nicht mehr stoppen'],'1.12.2':['🔮 Prognose jetzt doppelt: „Bestläufe“ (Riegel, Mittel deiner 3 stärksten der letzten 25 Läufe) und „Training“ (alle Läufe, über den Puls auf volle Anstrengung umgerechnet)'],'1.12.1':['🔬 Erholung nach aktuellem Stand: logarithmierte HRV mit 7-Tage-Schnitt und persönlichem Normalbereich statt fester Prozentgrenzen','📊 Herz-Kreislauf: gewichtete gleitende Durchschnitte, die letzte Woche zählt nicht mehr in „gewohnt“','ℹ️ Neu unter Einstellungen: „Wie rechnet die App?“ – was gemessen, was etabliert und was geschätzt ist'],'1.12.0':['💡 Vorschlag des Tages und 📈 Progressions-Assistent – beide unter Einstellungen → Persönliches einschaltbar','🔮 Prognose für 5 km bis Marathon und Hyrox-Idealzeit in der Statistik','⚖️ Körpergewicht und Maße mit Verlauf, dazu Kraft im Verhältnis zum Körpergewicht','👻 Route folgen: Vergleich mit deiner Bestzeit auf derselben Route','🧳 Mehrtägige Touren aus mehreren Einheiten','📜 Jahresrückblick „Die Chronik“ unter Erfolge – auch als Bild','📱 Schnellzugriff: App-Symbol lange drücken'],'1.11.0':['📅 Trainingsplan im eigenen Rhythmus (z. B. 7 oder 9 Tage, wiederholend oder einmalig) – das heutige Training steht auf „Heute“ mit Start-Knopf','🧭 Route folgen: GPX-Route laden, im Training große Pfeile mit Metern bis zur Abbiegung, dazu Puls, km/h und gefahrene km','❤️ Pulssensor wie der Polar H6 wird gemerkt und verbindet sich beim Training automatisch neu'],'1.10.0':['📖 Tagebuch: Antippen zeigt erst eine Übersicht (Zeit, Strecke, Pace, Puls, schnellster km), mit Knopf „Details“ für Kilometerzeiten, Puls- und Tempoverlauf','❤️ Maximalpuls selbst festlegen – Pulszonen alter Trainings werden neu berechnet','🫁 VO2max in der Statistik: eigener Wert, Wert aus dem Polar-Profil und Schätzung aus deinen Läufen'],'1.9.1':['🗑 Papierkorb: Gelöschte Einträge bleiben 30 Tage unter Einstellungen und lassen sich wiederherstellen','↺ Polar: „Gelöschte Uhrdaten erneut abrufen“ holt versehentlich gelöschte Uhr-Einheiten der letzten 30 Tage zurück und koppelt sie mit nachgetragenen Einträgen'],'1.9.0':['🏆 Tageserfolge wiederholen sich im Monat nicht mehr, dazu viele neue Lebenserfolge und Bestleistungs-Erfolge (neue Bestzeit, neues Gewicht)','🙈 Erfolge erscheinen erst, wenn du sie erreicht hast','🏠 Neue Sportarten: Homeworkout (mit Übungen und Sätzen), Pilates, Seilspringen','💪 Rund 40 neue Übungen; Übungen ohne Gewicht zeigen nur Wiederholungen (mit „+ kg“ für Zusatzgewicht)','✋ Im Training: Übung lange drücken zum Umsortieren, Ersetzen oder Entfernen; Sätze lassen sich löschen'],'1.8.0':['🧘 Yoga-Arten: Yin, Restorative, Hatha, Vinyasa, Power/Ashtanga, Mobility – jede wirkt unterschiedlich auf die Belastung','👤 Geschlecht und Geburtsjahr unter Persönliches (freiwillig) – für Maximalpuls-Schätzung und Belastung','❤️ Genauere Herz-Kreislauf-Belastung: gewichtet harte Pulsbereiche stärker und nutzt deinen Ruhepuls von Polar','🏋️ 1RM-Anzeige ist jetzt optional – Haken in der Statistik bei den Bestleistungen'],
  '1.7.1':['⏱ Drei Tachos: Muskeln, Herz-Kreislauf, Erholung','☀️ Neuer Morgen-Check (Schlafqualität, Müdigkeit, Muskelkater)','🌙 Erholungsdaten von Polar: HRV, Ruhepuls, Schlaf','🤾 Handball als Sportart']};
 
 /* Speicher: IndexedDB (groß), Rückfall localStorage */
@@ -322,7 +322,10 @@ function sidx(){if(SIDX&&SIDX.v===VER&&SIDX.n===db.entries.length)return SIDX;co
 function lbound(arr,x){let lo=0,hi=arr.length;while(lo<hi){const m=(lo+hi)>>1;if(arr[m]<x)lo=m+1;else hi=m}return lo}
 function between(a,b){const I=sidx();return I.e.slice(lbound(I.t,a),lbound(I.t,b))}
 let MHR=null;
-function maxHrOf(){if(MHR&&MHR.v===VER)return MHR.x;let m=0;for(const e of db.entries)if(e.hrMax>=140&&e.hrMax<=230&&e.hrMax>m)m=e.hrMax;const st=db.settings,age=st.birth?new Date().getFullYear()-st.birth:null;const est=age>=10&&age<=100?Math.round(st.sex==='w'?206-.88*age:208-.7*age):null;const own=st.maxHrOwn>=120&&st.maxHrOwn<=230?st.maxHrOwn:null;MHR={v:VER,x:own||m||est||st.maxHr||190,own:!!own,watch:m||null,auto:!own&&!!m,est:!own&&!m&&!!est};return MHR.x}
+/* Maximalpuls: eigener Wert > gemessen (nur Ausdauer/Spiele – Kraft, Yoga & Co. erreichen ihn nie) > Alter (Tanaka/Gulati).
+   Gemessen zählt nur, wenn er über der Altersschätzung liegt: ein niedriger Messwert heißt meist nur „noch nie voll ausbelastet“. */
+const MHR_SKIP=new Set(['kraft','home','yoga','pilates','dehnen','koordination','golf','wandern']);
+function maxHrOf(){if(MHR&&MHR.v===VER)return MHR.x;let m=0;for(const e of db.entries)if(!MHR_SKIP.has(e.sport)&&e.hrMax>=140&&e.hrMax<=230&&e.hrMax>m)m=e.hrMax;const st=db.settings,age=st.birth?new Date().getFullYear()-st.birth:null;const est=age>=10&&age<=100?Math.round(st.sex==='w'?206-.88*age:208-.7*age):null;const own=st.maxHrOwn>=120&&st.maxHrOwn<=230?st.maxHrOwn:null;const useM=m&&(!est||m>=est);MHR={v:VER,x:own||(useM?m:est)||m||st.maxHr||190,own:!!own,watch:m||null,auto:!own&&!!useM,est:!own&&!useM&&!!est};return MHR.x}
 const WD=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const fmtD=d=>new Date(d).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
 const fmtT=d=>new Date(d).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
@@ -379,8 +382,12 @@ function acwr(now=Date.now()){const key=VER+'_'+Math.floor(now/36e5);if(ACW[key]
  if(!L[N-1])L.pop(); /* heute noch nichts trainiert: der Tag zählt erst, wenn etwas dazukommt */
  const acuteD=ew(L,7),chronD=ew(L.slice(0,L.length-7),28);const acute=acuteD*7,chronic=chronD*7;
  const first=db.entries.length?Math.min(...db.entries.map(ts)):now;const days=(now-first)/DAY;
- const r={acute,chronic,ratio:chronic>1?acute/chronic:(acute>0?1.6:0),building:days<28};if(Object.keys(ACW).length>40)ACW={};ACW[key]=r;return r}
-function zone(r){if(r<0.8)return{k:'low',n:'Unterfordert',c:'var(--blu)'};if(r<=1.3)return{k:'ok',n:'Optimal',c:'var(--grn)'};if(r<=1.5)return{k:'hi',n:'Erhöht',c:'var(--yel)'};return{k:'over',n:'Überlastung',c:'var(--red)'}}
+ const cs=between(end-35*DAY,end-7*DAY).filter(e=>loadOf(e)>0);const sess=cs.length?cs.reduce((s,e)=>s+loadOf(e),0)/cs.length:0;
+ const r={acute,chronic,ratio:chronic>1?acute/chronic:(acute>0?1.6:0),building:days<28,sess};if(Object.keys(ACW).length>40)ACW={};ACW[key]=r;return r}
+/* Zone: Verhältnis allein ist bei 2–3 Einheiten pro Woche zu sprunghaft (Impellizzeri 2020/21). Darum zählt „erhöht“ erst ab etwa einer
+   typischen Einheit mehr als gewohnt, „Überlastung“ erst ab eineinhalb typischen Einheiten mehr. */
+function zone(r,A){const z=zone0(r);if(!A||!A.sess||!(A.chronic>0))return z;const d=A.acute-A.chronic;if(z.k==='over'&&d<1.5*A.sess)return d<A.sess?zone0(1.2):zone0(1.4);if(z.k==='hi'&&d<A.sess)return zone0(1.2);return z}
+function zone0(r){if(r<0.8)return{k:'low',n:'Unterfordert',c:'var(--blu)'};if(r<=1.3)return{k:'ok',n:'Optimal',c:'var(--grn)'};if(r<=1.5)return{k:'hi',n:'Erhöht',c:'var(--yel)'};return{k:'over',n:'Überlastung',c:'var(--red)'}}
 function libEx(name){const n=name.trim().toLowerCase();return db.exercises.find(x=>x.n.toLowerCase()===n)}
 function guessMuscles(name){const n=name.toLowerCase();
  if(/kreuzheb|deadlift/.test(n))return{m:['unterruecken','gesaess','hamstrings'],s:['ruecken']};
@@ -431,10 +438,11 @@ function zonesBar(z,big){const t=z.reduce((a,b)=>a+b,0)||1;return `<div class="z
 function zonesHtml(z){const t=z.reduce((a,b)=>a+b,0)||1;return zonesBar(z,1)+`<div style="font-size:12px;margin-top:6px">${z.map((v,i)=>`<div class="row sb" style="padding:1px 0"><span><i class="lg" style="background:${ZC[i]}"></i>${ZN[i]}</span><span>${fmtDur(v/60)} · ${Math.round(v/t*100)} %</span></div>`).join('')}</div>`}
 
 /* ---------- VO2max: eigener Wert, Polar-Profil, Schätzung aus Läufen ---------- */
-/* Schätzung: Sauerstoffbedarf beim Laufen (ACSM, mit halber Steigung) geteilt durch den Anteil der Pulsreserve (Swain) */
+/* Schätzung: Sauerstoffbedarf beim Laufen nach Daniels/Gilbert (dieselbe Formel wie die Zeitprognose; ACSM überschätzt den Bedarf
+   bei Läufern deutlich) plus Steigungsanteil, geteilt durch den Anteil der Pulsreserve (Swain) */
 function vo2Of(e){if(e.sport!=='laufen'||!e.hrAvg||!e.distance||e.distance<3||(e.duration||0)<20)return null;
  const v=e.distance*1000/e.duration;if(v<100||v>420)return null;const g=e.ascent?Math.min(.08,.5*e.ascent/(e.distance*1000)):0;
- const vo2=3.5+.2*v+.9*v*g;const mx=maxHrOf(),rs=restHr();const f=(e.hrAvg-rs)/(mx-rs);if(!(f>=.45&&f<=.98))return null;
+ const vo2=-4.6+.182258*v+.000104*v*v+.9*v*g;const mx=maxHrOf(),rs=restHr();const f=(e.hrAvg-rs)/(mx-rs);if(!(f>=.45&&f<=.98))return null;
  const r=3.5+(vo2-3.5)/f;return r>=20&&r<=85?Math.round(r*10)/10:null}
 const med=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[s.length>>1]:null};
 function vo2Est(until=Date.now()){const l=between(until-42*DAY,until+1).map(vo2Of).filter(Boolean);return l.length?{v:Math.round(med(l)*10)/10,n:l.length}:null}
@@ -538,6 +546,13 @@ function prList(e){const out=[];if(STR(e.sport)&&e.ex)for(const x of e.ex){const
  const minD={laufen:3,schwimmen:.4,gravel:10}[e.sport];
  if(minD&&e.distance>=minD&&e.duration){const p=e.duration/e.distance;const prev=db.entries.filter(o=>o.sport===e.sport&&ts(o)<ts(e)&&o.distance>=e.distance*.9&&o.duration);
   if(prev.length&&p<Math.min(...prev.map(o=>o.duration/o.distance)))out.push({k:'p',n:'Neue Bestzeit',d:sp(e.sport).n+' '+fmtKm(e.distance)+' km · '+(e.sport==='gravel'?(e.distance/(e.duration/60)).toLocaleString('de-DE',{maximumFractionDigits:1})+' km/h':e.sport==='schwimmen'?fmtPace(p/10)+' /100 m':fmtPace(p)+' /km')})}
+ const prevS=()=>db.entries.filter(o=>o.sport===e.sport&&ts(o)<ts(e));
+ if(e.sport==='wandern'){const pv=prevS();if(pv.length){const md=Math.max(0,...pv.map(o=>o.distance||0)),ma=Math.max(0,...pv.map(o=>o.ascent||0));
+  if(e.distance>=5&&md>0&&e.distance>md)out.push({k:'d',n:'Längste Tour',d:'Wandern '+fmtKm(e.distance)+' km (vorher '+fmtKm(md)+' km)'});
+  if(e.ascent>=100&&ma>0&&e.ascent>ma)out.push({k:'h',n:'Meiste Höhenmeter',d:'Wandern '+e.ascent+' hm (vorher '+ma+' hm)'})}}
+ if(e.sport==='seil'&&e.duration){const pv=prevS();const m=Math.max(0,...pv.map(o=>o.duration||0));if(m>0&&e.duration>m)out.push({k:'l',n:'Längste Einheit',d:'Seilspringen '+fmtDur(e.duration)+' (vorher '+fmtDur(m)+')'})}
+ if(e.won==='sieg'){const l=prevS().filter(o=>o.won).sort((a,b)=>ts(a)-ts(b));let cur=0,best=0;for(const o of l){cur=o.won==='sieg'?cur+1:0;best=Math.max(best,cur)}cur++;
+  if(cur>=3&&cur>best)out.push({k:'s',n:'Längste Siegesserie',d:sp(e.sport).n+': '+cur+' Siege in Folge'+(best?' (vorher '+best+')':'')})}
  return out}
 function yearGoals(y){const a=new Date(y,0,1).getTime(),b=new Date(y+1,0,1).getTime();const l=between(a,b);const P=(v,t,txt)=>({p:Math.min(1,v/t),txt});
  const now=Date.now();const weeksSoFar=Math.max(1,Math.ceil((Math.min(now,b)-weekStart(a).getTime())/(7*DAY)));
@@ -608,7 +623,7 @@ function foldVal(t,card){const T=t.replace(/^\W+\s*/,'');const now=new Date();
  if(/^Prognose/.test(T)){const f=runForecast();return f?'10 km '+fmtH(f[1].tA):hyroxForecast()?'Hyrox '+fmtH(hyroxForecast().ideal):''}
  if(/^VO2max/.test(T)){const v=vo2Main();return v?String(v.v).replace('.',','):''}
  if(/^Körper/.test(T)){const w=bodyWeight();return w?String(w).replace('.',',')+' kg':''}
- if(/^Progressions/.test(T)){const n=progList().issues.length;return n?n+' Hinweis'+(n>1?'e':''):'alles im Plan'}
+ if(/^Progressions/.test(T)){const B=strBreak();if(B&&Date.now()<B.until)return 'Wiedereinstieg';const n=progList().issues.length;return n?n+' Hinweis'+(n>1?'e':''):'alles im Plan'}
  if(/^Bestleistungen/.test(T))return String(Math.max(0,card.querySelectorAll('.fbody .row.sb, .row.sb').length-1));
  if(/^Pulszonen/.test(T)){const z=[0,0,0,0,0];between(Date.now()-28*DAY,Date.now()+1).forEach(e=>(e.zones||[]).forEach((v,i)=>z[i]+=v));const t=z.reduce((a,b)=>a+b,0);return t?Math.round((z[0]+z[1])/t*100)+' % locker':''}
  if(/^Wettkämpfe/.test(T))return String(db.entries.filter(isRace).length);
@@ -616,6 +631,7 @@ function foldVal(t,card){const T=t.replace(/^\W+\s*/,'');const now=new Date();
  if(/^Material/.test(T))return String(db.gear.length);
  if(/^Match-Bilanz/.test(T)){const m=card.textContent.match(/Gesamt:\s*([\d]+\s*–\s*[\d]+)/);return m?m[1]:''}
  if(/^(Diese Woche|Dieser Monat|Zuletzt errungene|Jahreserfolge|Lebenserfolge)/.test(T)){const n=card.querySelectorAll('.ach.done').length;return n?String(n):''}
+ if(/^Wochen- und Monatserfolge/.test(T))return String(card.querySelectorAll('.ach.done').length);
  if(/^Neue Bestleistungen/.test(T))return String(card.querySelectorAll('.row.sb').length)}catch(e){}return ''}
 function applyFolds(){const cards=[...document.querySelectorAll('#main > .card')];let weeks=0;
  cards.forEach((c,idx)=>{const te=c.querySelector('.lbl,h3');if(!te)return;let title=te.textContent.trim();let val='',hideEl=te;
@@ -699,7 +715,7 @@ function muscleState(f){const tired=MK.filter(k=>fLevel(f[k])===2),some=MK.filte
  const names=a=>a.slice(0,2).map(k=>MN[k]).join(', ')+(a.length>2?' …':'');
  const lv=tired.length?2:some.length?1:0;
  return{v,lv,names:names(tired.length?tired:some),txt:lv===2?'müde':lv===1?'teilweise müde':'bereit'}}
-function hkState(){const a=acwr();const z=zone(a.ratio);const m={low:[88,'viel Luft'],ok:[75,'optimal'],hi:[50,'erhöht'],over:[18,'Überlastung']}[z.k];
+function hkState(){const a=acwr();const z=zone(a.ratio,a);const m={low:[88,'viel Luft'],ok:[75,'optimal'],hi:[50,'erhöht'],over:[18,'Überlastung']}[z.k];
  return{a,z,k:z.k,v:a.acute||a.chronic?m[0]:null,txt:a.acute||a.chronic?m[1]:'noch keine Daten'}}
 /* Erholung vom Gerät: Abweichung vom persönlichen Normalwert (Mittel der letzten 14 Nächte, ab 5 Nächten) */
 /* Normalbereich: Mittelwert und Streuung der letzten Nächte (ab 5 Nächten in 14 Tagen, bis 28 Nächte); HRV logarithmiert (lnRMSSD) */
@@ -723,10 +739,10 @@ function recState(){const on=db.settings.morning||db.settings.devRecovery;const 
  return{on,d,s,level,v:level!=null?lvVal(level):null,txt,conflict}}
 function recommendation(){const f=fatigue();const M=muscleState(f),H=hkState(),R=recState();const rl=R.level;
  const yS=dayStart(addDays(new Date(),-1)).getTime();const yL=sumLoad(yS,yS+DAY);const todayL=sumLoad(dayStart(new Date()).getTime(),Date.now()+1);
- if(H.k==='over')return 'Heute Pause oder nur ganz locker – deine Woche war deutlich härter als gewohnt.';
  if(todayL>400)return 'Heute hast du schon ordentlich was geschafft – gönn dir Erholung.';
  if(rl===-1)return M.lv===0?'Muskulär bereit, aber Körper angeschlagen – heute eher locker.':'Muskeln und Körper brauchen Erholung – heute Pause oder ein Spaziergang.';
  if(rl===0)return M.lv===0?'Muskulär bereit, aber Körper etwas angeschlagen – heute eher locker.':`Eher locker heute – der Körper ist angeschlagen und ${M.names} noch nicht erholt.`;
+ if(H.k==='over')return 'Eher moderat heute – diese Woche war deutlich mehr als gewohnt. Pause nur, wenn du dich müde fühlst.';
  if(M.lv===2)return `${M.names}: noch nicht erholt – heute andere Muskelgruppen oder locker Ausdauer.`;
  if(yL>450)return 'Eher locker heute – gestern war hart.';
  if(H.k==='hi')return 'Moderat trainieren – die Belastung ist erhöht.';
@@ -771,7 +787,7 @@ function formCard(f){const M=muscleState(f),H=hkState(),R=recState();const open=
   <p class="lbl" style="margin-top:12px">Diese Woche</p><div class="wk">${loads.map((v,i)=>`<div><i class="${v?'':'zero'}" style="height:${v?Math.max(6,v/mx*100):4}%"></i><span>${WD[i]}</span></div>`).join('')}</div>`}
  if(open==='r')det=recDetails(R);
  return `<div class="card"><p class="lbl" style="margin:0 0 4px">Tagesform</p><div class="tachos${R.on?'':' two'}">${t('m',M.v,'Muskeln',M.lv&&M.names?M.txt+': '+M.names:M.txt)}${t('h',H.v,'Herz-Kreislauf',H.txt)}${R.on?t('r',R.v,'Erholung',R.txt):''}</div>
- <p class="fhint">${esc(recommendation())}</p>${R.conflict&&open!=='r'?'<p class="muted" style="margin:6px 0 0;font-size:12px">⚖️ Uhr und Gefühl widersprechen sich – Details unter „Erholung“.</p>':''}
+ <p class="fhint">${esc(recommendation())}</p>${(h=>h?`<p class="muted" id="runhint" style="margin:6px 0 0;font-size:13px">🏃 ${esc(h)}</p>`:'')(runHint())}${R.conflict&&open!=='r'?'<p class="muted" style="margin:6px 0 0;font-size:12px">⚖️ Uhr und Gefühl widersprechen sich – Details unter „Erholung“.</p>':''}
  ${det?`<div class="fdet">${det}</div>`:`<p class="muted" style="margin:8px 0 0;font-size:12px;text-align:center">Tacho antippen für Details</p>`}</div>`}
 /* ---------- Abfragen beim ersten Start / beim Verbinden ---------- */
 function askMorning(){openSheet(`<div style="text-align:center"><div style="font-size:40px">☀️</div><h2 style="margin:4px 0">Morgen-Check aktivieren?</h2><p class="muted">Drei kurze Fragen nach dem Aufstehen: Schlafqualität, Müdigkeit und Muskelkater (je 1–5). Daraus entstehen Hinweise für deinen Tag. Geht auch ohne Uhr und lässt sich jederzeit in den Einstellungen ändern.</p></div>
@@ -785,7 +801,7 @@ function recapData(ws){const a=ws,b=ws+7*DAY;const l=between(a,b);const p=betwee
  const jBefore=db.entries.filter(e=>ts(e)<a).reduce((s,e)=>s+journeyKm(e),0),jAfter=jBefore+l.reduce((s,e)=>s+journeyKm(e),0);
  const passed=STATIONS.filter(([k])=>k>jBefore&&k<=jAfter).map(x=>x[1]);
  const per={};l.forEach(e=>per[e.sport]=(per[e.sport]||0)+(e.duration||0));const top=Object.entries(per).sort((x,y)=>y[1]-x[1])[0];
- return{l,p,km,pkm,min:mins(l),pmin:mins(p),prs:prsIn(l),ach:(idx().wAch.get(dkey(new Date(a)))||[]),passed,jkm:jAfter-jBefore,top,z:zone(acwr(Math.min(Date.now(),b-1)).ratio),races:l.filter(isRace)}}
+ return{l,p,km,pkm,min:mins(l),pmin:mins(p),prs:prsIn(l),ach:(idx().wAch.get(dkey(new Date(a)))||[]),passed,jkm:jAfter-jBefore,top,z:(A=>zone(A.ratio,A))(acwr(Math.min(Date.now(),b-1))),races:l.filter(isRace)}}
 function trend(v,pv){if(!pv)return '';const d=Math.round((v-pv)/pv*100);return d===0?'':`<span style="font-size:11px;color:${d>0?'var(--grn)':'var(--tx2)'}">${d>0?'▲':'▼'} ${Math.abs(d)} %</span>`}
 function showRecap(ws){const r=recapData(ws);if(!r.l.length)return toast('In dieser Woche gab es keine Einheiten');const kw=Math.ceil(((ws-new Date(new Date(ws).getFullYear(),0,1))/DAY+new Date(new Date(ws).getFullYear(),0,1).getDay()+1)/7);
  openSheet(`<div style="text-align:center"><div style="font-size:44px">📜</div><h2 style="margin:4px 0 2px">Wochenrückblick</h2><p class="muted" style="margin:0">${fmtD(ws)} – ${fmtD(ws+6*DAY)}</p><p style="font-style:italic;margin:10px 0 14px">${RECAP_LINES[hash(dkey(ws))%RECAP_LINES.length]}</p></div>
@@ -809,6 +825,14 @@ function maybeRecap(){const ws=recapDue();if(ws==null||$('#tut')||$('#ovl'))retu
 function showNews(v=VERSION){const n=NEWS[v];if(!n)return;openSheet(`<div style="text-align:center"><div style="font-size:40px">✨</div><h2 style="margin:4px 0">Neu in Version ${esc(v)}</h2></div>
  <ul class="news">${n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="pri" style="width:100%" onclick="closeSheet()">Alles klar</button>`)}
 function maybeNews(){if(db.seenVer===VERSION)return false;const show=!!NEWS[VERSION]&&!$('#tut')&&!$('#ovl');db.seenVer=VERSION;save();if(show)showNews();return show}
+
+/* Lauf-Hinweis nach Läuferstudie 2025 (BJSM): Risiko steigt bei einem einzelnen Lauf >10 % länger als der längste der letzten 30 Tage;
+   Wochen-Steigerungsregeln und Belastungsverhältnis zeigten dort keinen Zusammenhang – darum kein Wochen-km-Hinweis. */
+function runHint(now=Date.now()){const R=between(now-35*DAY,now+1).filter(e=>e.sport==='laufen'&&e.distance>0);if(R.length<3)return null;
+ const last=R.filter(e=>now-ts(e)<2*DAY).sort((a,b)=>ts(b)-ts(a))[0];
+ if(last){const prev=R.filter(e=>ts(e)<ts(last)&&ts(e)>=ts(last)-30*DAY);const mx=Math.max(0,...prev.map(e=>e.distance));
+  if(prev.length>=2&&mx>=3&&last.distance>mx*1.1)return `Dein letzter Lauf (${fmtKm(last.distance)} km) war deutlich länger als dein längster der 30 Tage davor (${fmtKm(mx)} km). Die nächsten Tage eher kurz und locker – so gewöhnt sich der Körper ohne Überlastung daran.`}
+ return null}
 
 /* ---------- Tagebuch ---------- */
 let tbFilter='alle',tbSearch='';
@@ -1499,7 +1523,7 @@ let chartEx=null;
 function vStatistik(){if(!db.entries.length)return `<div class="empty">Sobald du trainierst, erscheinen hier deine Auswertungen.</div>`;
  const now=Date.now();const ws=weekStart(new Date()).getTime();
  const w8=[...Array(8)].map((_,i)=>{const a=ws-(7-i)*7*DAY;return{a,L:sumLoad(a,a+7*DAY)}});const mx=Math.max(1,...w8.map(x=>x.L));
- let h=`<div class="card"><p class="lbl">Belastung der letzten 8 Wochen</p><div class="wk" style="height:90px">${w8.map(x=>{const A=acwr(Math.min(now,x.a+7*DAY-1));const z=zone(A.ratio);return `<div><i style="height:${Math.max(4,x.L/mx*100)}%;background:${x.L&&A.chronic>0?z.c:x.L?'var(--acc)':'var(--line)'}"></i><span>${new Date(x.a).getDate()}.${new Date(x.a).getMonth()+1}.</span></div>`}).join('')}</div><p class="muted" style="margin:6px 0 0">Farbe = Zone am Wochenende: blau unterfordert, grün optimal, gelb erhöht, rot Überlastung.</p></div>`;
+ let h=`<div class="card"><p class="lbl">Belastung der letzten 8 Wochen</p><div class="wk" style="height:90px">${w8.map(x=>{const A=acwr(Math.min(now,x.a+7*DAY-1));const z=zone(A.ratio,A);return `<div><i style="height:${Math.max(4,x.L/mx*100)}%;background:${x.L&&A.chronic>0?z.c:x.L?'var(--acc)':'var(--line)'}"></i><span>${new Date(x.a).getDate()}.${new Date(x.a).getMonth()+1}.</span></div>`}).join('')}</div><p class="muted" style="margin:6px 0 0">Farbe = Zone am Wochenende: blau unterfordert, grün optimal, gelb erhöht, rot Überlastung.</p></div>`;
  const ms=new Date(new Date().getFullYear(),new Date().getMonth(),1).getTime();const lm=between(ms,now+1);const per={};lm.forEach(e=>per[e.sport]=(per[e.sport]||0)+(e.duration||0));const pm=Math.max(1,...Object.values(per));
  h+=`<div class="card"><p class="lbl">Dieser Monat nach Sportart</p>${Object.keys(per).length?`<div class="hbars">${Object.entries(per).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="r"><span>${sp(k).i} ${esc(sp(k).n)}</span><div class="bar"><i style="width:${v/pm*100}%"></i></div><span style="text-align:right">${fmtDur(v)}</span></div>`).join('')}</div>`:'<p class="muted">Noch nichts in diesem Monat.</p>'}</div>`;
  const exn=[...new Set(db.entries.filter(e=>STR(e.sport)).flatMap(e=>(e.ex||[]).filter(x=>(x.sets||[]).some(isWork)).map(x=>x.name)))].sort();
@@ -1540,19 +1564,27 @@ function exMainFat(name,f){const g=exMuscles(name);let s=0,w=0;for(const k in g)
 function suggestToday(){if(!db.settings.suggest)return null;const now=Date.now();const f=fatigue();const R=recState(),H=hkState();
  const recent=between(now-60*DAY,now+1).filter(e=>e.confirmed!==false);
  const rout=db.templates.find(t=>t.sport==='dehnen')||db.templates.find(t=>t.steps);
- if((R.level!=null&&R.level<0)||H.k==='over')return{t:'Erholung statt Training',why:H.k==='over'?'Deine Woche war deutlich härter als gewohnt.':'Dein Körper ist heute angeschlagen.',sub:'20–30 min Mobility, Dehnen oder ein Spaziergang',sport:rout?rout.sport:'dehnen',tid:rout&&rout.id};
+ if(R.level!=null&&R.level<0)return{t:'Erholung statt Training',why:'Dein Körper ist heute angeschlagen.',sub:'20–30 min Mobility, Dehnen oder ein Spaziergang',sport:rout?rout.sport:'dehnen',tid:rout&&rout.id};
  if(recent.length<3)return{t:'Einfach anfangen',why:'Für einen genauen Vorschlag fehlen noch ein paar Einträge.',sub:'Jede lockere Einheit zählt',sport:null};
- const by={};recent.forEach(e=>{const k=STR(e.sport)?'kraft':e.sport;(by[k]=by[k]||[]).push(ts(e))});let best=null;
+ const by={};recent.forEach(e=>{const k=e.sport==='home'?'home':STR(e.sport)?'kraft':e.sport;(by[k]=by[k]||[]).push(ts(e))});let best=null;
  for(const k in by){const l=by[k].sort((a,b)=>a-b);if(l.length<2)continue;const gap=(l[l.length-1]-l[0])/(l.length-1)/DAY;const since=(now-l[l.length-1])/DAY;if(since<0.5)continue;const sc=since/Math.max(1.5,gap);if(!best||sc>best.sc)best={k,since,gap,sc}}
  if(!best)return{t:'Heute schon trainiert',why:'Alle deine Sportarten waren gerade dran.',sub:'Gönn dir Erholung oder etwas Lockeres',sport:null};
- const easy=R.level===0||H.k==='hi';const hard=!easy&&H.k==='low'&&(R.level==null||R.level>=1);
- const why=`${best.k==='kraft'?'Kraft':sp(best.k).n} zuletzt vor ${Math.round(best.since)} ${Math.round(best.since)===1?'Tag':'Tagen'}${best.gap<14?` (sonst etwa alle ${Math.max(1,Math.round(best.gap))} Tage)`:''}`;
- if(best.k==='kraft'){const tp=db.templates.filter(t=>STR(t.sport)&&t.ex&&t.ex.length);if(!tp.length)return{t:'Krafttraining',why,sub:'Freies Training',sport:'kraft'};
+ const easy=R.level===0||H.k==='hi'||H.k==='over';const hard=!easy&&H.k==='low'&&(R.level==null||R.level>=1);
+ const why=`${best.k==='kraft'?'Kraft':best.k==='home'?'Homeworkout':sp(best.k).n} zuletzt vor ${Math.round(best.since)} ${Math.round(best.since)===1?'Tag':'Tagen'}${best.gap<14?` (sonst etwa alle ${Math.max(1,Math.round(best.gap))} Tage)`:''}`;
+ if(best.k==='kraft'||best.k==='home'){const tp=db.templates.filter(t=>t.sport===best.k&&t.ex&&t.ex.length);if(!tp.length)return{t:best.k==='home'?'Homeworkout':'Krafttraining',why,sub:'Freies Training',sport:best.k};
   const sc=tp.map(t=>({t,v:t.ex.reduce((s,x)=>s+exMainFat(x[0],f),0)/t.ex.length})).sort((a,b)=>a.v-b.v)[0];
   const fresh=MK.filter(k=>(f[k]||0)<=30&&sc.t.ex.some(x=>(exMuscles(x[0])[k]||0)>=0.5)).slice(0,3).map(k=>MN[k]);
   return{t:sc.t.name,why:why+(fresh.length?` · ${fresh.join(', ')} ${fresh.length>1?'sind':'ist'} erholt`:''),sub:easy?'Heute eher mit etwas weniger Gewicht':hard?'Gute Voraussetzungen – gern schwer':'Normal trainieren',sport:sc.t.sport,tid:sc.t.id}}
  const at=db.templates.filter(t=>t.sport===best.k&&!t.steps);const iv=at.find(t=>t.n>1),ls=at.find(t=>!(t.n>1));
- const tp=hard?iv:ls;return{t:sp(best.k).n+(hard?': gern zügig oder Intervalle':easy?': locker':': locker bis mittel'),why,sub:tp?'Vorlage: '+tp.name:(hard?'Ein paar schnelle Abschnitte einbauen':'In ruhigem Tempo'),sport:best.k,tid:tp&&tp.id}}
+ const tp=hard?iv:ls;const W=intWords(best.k);return{t:sp(best.k).n+': '+(hard?W[2]:easy?W[0]:W[1]),why,sub:tp?'Vorlage: '+tp.name:(hard?W[4]:W[3]),sport:best.k,tid:tp&&tp.id}}
+/* passende Worte je Sportart: [leicht, normal, hart, Hinweis normal/leicht, Hinweis hart] */
+function intWords(k){if(['yoga','pilates','dehnen','koordination'].includes(k))return['ruhig','normal','fordernd','In Ruhe, ohne Druck','Gern eine fordernde Einheit'];
+ if(['handball','padel','squash','fussball','tennis','badminton','volleyball','basketball','tischtennis'].includes(k))return['locker spielen','normal spielen','gern intensiv spielen','Locker, Technik im Vordergrund','Gern ein intensives Spiel'];
+ if(k==='wandern')return['kurze Runde','normale Tour','gern eine längere Tour','In gemütlichem Tempo','Gern mit mehr Strecke oder Höhenmetern'];
+ if(k==='golf')return['kurze Runde','normale Runde','gern eine volle Runde','In Ruhe','Gern 18 Löcher'];
+ if(k==='ski'||k==='langlauf')return['ruhig','normal','gern sportlich','In ruhigem Tempo','Gern mit mehr Tempo'];
+ if(['laufen','gravel','spinning','schwimmen','seil','hyrox'].includes(k))return['locker','locker bis mittel','gern zügig oder Intervalle','In ruhigem Tempo','Ein paar schnelle Abschnitte einbauen'];
+ return['locker','normal','gern intensiv','In ruhigem Tempo','Gern mit mehr Einsatz']}
 function suggestCard(){const s=suggestToday();if(!s)return '';const k=dkey(new Date());if(db.plan&&planItems(k).some(it=>!slotInfo(it).rest&&!planDone(it,k)))return '';
  return `<div class="card" id="suggcard"><p class="lbl" style="margin:0 0 4px">💡 Vorschlag für heute</p><div class="row sb" style="align-items:center"><div style="flex:1"><b>${s.sport?sp(s.sport).i+' ':''}${esc(s.t)}</b><div class="muted" style="font-size:13px">${esc(s.sub)}</div></div>${s.sport?`<button class="pri sm" id="suggstart" onclick="startLive('${s.sport}'${s.tid?`,'${s.tid}'`:''})">Starten</button>`:''}</div><p class="muted" style="margin:6px 0 0;font-size:12px">${esc(s.why)}</p></div>`}
 
@@ -1562,12 +1594,16 @@ function suggestCard(){const s=suggestToday();if(!s)return '';const k=dkey(new D
 function exSessions(name){const out=[];const nm=name.toLowerCase();for(const e of sorted()){if(!STR(e.sport)||!e.ex)continue;const x=e.ex.find(y=>y.name.toLowerCase()===nm);if(!x)continue;const w=(x.sets||[]).filter(isWork);if(!w.length)continue;
  const mw=Math.max(0,...w.map(s=>s.weight||0));out.push({t:ts(e),d:e.start,w:mw,r:Math.max(0,...w.filter(s=>(s.weight||0)===mw).map(s=>s.reps||0)),tr:w.reduce((a,s)=>a+(s.reps||0),0),e1:Math.max(...w.map(s=>s.weight?(s.weight*(1+(s.reps||1)/30)):(s.reps||0)))})}
  return out.reverse()}
-function exProgress(name){const S=exSessions(name).filter(x=>Date.now()-x.t<120*DAY);if(S.length<2)return null;let mW=-1,mE=0,mT=0;const rAt={};let lastImp=0;
+/* Trainingspause ≥ 7 Tage und mindestens doppelt so lang wie dein üblicher Abstand: Kraft kommt beim Wiedereinstieg schnell zurück. Schonzeit = so lang wie die Pause, mind. 3, höchstens 6 Wochen;
+   danach zählt nur, was seit dem Wiedereinstieg passiert ist. */
+function strBreak(now=Date.now()){const t=sorted().filter(e=>STR(e.sport)&&ts(e)<=now&&now-ts(e)<160*DAY).map(ts).sort((a,b)=>a-b);
+ for(let i=t.length-1;i>0;i--){const g=(t[i]-t[i-1])/DAY;const prev=[];for(let j=Math.max(1,i-10);j<i;j++)prev.push((t[j]-t[j-1])/DAY);const usual=prev.length>=3?med(prev):3;if(g>=7&&g>=2*usual){if(now-t[i]>120*DAY)return null;const days=Math.round(g);return{days,end:dayStart(new Date(t[i])).getTime(),until:t[i]+Math.min(42,Math.max(21,days))*DAY}}}return null}
+function exProgress(name){const B=strBreak();const S=exSessions(name).filter(x=>Date.now()-x.t<120*DAY&&(!B||x.t>=B.end));if(S.length<2)return null;let mW=-1,mE=0,mT=0;const rAt={};let lastImp=0;
  S.forEach((s,i)=>{const imp=i===0||s.w>mW||s.e1>mE*1.01||s.r>(rAt[s.w]||0)||(s.w>=mW&&s.tr>mT);if(imp)lastImp=i;mW=Math.max(mW,s.w);mE=Math.max(mE,s.e1);mT=Math.max(mT,s.tr);rAt[s.w]=Math.max(rAt[s.w]||0,s.r)});
  const L=S[lastImp],since=S.length-1-lastImp,weeks=(Date.now()-L.t)/(7*DAY);
  const last3=S.slice(-4);const drop=last3.length===4&&last3[1].e1>last3[2].e1&&last3[2].e1>last3[3].e1?1-last3[3].e1/Math.max(...S.slice(-8).map(x=>x.e1)):0;
  return{S,L,since,weeks,drop}}
-function plateau(name){if(!db.settings.progress)return null;const P=exProgress(name);if(!P)return null;const tm=isTimed(name);const Lb=libEx(name);
+function plateau(name){if(!db.settings.progress)return null;const B=strBreak();if(B&&Date.now()<B.until)return null;const P=exProgress(name);if(!P)return null;const tm=isTimed(name);const Lb=libEx(name);
  const alt=Lb&&Lb.m&&Lb.m[0]?db.exercises.find(x=>x.n!==name&&x.m&&x.m[0]===Lb.m[0]&&!!x.bw===!!Lb.bw&&!!x.t===!!Lb.t):null;const wk=Math.floor(P.weeks);
  if(P.drop>=0.05)return{name,lv:3,txt:`Die Leistung sinkt seit 3 Einheiten (−${Math.round(P.drop*100)} % zum Bestwert der letzten Wochen). Das spricht eher für Ermüdung als für zu wenig Reiz: eine lockere Woche mit etwa halb so vielen Sätzen und leicht reduziertem Gewicht – und auf Schlaf und Erholung achten.`};
  if(P.since<5||P.weeks<4)return null;
@@ -1575,8 +1611,8 @@ function plateau(name){if(!db.settings.progress)return null;const P=exProgress(n
  return{name,lv:1,txt:tm?`Seit ${wk} Wochen (${P.since} Einheiten) keine längere Zeit. Vorschlag: einen Satz mehr oder eine etwas schwerere Variante.`:w>0?`Seit ${wk} Wochen (${P.since} Einheiten) keine Verbesserung. Vorschlag: bei ${w.toLocaleString('de-DE')} kg bleiben und zuerst die Wiederholungen steigern (z. B. 3×8 → 3×10), dann 2,5 kg mehr – oder einen Satz ergänzen.`:`Seit ${wk} Wochen (${P.since} Einheiten) keine Wiederholung mehr. Vorschlag: einen Satz ergänzen oder das Tempo verlangsamen (3 s runter).`}}
 function progList(){const names=[...new Set(sorted().filter(e=>STR(e.sport)&&Date.now()-ts(e)<42*DAY).flatMap(e=>(e.ex||[]).map(x=>x.name)))];
  const issues=names.map(plateau).filter(Boolean).sort((a,b)=>b.lv-a.lv);const good=names.map(n=>{const P=exProgress(n);return P&&P.weeks<2&&P.since===0?{n,L:P.L}:null}).filter(Boolean).slice(0,4);return{issues,good}}
-function plateauCard(){if(!db.settings.progress)return '';const{issues,good}=progList();
- return `<div class="card" id="progcard"><p class="lbl">💪 Progressions-Assistent</p>${issues.length?issues.map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line);font-size:14px"><b>${x.lv===3?'⚠️ ':x.lv===2?'🔁 ':'➕ '}${esc(x.name)}</b><div class="muted" style="font-size:13px">${esc(x.txt)}</div></div>`).join(''):'<p style="margin:0">✅ Alles im Plan – bei keiner Übung ein echtes Plateau (mind. 4 Wochen und 5 Einheiten ohne Verbesserung).</p>'}
+function plateauCard(){if(!db.settings.progress)return '';const{issues,good}=progList();const B=strBreak();const re=B&&Date.now()<B.until;
+ return `<div class="card" id="progcard"><p class="lbl">💪 Progressions-Assistent</p>${re?`<p style="margin:0 0 6px;font-size:14px" id="rebreak">🔄 <b>Wiedereinstieg</b> nach ${B.days} Tagen Pause – starte mit etwa 90 % vom alten Gewicht, die Kraft kommt meist schnell zurück. Plateau-Hinweise gibt es wieder ab dem ${fmtD(new Date(B.until).toISOString())}.</p>`:''}${re?'':issues.length?issues.map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line);font-size:14px"><b>${x.lv===3?'⚠️ ':x.lv===2?'🔁 ':'➕ '}${esc(x.name)}</b><div class="muted" style="font-size:13px">${esc(x.txt)}</div></div>`).join(''):'<p style="margin:0">✅ Alles im Plan – bei keiner Übung ein echtes Plateau (mind. 4 Wochen und 5 Einheiten ohne Verbesserung).</p>'}
  ${good.length?`<p class="lbl" style="margin-top:10px">Zuletzt verbessert</p>${good.map(g=>`<div class="row sb" style="font-size:14px;padding:2px 0"><span>📈 ${esc(g.n)}</span><span class="muted">${g.L.w?g.L.w.toLocaleString('de-DE')+' kg × '+g.L.r:g.L.r+(isTimed(g.n)?' s':' Wdh.')} · ${fmtD(g.L.d)}</span></div>`).join('')}`:''}
  <p class="muted" style="margin:8px 0 0;font-size:12px">Fortschritt zählt auch, wenn bei gleichem Gewicht die Wiederholungen steigen. Entlastung schlägt die App nur bei sinkender Leistung vor.</p></div>`}
 
@@ -1587,18 +1623,20 @@ function fmtH(sec){sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor
    Sauerstoffbedarf (ACSM) dem durchhaltbaren Anteil der VO2max entspricht (Ausdauerkurve nach Daniels/Gilbert). */
 const FC_D=[[5,'5 km'],[10,'10 km'],[21.0975,'Halbmarathon'],[42.195,'Marathon']];
 function pctMax(t){return .8+.1894393*Math.exp(-.012778*t)+.2989558*Math.exp(-.1932605*t)}
-function timeFromVo2(vo2,D){let lo=1,hi=900;for(let k=0;k<60;k++){const t=(lo+hi)/2;const v=D*1000/t;if(3.5+.2*v>pctMax(t)*vo2)lo=t;else hi=t}return(lo+hi)/2*60}
+function timeFromVo2(vo2,D){let lo=1,hi=900;for(let k=0;k<60;k++){const t=(lo+hi)/2;const v=D*1000/t;if(-4.6+.182258*v+.000104*v*v>pctMax(t)*vo2)lo=t;else hi=t}return(lo+hi)/2*60}
 function runForecast(){const runs=sorted().filter(e=>e.sport==='laufen'&&e.distance>=3&&e.duration&&Date.now()-ts(e)<365*DAY).slice(0,25);if(!runs.length)return null;const longest=Math.max(...runs.map(e=>e.distance));
- const vos=runs.map(vo2Of).filter(Boolean);const vB=vos.length>=3?med(vos):null;
- return FC_D.map(([D,n])=>{const p=runs.map(e=>e.duration*60*Math.pow(D/e.distance,1.06)).sort((a,b)=>a-b).slice(0,3);const tA=p.reduce((a,b)=>a+b,0)/p.length;
-  const tB=vB?timeFromVo2(vB,D):null;return{n,D,t:tA,tA,nA:p.length,tB,nB:vos.length,unsure:longest<D*0.45,dev:tB?Math.abs(tA-tB)/tA:null}})}
+ const hard=runs.filter(hardRun);const base=hard.length?hard:runs;const vos=runs.map(vo2Of).filter(Boolean);const vB=vos.length>=3?med(vos):null;
+ return FC_D.map(([D,n])=>{const p=base.map(e=>e.duration*60*Math.pow(D/e.distance,1.06)).sort((a,b)=>a-b).slice(0,3);const tA=p.reduce((a,b)=>a+b,0)/p.length;
+  const tB=vB?timeFromVo2(vB,D):null;return{n,D,t:tA,tA,nA:p.length,nH:hard.length,soft:!hard.length,tB,nB:vos.length,unsure:longest<D*0.45,dev:tB&&hard.length?Math.abs(tA-tB)/tA:null}})}
+/* harter Lauf: Wettkampf, Anstrengung ab 7 oder Puls ab 80 % der Pulsreserve – nur solche zeigen, was möglich ist */
+function hardRun(e){if(isRace(e)||(e.rpe||0)>=7)return true;if(!e.hrAvg)return false;const mx=maxHrOf(),rs=restHr();return (e.hrAvg-rs)/(mx-rs)>=.8}
 function hyroxForecast(){const hx=db.entries.filter(e=>e.sport==='hyrox'&&e.hx);if(!hx.length)return null;const bestOf=a=>{const v=a.filter(x=>x>0);return v.length?Math.min(...v):null};
  const runs=[...Array(8)].map((_,i)=>bestOf(hx.map(e=>(e.hx.runs||[])[i]))),st=[...Array(8)].map((_,i)=>bestOf(hx.map(e=>(e.hx.st||[])[i])));const rox=bestOf(hx.map(e=>e.hx.rox));
  const miss=runs.filter(x=>x==null).length+st.filter(x=>x==null).length;if(miss>4)return null;const avgR=bestOf(runs)||0,avgS=st.filter(Boolean).reduce((a,b)=>a+b,0)/(st.filter(Boolean).length||1);
  const ideal=runs.reduce((a,b)=>a+(b??avgR),0)+st.reduce((a,b)=>a+(b??avgS),0)+(rox||0);const tot=hx.map(e=>e.hyroxTotal).filter(Boolean);return{ideal,best:tot.length?Math.min(...tot):null,miss}}
 function forecastCard(){const r=runForecast(),hy=hyroxForecast();if(!r&&!hy)return '';
  return `<div class="card" id="fccard"><p class="lbl">🔮 Prognose</p>${r?`<div class="row sb muted" style="font-size:12px;padding:0 0 4px"><span></span><span style="display:flex;gap:14px"><span style="width:64px;text-align:right">Bestläufe</span><span style="width:64px;text-align:right">Training</span></span></div>${r.map(x=>`<div class="row sb" style="font-size:14px;padding:3px 0"><span>${x.n}${x.unsure?' <span class="muted">(unsicher)</span>':''}${x.dev!=null&&x.dev>0.05?' ⚠':''}</span><span style="display:flex;gap:14px"><b style="width:64px;text-align:right">${fmtH(x.tA)}</b><b style="width:64px;text-align:right">${x.tB?fmtH(x.tB):'–'}</b></span></div>`).join('')}
- <p class="muted" style="margin:6px 0 0;font-size:12px"><b>Bestläufe:</b> Riegel-Formel, Mittel der 3 stärksten deiner letzten ${r[0].nA<3?r[0].nA:25} Läufe. <b>Training:</b> alle Läufe mit Puls (${r[0].nB}), über die Pulsreserve auf volle Anstrengung umgerechnet.${r.some(x=>x.dev!=null&&x.dev>0.05)?' ⚠ = beide weichen über 5 % voneinander ab – eine der beiden Grundlagen wackelt (oft: Maximalpuls oder Ruhepuls nicht genau).':r[0].tB?' Liegen beide nah beieinander, ist die Prognose recht verlässlich.':' Für „Training“ braucht es mindestens 3 Läufe ab 20 min mit Puls.'} „Unsicher“: dein längster Lauf ist noch deutlich kürzer.</p>`:''}
+ <p class="muted" style="margin:6px 0 0;font-size:12px"><b>Bestläufe:</b> Riegel-Formel, Mittel der 3 stärksten ${r[0].soft?'deiner letzten Läufe – noch kein harter Lauf dabei (Wettkampf, Anstrengung ab 7 oder hoher Puls), deshalb eher zu langsam':'deiner harten Läufe (Wettkampf, Anstrengung ab 7 oder hoher Puls)'}. <b>Training:</b> alle Läufe mit Puls (${r[0].nB}), über die Pulsreserve auf volle Anstrengung umgerechnet.${r.some(x=>x.dev!=null&&x.dev>0.05)?' ⚠ = beide weichen über 5 % voneinander ab – eine der beiden Grundlagen wackelt (oft: Maximalpuls oder Ruhepuls nicht genau).':r[0].tB?' Liegen beide nah beieinander, ist die Prognose recht verlässlich.':' Für „Training“ braucht es mindestens 3 Läufe ab 20 min mit Puls.'} „Unsicher“: dein längster Lauf ist noch deutlich kürzer.</p>`:''}
  ${hy?`<div class="row sb" style="font-size:14px;padding:6px 0 3px;${r?'border-top:1px solid var(--line);margin-top:8px':''}"><span>🔥 Hyrox-Idealzeit</span><b>${fmtH(hy.ideal)}</b></div>${hy.best?`<div class="row sb muted" style="font-size:13px"><span>Deine Bestzeit</span><span>${fmtH(hy.best)}</span></div>`:''}<p class="muted" style="margin:4px 0 0;font-size:12px">Summe deiner besten Läufe, Stationen und Roxzone${hy.miss?` (${hy.miss} fehlende Abschnitte geschätzt)`:''}.</p>`:''}</div>`}
 
 /* ---------- Körpergewicht & Maße ---------- */
@@ -1686,6 +1724,7 @@ function vErfolge(){const now=new Date();const L=lifeStats();const I=idx();
  const wa=I.wAch.get(wkey(now))||[],ma=I.mAch.get(mkey(now))||[];
  const box=(lbl,list)=>list.length?`<div class="card"><p class="lbl">${lbl}</p>${list.map(a=>`<div class="ach done" style="margin:6px 0;padding:8px 10px"><b style="font-size:14px">🏆 ${esc(a.n)}</b><span style="font-size:12px">${esc(a.d)}</span></div>`).join('')}</div>`:'';
  h+=box('Diese Woche',wa)+box('Dieser Monat',ma);
+ h+=achHist(I);
  const prl=sorted().filter(e=>I.prs.has(e.id)).slice(0,6).flatMap(e=>I.prs.get(e.id).map(p=>({p,e}))).slice(0,8);
  if(prl.length)h+=`<div class="card" id="prcard"><p class="lbl">⚡ Neue Bestleistungen</p>${prl.map(({p,e})=>`<div class="row sb" style="font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)"><span><b>${esc(p.n)}</b><br><span class="muted" style="font-size:12px">${esc(p.d)}</span></span><span class="muted" style="text-align:right">${fmtD(e.start)}</span></div>`).join('')}</div>`;
  const recent=sorted().filter(e=>e.confirmed!==false).slice(0,10);
@@ -1696,6 +1735,14 @@ function vErfolge(){const now=new Date();const L=lifeStats();const I=idx();
  const life=LIFE.flatMap(g=>g.lv.filter(([t])=>L[g.k]>=t).map(([t,n])=>({t,n,u:g.u,k:g.k})));
  h+=`<div class="card" id="lifecard"><h3>Lebenserfolge</h3>${life.length?life.map(a=>`<div class="ach done" style="margin:6px 0;padding:8px 10px"><div class="row sb"><b style="font-size:14px">🏆 ${a.n}</b><span style="font-size:12px">${a.t.toLocaleString('de-DE')} ${a.t===1?a.u.replace(/^Einheiten/,'Einheit').replace(/^Bestleistungen/,'Bestleistung').replace(/^Wettkämpfe/,'Wettkampf').replace(/^Siege/,'Sieg'):a.u}</span></div></div>`).join(''):'<p class="muted" style="margin:0">Deine Lebenserfolge erscheinen hier, sobald du sie erreichst.</p>'}<p class="muted" style="margin:8px 0 0;font-size:12px">Weitere Erfolge bleiben verborgen, bis du sie erreichst.</p></div>`;
  return h}
+
+/* Alle errungenen Wochen- und Monatserfolge, neueste zuerst (laufende Woche/laufender Monat stehen schon oben) */
+function achHist(I){const now=new Date(),cw=wkey(now),cm=mkey(now);const G=[];
+ I.wAch.forEach((l,k)=>{if(l.length&&k!==cw){const a=new Date(k+'T00:00:00'),b=addDays(a,6);G.push({t:b.getTime(),lbl:'Woche '+a.getDate()+'.'+(a.getMonth()+1)+'.–'+b.getDate()+'.'+(b.getMonth()+1)+'.'+b.getFullYear(),l})}});
+ I.mAch.forEach((l,k)=>{if(l.length&&k!==cm){const[y,m]=k.split('-').map(Number);const e=new Date(y,m,0);G.push({t:e.getTime()+1,lbl:e.toLocaleDateString('de-DE',{month:'long',year:'numeric'}),l,m:1})}});
+ if(!G.length)return '';G.sort((a,b)=>b.t-a.t);
+ const grp=g=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><div class="muted" style="font-size:12px">${g.m?'📅 ':''}${esc(g.lbl)}</div>${g.l.map(a=>`<div class="ach done" style="margin:4px 0;padding:6px 10px"><b style="font-size:14px">🏆 ${esc(a.n)}</b><span style="font-size:12px">${esc(a.d)}</span></div>`).join('')}</div>`;
+ return `<div class="card" id="achhist"><p class="lbl">🏆 Wochen- und Monatserfolge</p>${G.slice(0,8).map(grp).join('')}${G.length>8?`<details style="margin-top:8px"><summary>Ältere anzeigen (${G.length-8})</summary>${G.slice(8).map(grp).join('')}</details>`:''}</div>`}
 
 /* ---------- Einstellungen ---------- */
 function vSettings(){const s=db.settings;const kt=kraftTpls(),at=ausdTpls();
@@ -1710,7 +1757,7 @@ function vSettings(){const s=db.settings;const kt=kraftTpls(),at=ausdTpls();
  <div class="card"><h3>⭐ Eigene Sportarten</h3>${db.customSports.map(c=>`<div class="row sb" style="padding:4px 0"><span>${esc(c.i)} ${esc(c.n)}</span><button class="sm ghost danger" onclick="db.customSports=db.customSports.filter(x=>x.id!=='${c.id}');save();render()">✕</button></div>`).join('')}
  <div class="row" style="margin-top:6px"><input id="cs_i" placeholder="🤸" style="width:60px"><input id="cs_n" placeholder="z. B. Bouldern"></div><button class="sm" style="margin-top:6px" onclick="addSport()">＋ Sportart</button>
  <p class="muted" style="margin:6px 0 0">Was beim Import nicht erkannt wird, landet bei „Allgemein“.</p></div>
- <div class="card"><h3>👤 Persönliches</h3><p style="margin:0 0 8px;font-size:14px">❤️ Maximalpuls: <b>${maxHrOf()} bpm</b> <span class="muted">${MHR&&MHR.own?'· selbst festgelegt'+(MHR.watch&&MHR.watch>maxHrOf()?` – <span style="color:var(--yel)">die Uhr hat schon ${MHR.watch} bpm gemessen, prüf deinen Wert</span>`:''):MHR&&MHR.auto?'· höchster Wert deiner Uhrdaten':MHR&&MHR.est?'· geschätzt aus Alter und Geschlecht, bis Uhrdaten da sind':'· vorläufig, bis Uhrdaten mit Puls da sind'}</span></p>
+ <div class="card"><h3>👤 Persönliches</h3><p style="margin:0 0 8px;font-size:14px">❤️ Maximalpuls: <b>${maxHrOf()} bpm</b> <span class="muted">${MHR&&MHR.own?'· selbst festgelegt'+(MHR.watch&&MHR.watch>maxHrOf()?` – <span style="color:var(--yel)">die Uhr hat schon ${MHR.watch} bpm gemessen, prüf deinen Wert</span>`:''):MHR&&MHR.auto?'· höchster Wert deiner Uhrdaten':MHR&&MHR.est?(MHR.watch?`· geschätzt aus Alter und Geschlecht – deine Uhr hat bisher höchstens ${MHR.watch} bpm gemessen, das war vermutlich noch nicht dein Maximum`:'· geschätzt aus Alter und Geschlecht, bis Uhrdaten da sind'):'· vorläufig, bis Uhrdaten mit Puls da sind'}</span></p>
  ${'bluetooth' in navigator?`<p style="margin:0 0 8px;font-size:14px">📡 Pulssensor: <b>${s.hrSensor?esc(s.hrSensor.name):'keiner gespeichert'}</b> <span class="muted">${s.hrSensor?'· verbindet sich beim Training automatisch':'· im Training über ❤️ verbinden'}</span>${s.hrSensor?` <a href="#" id="hrforget" onclick="event.preventDefault();db.settings.hrSensor=null;save();render()" style="color:var(--acc)">vergessen</a>`:''}</p>`:''}
  <p style="margin:0 0 8px;font-size:14px">💤 Ruhepuls: <b>${restHr()} bpm</b> <span class="muted">${RH.auto?'· aus deinen Polar-Nächten':'· Standardwert, bis Erholungsdaten da sind'}</span></p>
  <div class="f"><label>Geschlecht (freiwillig)</label><div class="chips">${[['m','männlich'],['w','weiblich'],['','keine Angabe']].map(([k,n])=>`<span class="chip ${(s.sex||'')===k?'on':''}" data-sex="${k}" onclick="db.settings.sex='${k}'||null;MHR=null;save();render()">${n}</span>`).join('')}</div></div>
